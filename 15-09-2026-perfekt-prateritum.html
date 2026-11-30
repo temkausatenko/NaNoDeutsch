@@ -1717,7 +1717,7 @@ let trShown = false;
 function renderLab(){
   const it = items()[cur], lab = $("lab");
   if(!it || !it.lbl){ lab.innerHTML = ""; return; }
-  lab.innerHTML = trShown ? `<div class="tr-text">${it.lbl}</div>` : '<button class="tr-btn" type="button" data-tr="1">🌐 Перекласти речення</button>';
+  lab.innerHTML = trShown ? `<div class="tr-text">${it.lbl}</div>` : '<button class="tr-btn" type="button" data-tr="1">🌐 Перекласти</button>';
 }
 function renderCard(){
   const it = items()[cur], t = T(), tb = TB();
