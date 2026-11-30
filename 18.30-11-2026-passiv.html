@@ -1670,6 +1670,7 @@ function pickOpt(b,ci){
   const ok=+b.dataset.k===ci;
   endOpts(ci);
   if(!ok) b.classList.add("er");
+  lastInput=b.textContent;
   done(ok);
 }
 function checkBuilder(){
@@ -1677,7 +1678,7 @@ function checkBuilder(){
   const x=items()[cur], words=bwx(x);
   if(bPlaced.length!==words.length) return;
   const built=bPlaced.map(i=>words[i]).join(" ");
-  answered=true;
+  answered=true; lastInput=built;
   done(norm(built)===norm(words.join(" ")));
 }
 
@@ -1773,18 +1774,23 @@ function done(ok,cmOnly,extra){
   XP=calcXp();updateXp();
   if(newDone)bump(1);
   const f=$("fb"); f.className="fb "+(ok?"ok":"er");
-  f.innerHTML =
-    "<div class='k'>"+(ok?"✓ ПРАВИЛЬНО":"✗ НЕПРАВИЛЬНО")+
+  const head="<div class='k'>"+(ok?"✓ ПРАВИЛЬНО":"✗ НЕПРАВИЛЬНО")+
     (rvMode ? " · Робота над помилками" : (XP>=XP_MAX?" · EXP на максимумі 🏆":ok?(newDone?" · +1 EXP":""):" · EXP без змін"))+
-    "</div>"+
-    "<div class='ans' title='Натисни, щоб почути'>"+esc(x[0])+"</div>"+
-    "<div class='ex'>"+esc(x[5])+" · "+esc(x[1])+"</div>"+
-    (function(){const m=extra||"";return m?"<div class='ex' style='color:var(--go)'>"+esc(m)+"</div>":""})()+
-    (cmOnly ? "<div class='ex' style='color:var(--go)'>⚠️ Слова правильні, але з комами щось не так. У простих реченнях з Passiv коми зазвичай немає — прибери зайву.</div>" : "")+
-    (!ok && (mode==="ty"||mode==="tr") && !isChoice(tab) && !cmOnly ? explainTy(x,lastInput) : "")+
-    (!ok && (RS[P.findIndex(p=>p[1]===x[5])]||RSX[x[5]]) ? "<div class='rule' style='margin:12px 0 0'>"+(RS[P.findIndex(p=>p[1]===x[5])]||RSX[x[5]])+"</div>" : "")+
-    (ok ? "<div class='bar'></div>" : "")+
-    "<button class='nx' type='button'>Далі →</button>";
+    "</div>";
+  if(ok){
+    f.innerHTML = head+
+      "<div class='ans' title='Натисни, щоб почути'>"+esc(x[0])+"</div>"+
+      "<div class='ex'>"+esc(x[5])+" · "+esc(x[1])+"</div>"+
+      (function(){const m=extra||"";return m?"<div class='ex' style='color:var(--go)'>"+esc(m)+"</div>":""})()+
+      "<div class='bar'></div>"+
+      "<button class='nx' type='button'>Далі →</button>";
+  } else {
+    f.innerHTML = head+
+      (lastInput ? "<div class='ex'>Ти написав: <b style='color:var(--no)'>"+esc(lastInput)+"</b></div>" : "")+
+      "<div class='ex' style='margin-top:8px'>Правильно:</div>"+
+      "<div class='ans' title='Натисни, щоб почути'>"+esc(x[0])+"</div>"+
+      "<button class='nx' type='button'>Далі →</button>";
+  }
   f.querySelector(".ans").onclick = e=>{e.stopPropagation(); speak(x[0]);};
   f.querySelector(".nx").onclick = ()=>{ start(); };
   $("card").classList.add("ans");
