@@ -110,7 +110,15 @@ h1 small{display:block;font-size:.72rem;font-weight:500;color:var(--mu);-webkit-
 .opt{flex:1 1 44%;min-height:44px;padding:11px 16px;font-size:.98rem;text-align:center;
   border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;font:inherit;font-weight:600;cursor:pointer;transition:all .2s}
 .step{flex:1 1 100%;font-size:.84rem;color:var(--mu);margin-bottom:2px}
+.opt{position:relative;padding-left:44px;padding-right:44px}
+.opt .n{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;line-height:1;background:var(--pl);color:var(--sa);border:1px solid var(--bd);letter-spacing:0}
+.opt.ok .n{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.er .n{background:var(--no);color:#fff;border-color:var(--no)}
 .opt.aux{font-size:1.08rem;letter-spacing:.02em}
+.opt.done:not(.ok){opacity:.35}
+.opt.done .n{display:none}
+.opt.done{padding-left:16px;padding-right:16px}
+.step.step2{margin-top:10px}
 .opt.pp{font-weight:700;color:var(--sa);border-color:color-mix(in srgb,var(--sa) 70%,transparent);background:color-mix(in srgb,var(--sa) 13%,var(--card));letter-spacing:.03em}
 .opt.ok,.opt.ok:hover{border-color:var(--ok);background:var(--okb);color:var(--ok)}
 .opt.er,.opt.er:hover{border-color:var(--no);background:var(--nob);color:var(--no);animation:shake .4s}
@@ -1729,22 +1737,23 @@ function renderCard(){
   updateXp(totalXp());
   renderTabs();
 }
-function drawOpts(list, cls, step){
+function drawOpts(list, cls, step, keep){
   curOpts = sh(list); picked = -1;
-  $("opts").innerHTML = (step ? `<div class="step">${step}</div>` : "") +
-    curOpts.map((x, j) => `<button class="opt ${cls}" data-o="${j}">${x}</button>`).join("");
+  const html = (step ? `<div class="step${keep ? " step2" : ""}">${step}</div>` : "") +
+    curOpts.map((x, j) => `<button class="opt ${cls}" data-o="${j}"><span class="n">${j + 1}</span>${x}</button>`).join("");
+  if(keep) $("opts").insertAdjacentHTML("beforeend", html); else $("opts").innerHTML = html;
 }
 function renderOpts(){
   const it = items()[cur];
   auxPhase = !!it.aux;
   if(auxPhase) drawOpts(it.aux, "aux", "Крок 1 із 2 · обери допоміжне дієслово");
   else { curOpts = it.options ? sh(it.options) : [];
-    $("opts").innerHTML = curOpts.map((x, j) => `<button class="opt" data-o="${j}">${x}</button>`).join(""); }
+    $("opts").innerHTML = curOpts.map((x, j) => `<button class="opt" data-o="${j}"><span class="n">${j + 1}</span>${x}</button>`).join(""); }
 }
 function markOpts(){
   const it = items()[cur];
   const a = it.aux ? (auxPhase ? it.auxOk : it.ppOk) : it.a;
-  document.querySelectorAll("#opts .opt").forEach((b, j) => {
+  document.querySelectorAll("#opts .opt:not(.done)").forEach((b, j) => {
     b.disabled = true;
     if(curOpts[j] === a) b.classList.add("ok");
     else if(j === picked) b.classList.add("er");
@@ -1899,7 +1908,8 @@ function pick(j){
     if(curOpts[j] !== it.auxOk){ finish(false); return; }
     const chosen = curOpts[j];
     auxPhase = false;
-    drawOpts(it.pp, "pp", `Крок 2 із 2 · <b>${chosen}</b> + Partizip II`);
+    document.querySelectorAll("#opts .opt").forEach((b, k) => { b.disabled = true; b.classList.add("done"); if(k === j) b.classList.add("ok"); });
+    drawOpts(it.pp, "pp", `Крок 2 із 2 · <b>${chosen}</b> + Partizip II`, true);
     return;
   }
   finish(curOpts[j] === (it.aux ? it.ppOk : it.a));
@@ -2008,8 +2018,9 @@ $("errs").addEventListener("click", e => { if(e.target.id === "errs") closeError
 $("inp").addEventListener("keydown", e => { if(e.key === "Enter" || e.keyCode === 13){ e.preventDefault(); check(); } });
 document.addEventListener("keydown", e => {
   if(!isMc() || e.ctrlKey || e.metaKey || e.altKey) return;
-  if(e.target.closest && e.target.closest("button,input,textarea")) return;
+  if(e.target.closest && e.target.closest("input,textarea")) return;
   if(answered){ if(e.key === "Enter"){ e.preventDefault(); advance(); } return; }
+  if(e.target.closest && e.target.closest("button") && !/^[1-9]$/.test(e.key)) return;
   const j = +e.key - 1;
   if(j >= 0 && j < curOpts.length) pick(j);
 });
