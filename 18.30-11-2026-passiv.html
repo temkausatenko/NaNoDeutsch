@@ -1801,7 +1801,7 @@ function done(ok,cmOnly,extra){
       "<div class='ans' title='Натисни, щоб почути'>"+esc(x[0])+"</div>"+
       "<div class='ex'>"+esc(x[5])+" · "+esc(x[1])+"</div>"+
       (function(){const m=extra||"";return m?"<div class='ex' style='color:var(--go)'>"+esc(m)+"</div>":""})()+
-      "<div class='bar'></div>"+
+      (extra ? "" : "<div class='bar'></div>")+
       "<button class='nx' type='button'>Далі →</button>";
   } else {
     f.innerHTML = head+
@@ -1826,7 +1826,7 @@ function done(ok,cmOnly,extra){
     renderTabs();
   }
   
-  if (ok) {
+  if (ok && !extra) {
     autoAdvanceTimer = setTimeout(()=>{ if(answered) start(); }, 2200);
   } else {
     setTimeout(()=>{try{document.querySelector('#fb').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}},60);
