@@ -137,6 +137,12 @@ h1 small{display:block;font-size:.72rem;font-weight:500;color:var(--mu);-webkit-
 .verb-badge.k-m{color:var(--k-m);background:color-mix(in srgb,var(--k-m) 14%,var(--card))}
 .opt.ax-s{color:var(--ax-s);border-color:color-mix(in srgb,var(--ax-s) 60%,transparent);background:color-mix(in srgb,var(--ax-s) 10%,var(--card))}
 .opt.ax-h{color:var(--ax-h);border-color:color-mix(in srgb,var(--ax-h) 60%,transparent);background:color-mix(in srgb,var(--ax-h) 10%,var(--card))}
+.fc-flip{flex:1 1 100%;padding:18px 16px;font-size:1.05rem;border-style:dashed;color:var(--sa)}
+.fc-back{flex:1 1 100%;display:grid;gap:10px;padding:14px 18px;border:2px solid var(--bd);border-radius:12px;background:color-mix(in srgb,var(--pr) 7%,var(--card));animation:pop .25s ease-out}
+.fc-r{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.fc-r span{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);font-weight:600}
+.fc-r b{font-size:1.35rem;font-weight:700}
+.opt.fc-yes,.opt.fc-no{flex:1 1 44%}
 .rt-badge{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:99px;background:var(--gob);color:var(--go);border:1px solid color-mix(in srgb,var(--go) 50%,transparent);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:none;vertical-align:middle}
 .opt.pp{font-weight:700;color:var(--sa);border-color:color-mix(in srgb,var(--sa) 70%,transparent);background:color-mix(in srgb,var(--sa) 13%,var(--card));letter-spacing:.03em}
 .opt.ok,.opt.ok:hover{border-color:var(--ok);background:var(--okb);color:var(--ok)}
@@ -399,6 +405,34 @@ button:focus-visible,input:focus-visible,.sent:focus-visible{outline:2px solid v
   box-shadow:0 6px 16px color-mix(in srgb,var(--c) 32%,transparent),inset 0 1px 0 rgba(255,255,255,.18);
 }
 .subtabs.catrow .subtab.on small,.subtabs.leafrow .subtab.on small{background:rgba(255,255,255,.24);color:#fff}
+
+/* ===== 3D Lernkarten ===== */
+.fc-scene{display:block;perspective:1100px;margin:12px 0 16px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.fc-inner{position:relative;display:grid;min-height:220px;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.75,.2,1)}
+.fc-scene.is-flipped .fc-inner{transform:rotateY(180deg)}
+.fc-face{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  min-height:220px;padding:26px 20px;border:1px solid color-mix(in srgb,var(--sa) 35%,var(--bd));border-radius:22px;
+  background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--pr) 17%,var(--card)),var(--card) 72%);
+  box-shadow:0 12px 32px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.07);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fc-face.back{transform:rotateY(180deg);background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--ok) 13%,var(--card)),var(--card) 72%);border-color:color-mix(in srgb,var(--ok) 35%,var(--bd))}
+.fc-word{font-size:clamp(2rem,8vw,3rem);font-weight:800;letter-spacing:-.04em;line-height:1.15;color:var(--tx);text-align:center;overflow-wrap:anywhere}
+.fc-translation{font-size:1rem;color:var(--mu);font-weight:500}
+.fc-hint{display:flex;align-items:center;gap:7px;margin-top:8px;color:var(--mu);font-size:.76rem;letter-spacing:.04em}
+.fc-hint i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sa);box-shadow:0 0 10px var(--pr-glow)}
+.fc-back-title{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mu);font-weight:700}
+.fc-back-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:4px}
+.fc-form{padding:14px 10px;border-radius:14px;background:var(--pl);border:1px solid var(--bd);text-align:center;min-width:0}
+.fc-form span{display:block;color:var(--mu);font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.fc-form b{display:block;color:var(--tx);font-size:clamp(1rem,4vw,1.3rem);overflow-wrap:anywhere}
+.fc-form b .ax-s,.fc-form b .ax-h{color:var(--ax-h)}
+.fc-tap{font-size:.78rem;color:var(--sa);font-weight:600}
+.fc-scene:focus-visible{outline:2px solid var(--pr);outline-offset:4px;border-radius:24px}
+#lab .tr-btn{padding:8px 16px;font-size:.84rem;border-style:solid;border-color:color-mix(in srgb,var(--sa) 40%,var(--bd));background:color-mix(in srgb,var(--pr) 8%,var(--card))}
+#lab .tr-text{margin-top:8px;font-size:.95rem;color:var(--tx);text-align:center}
+.card:has(.fc-scene) .sent{margin:0}
+@media(max-width:480px){.fc-inner,.fc-face{min-height:205px}.fc-face{padding:22px 14px}.fc-back-grid{gap:7px}.fc-form{padding:12px 6px}}
+@media(prefers-reduced-motion:reduce){.fc-inner{transition:none}}
+
 </style>
 </head>
 <body>
@@ -736,6 +770,15 @@ function verbItem(mode, v){
   const [inf, ua, aux, pii, prat, kind, pre] = v;
   const ax = aux === "s" ? "ist" : "hat", ox = aux === "s" ? "hat" : "ist";
   const kTxt = `<span class="kc k-${kind}">${KIND_TXT[kind]}</span>, ${PRE_TXT[pre]}`, axc = aux === "s" ? "ax-s" : "ax-h";
+  if(mode === "card"){
+    const corr = `${ax} ${pii}`;
+    return { card: 1, s: VERB_HTML(inf, "Картка", kind), a: "know", front: inf,
+      ans: `${inf} — ${prat}, ${corr}`,
+      ansH: `${inf} — ${prat}, <span class="${axc}">${ax}</span> ${pii}`,
+      cardBack: `<div class="fc-r"><span>Präteritum · er/sie/es</span><b>${prat}</b></div><div class="fc-r"><span>Partizip II</span><b><span class="${axc}">${ax}</span> ${pii}</b></div>`,
+      ex: `${kTxt}: ${inf} → ${prat} → <span class="${axc}">${ax}</span> ${pii}`,
+      lbl: ua, full: `${inf}. ${prat}. ${corr}`, alt: [] };
+  }
   if(mode === "part"){
     const corr = `${ax} ${pii}`;
     const opts = uniq([corr, `${ax} ${inf}`, `${ax} ${pii.replace("ge", "")}`, `${ox} ${pii}`, `${ox} ${inf}`, `${ax} ge${pii}`]).slice(0, 4);
@@ -754,7 +797,7 @@ function verbItem(mode, v){
     ex: `${kTxt}: ${inf} → ${prat}`, lbl: ua, full: `${inf}. ${prat}`, alt: [] };
 }
 
-const TOPICS = [{ id: "part", label: "Partizip II" }, { id: "prat", label: "Präteritum" }];
+const TOPICS = [{ id: "part", label: "Partizip II" }, { id: "prat", label: "Präteritum" }, { id: "card", label: "🃏 Карточки" }];
 const CATN = { w: "🧱 Schwache Verben", s: "💪 Starke Verben", m: "🔀 Gemischte Verben" };
 const TITLE_KIND = { w: "SCHWACH", s: "STARK", m: "GEMISCHT" };
 const PREFS = [{ k: "n", label: "Ohne Präfix" }, { k: "t", label: "Trennbar" }, { k: "u", label: "Untrennbar" }];
@@ -1635,7 +1678,7 @@ leafList.sort((a, b) => (LVL_ORD[a.lvl] - LVL_ORD[b.lvl])
 const TABS = leafList.map(o => ({
   id: o.id, lvl: o.lvl, grp: o.tp, kind: o.kind, cat: `${pfx(o.lvl)}${o.tp}_${o.kind}`, ab: null, pre: o.pre,
   label: PREFS.find(p => p.k === o.pre).label,
-  title: `${o.lvl} · ${o.tp === "part" ? "PARTIZIP II" : "PRÄTERITUM"} · ${TITLE_KIND[o.kind]} · ${PRE_NAME[o.pre]}`,
+  title: `${o.lvl} · ${o.tp === "part" ? "PARTIZIP II" : o.tp === "card" ? "KARTEN" : "PRÄTERITUM"} · ${TITLE_KIND[o.kind]} · ${PRE_NAME[o.pre]}`,
   ph: o.tp === "part" ? "Введи hat/ist + Partizip II …" : "Введи Präteritum (er/sie/es) …"
 }));
 const ITEMS = {};
@@ -1671,10 +1714,10 @@ const catXp = id => Math.max(0, Math.min(catMax(id), (S[id].x || 0) - (S[id].p |
 const calcXp = () => TABS.reduce((a, t) => a + catXp(t.id), 0);
 const bump = (t, net) => { t.x++; t.p += 1 - net; };   // net = зміна EXP: +1, 0 або −1
 
-let tab = TABS[0].id, cur = 0, answered = false, picked = -1, curOpts = [], tm, reviewMode = false, auxPhase = false;
+let tab = TABS[0].id, cur = 0, answered = false, picked = -1, curOpts = [], tm, reviewMode = false, auxPhase = false, fcFlipped = false;
 const TB = () => TABS.find(t => t.id === tab);
 let mode = store.get("pp-mode") === "type" ? "type" : "mc";
-const isMc = () => mode === "mc";
+const isMc = () => mode === "mc" || TB().grp === "card";
 const items = () => ITEMS[tab];
 const T = () => S[tab];
 const pool = () => items().map((_, i) => i);
@@ -1696,6 +1739,7 @@ function speak(text){
 function getSpeechText(){
   const it = items()[cur];
   if(!it) return null;
+  if(it.card && !fcFlipped) return it.front;
   return it.full;
 }
 function speakCurrent(){ speak(getSpeechText()); }
@@ -1729,6 +1773,7 @@ function renderTabs(){
 }
 function renderModes(){
   const b = $("modeBtn");
+  b.hidden = TB().grp === "card";
   b.textContent = mode === "mc" ? "👆 Обери" : "✏️ Впиши";
   b.title = mode === "mc" ? "Зараз вибір варіантів. Натисніть, щоб вводити вручну." : "Зараз ручний ввід. Натисніть, щоб обирати варіанти.";
 }
@@ -1742,8 +1787,18 @@ function renderCard(){
   const it = items()[cur], t = T(), tb = TB();
   if(reviewMode) $("title").innerHTML = `🔁 РОБОТА НАД ПОМИЛКАМИ · залишилось <span class="rv-count">${reviewQueue().length}<i>/</i>${reviewPool().length}</span>`;
   else { $("title").textContent = tb.title; if(isRetryCard) $("title").insertAdjacentHTML("beforeend", '<span class="rt-badge">🔁 повтор</span>'); }
-  $("sent").innerHTML = it.s;
-  $("sent").title = "Натисни, щоб почути німецькою";
+  if(it.card){
+    const flipped = !!fcFlipped;
+    const back = it.cardBack || "";
+    const m = back.match(/<div class="fc-r"><span>Präteritum[^<]*<\/span><b>(.*?)<\/b><\/div><div class="fc-r"><span>Partizip II<\/span><b>(.*?)<\/b><\/div>/);
+    const prat = m ? m[1] : "";
+    const part = m ? m[2] : "";
+    $("sent").innerHTML = `<span class="fc-scene${flipped ? " is-flipped" : ""}" id="flashcard" role="button" tabindex="0" aria-label="Karte umdrehen"><span class="fc-inner"><span class="fc-face front"><span class="fc-back-title">Wortschatz · Verb</span><span class="fc-word">${it.front || stripHTML(it.s)}</span><span class="fc-tap">Tippe auf die Karte</span><span class="fc-hint"><i></i> Rückseite ansehen</span></span><span class="fc-face back"><span class="fc-back-title">Vergangenheitsformen</span><span class="fc-back-grid"><span class="fc-form"><span>Präteritum · er/sie/es</span><b>${prat}</b></span><span class="fc-form"><span>Partizip II</span><b>${part}</b></span></span><span class="fc-tap">Tippe erneut zum Umdrehen</span></span></span></span>`;
+    $("sent").title = "Нажми на карточку, чтобы перевернуть";
+  } else {
+    $("sent").innerHTML = it.s;
+    $("sent").title = "Натисни, щоб почути німецькою";
+  }
   $("scheme").innerHTML = it.sch || "";
   renderLab();
   $("inp").placeholder = tb.ph || "Введи відповідь …";
@@ -1762,8 +1817,28 @@ function drawOpts(list, cls, step, keep){
     curOpts.map((x, j) => `<button class="opt ${cls}${cls === "aux" ? (x === "ist" ? " ax-s" : x === "hat" ? " ax-h" : "") : ""}" data-o="${j}"><span class="n">${j + 1}</span>${x}</button>`).join("");
   if(keep) $("opts").insertAdjacentHTML("beforeend", html); else $("opts").innerHTML = html;
 }
+function flipCard(){
+  const it = items()[cur];
+  if(!it || !it.card) return;
+  fcFlipped = !fcFlipped;
+  picked = -1;
+  $("flashcard")?.classList.toggle("is-flipped", fcFlipped);
+  if(fcFlipped){
+    curOpts = ["Знаю", "Не знаю"];
+    $("opts").innerHTML = '<button class="opt fc-yes" data-o="0"><span class="n">1</span>✓ Знаю</button><button class="opt fc-no" data-o="1"><span class="n">2</span>✗ Не знаю</button>';
+  } else {
+    curOpts = ["Показати відповідь"];
+    $("opts").innerHTML = "";
+  }
+}
 function renderOpts(){
   const it = items()[cur];
+  fcFlipped = false;
+  if(it.card){
+    auxPhase = false; curOpts = ["Знаю", "Не знаю"];
+    $("opts").innerHTML = "";
+    return;
+  }
   auxPhase = !!it.aux;
   if(auxPhase) drawOpts(it.aux, "aux", "Крок 1 із 2 · обери допоміжне дієслово");
   else { curOpts = it.options ? sh(it.options) : [];
@@ -1771,6 +1846,10 @@ function renderOpts(){
 }
 function markOpts(){
   const it = items()[cur];
+  if(it.card){
+    document.querySelectorAll("#opts .opt").forEach((b, j) => { b.disabled = true; if(j === picked) b.classList.add(picked === 0 ? "ok" : "er"); });
+    return;
+  }
   const a = it.aux ? (auxPhase ? it.auxOk : it.ppOk) : it.a;
   document.querySelectorAll("#opts .opt:not(.done)").forEach((b, j) => {
     b.disabled = true;
@@ -1788,7 +1867,7 @@ function renderReviewBtn(){
 function showFb(ok, i){
   const f = $("fb"), it = items()[i];
   f.className = "fb " + (ok ? "ok" : "er");
-  f.innerHTML = `<div class="k">${ok ? "✓ ПРАВИЛЬНО · +1 EXP" : "✗ НЕПРАВИЛЬНО · −1 EXP"}</div>
+  f.innerHTML = `<div class="k">${it.card ? (ok ? "✓ ЗНАЮ · +1 EXP" : "✗ ПОВТОРИМО · −1 EXP") : (ok ? "✓ ПРАВИЛЬНО · +1 EXP" : "✗ НЕПРАВИЛЬНО · −1 EXP")}</div>
     <div class="ans" title="Натисни, щоб прослухати">${it.ansH || stripHTML(it.ans || it.a)}</div>
     <div class="ex">${it.ex}</div>${ok ? '<div class="bar"></div>' : ''}`;
   const ansEl = f.querySelector(".ans");
@@ -1960,6 +2039,10 @@ function check(){
 function pick(j){
   if(answered || !isMc()) return;
   const it = items()[cur];
+  if(it.card){
+    if(!fcFlipped){ flipCard(); return; }
+    picked = j; finish(j === 0); return;
+  }
   picked = j;
   if(it.aux && auxPhase){
     if(curOpts[j] !== it.auxOk){ finish(false); return; }
@@ -2055,6 +2138,14 @@ function dragRail(el){
   el.addEventListener("wheel", e => { if(Math.abs(e.deltaY) > Math.abs(e.deltaX) && el.scrollWidth > el.clientWidth){ el.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
 }
 ["lvl", "tabs", "subtabs", "ablrow", "leaftabs"].forEach(id => dragRail($(id)));
+$("sent").addEventListener("click", e => {
+  if(e.target.closest("#flashcard")){ e.stopPropagation(); if(items()[cur]?.card) flipCard(); }
+});
+$("sent").addEventListener("keydown", e => {
+  if((e.key === "Enter" || e.key === " ") && e.target.closest("#flashcard")){
+    e.preventDefault(); if(items()[cur]?.card) flipCard();
+  }
+});
 $("modeBtn").onclick = () => {
   mode = mode === "mc" ? "type" : "mc"; store.set("pp-mode", mode);
   clearTimeout(tm);
@@ -2069,7 +2160,7 @@ $("chk").onclick = check;
 $("showSolBtn").onclick = showSol;
 $("fb").addEventListener("click", () => { if(answered && isMc()){ clearTimeout(tm); advance(); } });
 $("speakBtn").onclick = speakCurrent;
-$("sent").addEventListener("click", () => { if(window.getSelection().toString().trim().length === 0) speakCurrent(); });
+$("sent").addEventListener("click", e => { if(!e.target.closest("#flashcard") && window.getSelection().toString().trim().length === 0) speakCurrent(); });
 $("complete").addEventListener("click", e => { if(e.target.id === "complete") hideComplete(); });
 $("errs").addEventListener("click", e => { if(e.target.id === "errs") closeErrors(); });
 
@@ -2079,6 +2170,7 @@ document.addEventListener("keydown", e => {
   if(e.target.closest && e.target.closest("input,textarea")) return;
   if(answered){ if(e.key === "Enter"){ e.preventDefault(); advance(); } return; }
   if(e.target.closest && e.target.closest("button") && !/^[1-9]$/.test(e.key)) return;
+  if(items()[cur].card && !fcFlipped && (e.key === " " || e.key === "Enter")){ e.preventDefault(); pick(0); return; }
   const j = +e.key - 1;
   if(j >= 0 && j < curOpts.length) pick(j);
 });
