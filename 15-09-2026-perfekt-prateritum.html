@@ -104,7 +104,15 @@ h1 small{display:block;font-size:.72rem;font-weight:500;color:var(--mu);-webkit-
 .lab{margin:0 0 12px;font-size:.8rem;line-height:1.4;font-weight:400;color:var(--mu)}
 .lab:empty{display:none}
 .tr-btn{font:inherit;font-size:.78rem;font-weight:500;color:var(--mu);background:transparent;border:1px dashed var(--bd);border-radius:99px;padding:4px 12px;cursor:pointer;transition:all .18s}
-.tr-btn:hover{color:var(--tx);border-color:var(--pr)}
+ .tr-btn:hover{color:var(--tx);border-color:var(--pr)}
+#lab{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:18px 0 4px;min-height:42px}
+#lab .tr-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:190px;padding:11px 22px;
+  border:1px solid color-mix(in srgb,var(--sa) 55%,var(--bd));border-radius:14px;
+  color:var(--tx);font-size:.9rem;font-weight:700;letter-spacing:.01em;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--pr) 22%,var(--card)),color-mix(in srgb,var(--pe) 15%,var(--card)));
+  box-shadow:0 5px 16px var(--pr-glow),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .18s,box-shadow .18s}
+#lab .tr-btn:active{transform:scale(.97)}
+#lab .tr-text{margin-top:7px;padding:9px 16px;border-radius:12px;background:var(--pl);color:var(--tx);font-size:.95rem;max-width:100%}
 .tr-text{font-size:.84rem;line-height:1.4;color:var(--mu)}
 .rv-count{display:inline-block;margin-left:8px;padding:2px 11px;border-radius:99px;background:var(--pr);color:#fff;font-weight:700;font-size:.95em;letter-spacing:0;text-transform:none;vertical-align:middle;box-shadow:0 2px 8px var(--pr-glow)}
 .rv-count i{font-style:normal;opacity:.7;font-weight:500;margin:0 2px}
@@ -414,16 +422,32 @@ button:focus-visible,input:focus-visible,.sent:focus-visible{outline:2px solid v
   min-height:220px;padding:26px 20px;border:1px solid color-mix(in srgb,var(--sa) 35%,var(--bd));border-radius:22px;
   background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--pr) 17%,var(--card)),var(--card) 72%);
   box-shadow:0 12px 32px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.07);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.fc-face.back{transform:rotateY(180deg);background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--ok) 13%,var(--card)),var(--card) 72%);border-color:color-mix(in srgb,var(--ok) 35%,var(--bd))}
+.fc-face.back{transform:rotateY(180deg);background:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(--pr) 20%,var(--card)),transparent 55%),linear-gradient(155deg,color-mix(in srgb,var(--card) 97%,var(--pr)),var(--card));border-color:color-mix(in srgb,var(--pr) 38%,var(--bd))}
 .fc-word{font-size:clamp(2rem,8vw,3rem);font-weight:800;letter-spacing:-.04em;line-height:1.15;color:var(--tx);text-align:center;overflow-wrap:anywhere}
 .fc-translation{font-size:1rem;color:var(--mu);font-weight:500}
 .fc-hint{display:flex;align-items:center;gap:7px;margin-top:8px;color:var(--mu);font-size:.76rem;letter-spacing:.04em}
 .fc-hint i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sa);box-shadow:0 0 10px var(--pr-glow)}
-.fc-back-title{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mu);font-weight:700}
-.fc-back-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:4px}
-.fc-form{padding:14px 10px;border-radius:14px;background:var(--pl);border:1px solid var(--bd);text-align:center;min-width:0}
-.fc-form span{display:block;color:var(--mu);font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
-.fc-form b{display:block;color:var(--tx);font-size:clamp(1rem,4vw,1.3rem);overflow-wrap:anywhere}
+.fc-back-title{font-size:.66rem;letter-spacing:.19em;text-transform:uppercase;color:var(--mu);font-weight:800;text-align:center;margin-bottom:3px}
+.fc-back-grid{display:grid;grid-template-columns:1fr;gap:10px;width:100%;margin-top:7px;counter-reset:verbform}
+.fc-form{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;
+  padding:13px 16px 13px 13px;border-radius:15px;overflow:hidden;min-width:0;text-align:left;
+  background:linear-gradient(112deg,color-mix(in srgb,var(--pr) 13%,var(--card)),color-mix(in srgb,var(--card) 96%,var(--pl)));
+  border:1px solid color-mix(in srgb,var(--bd) 72%,var(--sa) 28%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 5px 13px rgba(0,0,0,.10);
+  transition:transform .2s,border-color .2s,box-shadow .2s}
+.fc-form::before{counter-increment:verbform;content:"0" counter(verbform);display:grid;place-items:center;
+  width:31px;height:31px;border-radius:10px;font-size:.67rem;font-weight:800;letter-spacing:.04em;
+  color:var(--sa);background:color-mix(in srgb,var(--pr) 19%,var(--card));
+  border:1px solid color-mix(in srgb,var(--pr) 34%,var(--bd))}
+.fc-form::after{content:"";position:absolute;left:0;top:13px;bottom:13px;width:2px;border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,var(--sa),color-mix(in srgb,var(--pr) 35%,transparent));opacity:.85}
+.fc-form span{display:block;color:var(--mu);font-size:.65rem;font-weight:800;letter-spacing:.105em;text-transform:uppercase;line-height:1.35}
+.fc-form b{display:block;color:var(--tx);font-size:clamp(1.02rem,4vw,1.28rem);font-weight:800;letter-spacing:-.025em;overflow-wrap:anywhere;text-align:right}
+.fc-form b .ax-s,.fc-form b .ax-h{color:var(--tx)}
+.fc-form:nth-child(1){border-color:color-mix(in srgb,var(--sa) 30%,var(--bd))}
+.fc-form:nth-child(2){background:linear-gradient(112deg,color-mix(in srgb,var(--ok) 8%,var(--card)),var(--card))}
+.fc-form:nth-child(3){background:linear-gradient(112deg,color-mix(in srgb,var(--sa) 8%,var(--card)),var(--card))}
+.fc-form:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--sa) 55%,var(--bd));box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 18px rgba(0,0,0,.15)}
 .fc-form b .ax-s,.fc-form b .ax-h{color:var(--ax-h)}
 .fc-tap{font-size:.78rem;color:var(--sa);font-weight:600}
 .fc-scene:focus-visible{outline:2px solid var(--pr);outline-offset:4px;border-radius:24px}
@@ -444,8 +468,8 @@ button:focus-visible,input:focus-visible,.sent:focus-visible{outline:2px solid v
     <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Тема">🌙</button>
   </div>
 
-  <div class="tabs" id="tabs"></div>
   <div class="subtabs lvlrow" id="lvl"><button class="subtab" type="button" data-t="A1">A1</button><button class="subtab" type="button" data-t="A2">A2</button><button class="subtab" type="button" data-t="B1">B1</button><button class="subtab" type="button" data-t="B2">B2</button></div>
+  <div class="tabs" id="tabs"></div>
   <div class="subtabs catrow" id="subtabs"></div>
   <div class="subtabs ablrow" id="ablrow" hidden></div>
   <div class="subtabs leafrow" id="leaftabs"></div>
@@ -766,13 +790,52 @@ const PRE_TXT  = { n: "ohne Präfix", t: "trennbar", u: "untrennbar" };
 const uniq = a => [...new Set(a)];
 const VERB_HTML = (inf, tag, kind) => `<span class="vinf k-${kind}" style="font-size:1.45rem;font-weight:700;color:var(--tx)">${inf}</span> <span class="verb-badge k-${kind}">${tag}</span>`;
 const KIND_TXT = { s: "stark", w: "schwach", m: "gemischt" };
+
+/* 3. Person Singular Präsens: unregelmäßige Stammformen + regelmäßige Bildung */
+const PRESENT3_IRREG = {
+  essen:"isst", fahren:"fährt", geben:"gibt", halten:"hält", helfen:"hilft",
+  laufen:"läuft", lesen:"liest", nehmen:"nimmt", schlafen:"schläft",
+  sehen:"sieht", sprechen:"spricht", tragen:"trägt", waschen:"wäscht",
+  rufen:"ruft", fangen:"fängt", laden:"lädt", stehen:"steht", gehen:"geht",
+  kommen:"kommt", leihen:"leiht", steigen:"steigt", ziehen:"zieht",
+  finden:"findet", tun:"tut", heben:"hebt", steigen:"steigt", liegen:"liegt",
+  heißen:"heißt", schwimmen:"schwimmt", schreiben:"schreibt",
+  trinken:"trinkt", sitzen:"sitzt", scheinen:"scheint", klingen:"klingt",
+  fliegen:"fliegt", bleiben:"bleibt", bieten:"bietet", treiben:"treibt",
+  beginnen:"beginnt", bekommen:"bekommt", besitzen:"besitzt",
+  bestehen:"besteht", streichen:"streicht", binden:"bindet",
+  schieben:"schiebt", verstehen:"versteht", verbinden:"verbindet",
+  unternehmen:"unternimmt", wenden:"wendet", denken:"denkt",
+  kennen:"kennt", nennen:"nennt"
+};
+const SEPARABLE_PREFIXES = ["herunter","vorbei","weiter","zurück","statt","teil","fern","durch","ab","an","auf","aus","ein","mit","nach","um","vor","zu","weh"];
+function present3(inf, pre){
+  const reflexive = /^sich\s+/.test(inf);
+  let word = inf.replace(/^sich\s+/,"");
+  let prefix = "";
+  if(pre === "t"){
+    const found = SEPARABLE_PREFIXES.find(x => word.startsWith(x) && word.length > x.length);
+    if(found){ prefix = found; word = word.slice(found.length); }
+  }
+  let form = PRESENT3_IRREG[word];
+  if(!form){
+    let stem = word.replace(/en$/,"").replace(/n$/,"");
+    if(/[dt]$/.test(stem) || /[^aeiouäöü][mn]$/.test(stem)) form = stem + "et";
+    else form = stem + "t";
+    if(/[sßxz]$/.test(stem)) form = stem + "t";
+  }
+  if(prefix) form += " " + prefix;
+  if(reflexive) form += " sich";
+  return form;
+}
+
 function verbItem(mode, v){
   const [inf, ua, aux, pii, prat, kind, pre] = v;
   const ax = aux === "s" ? "ist" : "hat", ox = aux === "s" ? "hat" : "ist";
   const kTxt = `<span class="kc k-${kind}">${KIND_TXT[kind]}</span>, ${PRE_TXT[pre]}`, axc = aux === "s" ? "ax-s" : "ax-h";
   if(mode === "card"){
     const corr = `${ax} ${pii}`;
-    return { card: 1, s: VERB_HTML(inf, "Картка", kind), a: "know", front: inf,
+    return { card: 1, s: VERB_HTML(inf, "Картка", kind), a: "know", front: inf, present3: present3(inf, pre),
       ans: `${inf} — ${prat}, ${corr}`,
       ansH: `${inf} — ${prat}, <span class="${axc}">${ax}</span> ${pii}`,
       cardBack: `<div class="fc-r"><span>Präteritum · er/sie/es</span><b>${prat}</b></div><div class="fc-r"><span>Partizip II</span><b><span class="${axc}">${ax}</span> ${pii}</b></div>`,
@@ -1791,9 +1854,10 @@ function renderCard(){
     const flipped = !!fcFlipped;
     const back = it.cardBack || "";
     const m = back.match(/<div class="fc-r"><span>Präteritum[^<]*<\/span><b>(.*?)<\/b><\/div><div class="fc-r"><span>Partizip II<\/span><b>(.*?)<\/b><\/div>/);
-    const prat = m ? m[1] : "";
-    const part = m ? m[2] : "";
-    $("sent").innerHTML = `<span class="fc-scene${flipped ? " is-flipped" : ""}" id="flashcard" role="button" tabindex="0" aria-label="Karte umdrehen"><span class="fc-inner"><span class="fc-face front"><span class="fc-back-title">Wortschatz · Verb</span><span class="fc-word">${it.front || stripHTML(it.s)}</span><span class="fc-tap">Tippe auf die Karte</span><span class="fc-hint"><i></i> Rückseite ansehen</span></span><span class="fc-face back"><span class="fc-back-title">Vergangenheitsformen</span><span class="fc-back-grid"><span class="fc-form"><span>Präteritum · er/sie/es</span><b>${prat}</b></span><span class="fc-form"><span>Partizip II</span><b>${part}</b></span></span><span class="fc-tap">Tippe erneut zum Umdrehen</span></span></span></span>`;
+    const prat = m ? stripHTML(m[1]) : "";
+    const part = m ? stripHTML(m[2]).replace(/^(?:hat|ist)\\s+/i, "") : "";
+    const level = TB().lvl || "A1";
+    $("sent").innerHTML = `<span class="fc-scene${flipped ? " is-flipped" : ""}" id="flashcard" role="button" tabindex="0" aria-label="Karte umdrehen"><span class="fc-inner"><span class="fc-face front"><span class="fc-back-title">Wortschatz · ${level}</span><span class="fc-word">${it.front || stripHTML(it.s)}</span><span class="fc-tap">Tippe auf die Karte</span><span class="fc-hint"><i></i> Rückseite ansehen</span></span><span class="fc-face back"><span class="fc-back-title">Drei wichtige Verbformen</span><span class="fc-back-grid"><span class="fc-form"><span>Präsens · er/sie/es</span><b>${it.present3 || "—"}</b></span><span class="fc-form"><span>Präteritum · er/sie/es</span><b>${prat || "—"}</b></span><span class="fc-form"><span>Partizip II</span><b>${part || "—"}</b></span></span><span class="fc-tap">Tippe erneut zum Umdrehen</span></span></span></span>`;
     $("sent").title = "Нажми на карточку, чтобы перевернуть";
   } else {
     $("sent").innerHTML = it.s;
