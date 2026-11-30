@@ -8,7 +8,7 @@
 <script src="sync.js"></script>
 <script>
 (function(){var T=['light','dark','autumn','winter','sakura','candy'],t=null;try{t=localStorage.getItem('pp-theme')}catch(e){}
-document.documentElement.setAttribute('data-theme',T.indexOf(t)>-1?t:'dark');})();
+document.documentElement.setAttribute('data-theme',T.indexOf(t)>-1?t:'winter');})();
 </script>
 <style>
 :root{
@@ -109,6 +109,9 @@ h1 small{display:block;font-size:.72rem;font-weight:500;color:var(--mu);-webkit-
 .opts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .opt{flex:1 1 44%;min-height:44px;padding:11px 16px;font-size:.98rem;text-align:center;
   border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;font:inherit;font-weight:600;cursor:pointer;transition:all .2s}
+.step{flex:1 1 100%;font-size:.84rem;color:var(--mu);margin-bottom:2px}
+.opt.aux{font-size:1.08rem;letter-spacing:.02em}
+.opt.pp{font-weight:700;color:var(--sa);border-color:color-mix(in srgb,var(--sa) 70%,transparent);background:color-mix(in srgb,var(--sa) 13%,var(--card));letter-spacing:.03em}
 .opt.ok,.opt.ok:hover{border-color:var(--ok);background:var(--okb);color:var(--ok)}
 .opt.er,.opt.er:hover{border-color:var(--no);background:var(--nob);color:var(--no);animation:shake .4s}
 .opt:disabled{cursor:default}.opt:disabled:not(.ok):not(.er){opacity:.45}
@@ -298,8 +301,12 @@ button:focus-visible,input:focus-visible,.sent:focus-visible{outline:2px solid v
 :root[data-theme="sakura"] .sound-toggle,:root[data-theme="candy"] .sound-toggle,
 :root[data-theme="sakura"] .theory-top-toggle,:root[data-theme="candy"] .theory-top-toggle{border-width:2px}
 /* ===== ЕФЕКТИ-ДОЩИКИ ПІД ТЕМУ ===== */
-.fx-toggle{right:144px}
+.fx-toggle{right:100px}
 .fx-toggle.off{opacity:.45;filter:grayscale(1)}
+/* Кнопки шапки: однаковий розмір і відстань, нормальне натискання на телефоні */
+.header-wrap .theme-toggle,.header-wrap .sound-toggle,.header-wrap .fx-toggle{width:42px;height:42px;top:0;z-index:5;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.theme-toggle{right:0}.sound-toggle{right:50px}.fx-toggle{right:100px}
+@media(hover:none){.theme-toggle:hover,.sound-toggle:hover,.fx-toggle:hover{transform:none;border-color:var(--bd)}}
 .mp{position:fixed;top:-30px;pointer-events:none;z-index:60;animation:mcFall linear both}
 .mp.up{top:auto;bottom:-30px;animation-name:mcRise}
 @keyframes mcFall{0%{opacity:0}12%{opacity:var(--o,.4)}85%{opacity:var(--o,.4)}to{transform:translate(var(--dx),112vh) rotate(var(--rot));opacity:0}}
@@ -309,19 +316,78 @@ button:focus-visible,input:focus-visible,.sent:focus-visible{outline:2px solid v
 .mp.bub{border-radius:50%;border:2px solid rgba(255,255,255,.85);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(150,195,255,.35));box-shadow:0 0 0 1px rgba(110,150,255,.35)}
 .mp.fly{border-radius:50%;background:#fff3a0;box-shadow:0 0 10px 4px rgba(255,235,120,.7)}
 @media (prefers-reduced-motion:reduce){.mp{display:none}}
+/* ===== Оформлення як у Passiv-тренажері: плавна полоса вкладок, читабельна теорія, красиві правила ===== */
+.tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch;padding:4px 2px 8px;scroll-padding:0 16px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .tab{scroll-snap-align:none}
+.theory-card{padding:26px 22px;border-radius:22px;line-height:1.65}
+.theory-card h1{line-height:1.25}
+.theory-card h2{font-size:1.2rem;margin:30px 0 12px;padding:10px 14px;border-bottom:none;border-left:4px solid var(--sa);border-radius:12px;background:linear-gradient(90deg,var(--pl),transparent)}
+.theory-card h2:first-child{margin-top:0}
+.theory-card h3{margin:20px 0 8px;font-size:1.02rem}
+.theory-card p,.theory-card li{font-size:.95rem;line-height:1.72;margin:8px 0}
+.theory-card ul{list-style:none;padding-left:2px}
+.theory-card li{position:relative;padding-left:22px}
+.theory-card li::before{content:"▸";position:absolute;left:4px;top:0;color:var(--sa);font-weight:700}
+.theory-card .rule-box,.theory-card .tip-box{border-radius:14px;border-left-width:5px;box-shadow:0 4px 14px rgba(0,0,0,.12);line-height:1.7;padding:13px 16px}
+.theory-card .example{border-radius:14px;line-height:1.85;font-size:.94rem;padding:13px 16px}
+.theory-card table{border-radius:12px;overflow:hidden}
+.theory-card th{padding:10px 12px}
+.theory-card td{padding:9px 12px;line-height:1.55}
+.theory-card tr:nth-child(even) td{background:rgba(127,127,127,.05)}
+.theory-card code{padding:1px 6px;border-radius:6px;background:var(--pl)}
+.subtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;padding:2px 2px 10px;justify-content:flex-start}
+.subtabs::-webkit-scrollbar{display:none}
+.subtabs[hidden]{display:none}
+.subtab{flex-shrink:0;border:1px solid var(--bd);background:transparent;color:var(--mu);border-radius:99px;padding:5px 11px;font:inherit;font-size:.78rem;white-space:nowrap;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.subtab small{font-size:.68rem;padding:0 6px;border-radius:99px;background:var(--pl);color:var(--mu)}
+.subtab.on{background:var(--sa);border-color:var(--sa);color:#fff}
+.subtab.on small{background:rgba(255,255,255,.2);color:#fff}
+.subtabs,.tabs{cursor:default}
+.tabs.grab,.subtabs.grab{cursor:grabbing}
+.tabs,.subtabs{user-select:none;-webkit-user-select:none}
+.subtabs.lvlrow{margin-bottom:4px}
+.subtab.soon{opacity:.45;cursor:default}
+.subtabs.leafrow{padding-bottom:10px}
+/* Кольорові групи кнопок: рівні · тип дієслова · приставка */
+#lvl{--c:#7d8fa6}#subtabs{--c:#9c9488}#leaftabs{--c:#6b7079}
+.subtabs .subtab{border-color:color-mix(in srgb,var(--c) 55%,transparent);color:var(--c);font-weight:600}
+.subtabs .subtab small{background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.subtabs .subtab.on{background:var(--c);border-color:var(--c);color:#fff}
+.subtabs .subtab.on small{background:rgba(255,255,255,.22);color:#fff}
+/* Картки категорій і приставок: м'який градієнт, тінь, плавний ховер */
+.subtabs.catrow .subtab,.subtabs.leafrow .subtab{
+  padding:8px 14px;border-radius:12px;font-weight:600;font-size:.8rem;color:var(--tx);
+  border:1px solid color-mix(in srgb,var(--c) 38%,transparent);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 16%,transparent),color-mix(in srgb,var(--c) 6%,transparent));
+  box-shadow:0 2px 6px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .15s ease,box-shadow .2s ease,background .2s ease;
+}
+.subtabs.catrow .subtab small,.subtabs.leafrow .subtab small{font-weight:700;padding:1px 7px;color:var(--tx);background:color-mix(in srgb,var(--c) 22%,transparent)}
+@media(hover:hover){.subtabs.catrow .subtab:hover,.subtabs.leafrow .subtab:hover{transform:translateY(-1px);box-shadow:0 4px 12px color-mix(in srgb,var(--c) 22%,transparent)}}
+.subtabs.catrow .subtab:active,.subtabs.leafrow .subtab:active{transform:scale(.97)}
+.subtabs.catrow .subtab.on,.subtabs.leafrow .subtab.on{
+  color:#fff;border-color:transparent;
+  background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 72%,#000));
+  box-shadow:0 6px 16px color-mix(in srgb,var(--c) 32%,transparent),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.subtabs.catrow .subtab.on small,.subtabs.leafrow .subtab.on small{background:rgba(255,255,255,.24);color:#fff}
 </style>
 </head>
 <body>
 <div class="w">
   <div class="header-wrap">
     <h1>Perfekt & Präteritum<small>Минулі часи в німецькій мові · Теорія та практика</small></h1>
-    <button class="fx-toggle theory-top-toggle" id="fx-toggle" onclick="toggleFx()" title="Ефекти">✨</button>
-    <button class="theory-top-toggle" onclick="openTheory()" title="Перейти до теорії">📖</button>
+    <button class="fx-toggle" id="fx-toggle" onclick="toggleFx()" title="Ефекти">✨</button>
     <button class="sound-toggle" id="sound-toggle" onclick="toggleSound()" title="Звукові ефекти">🔔</button>
     <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Тема">🌙</button>
   </div>
 
   <div class="tabs" id="tabs"></div>
+  <div class="subtabs lvlrow" id="lvl"><button class="subtab" type="button" data-t="A1">A1</button><button class="subtab" type="button" data-t="A2">A2</button><button class="subtab" type="button" data-t="B1">B1</button><button class="subtab" type="button" data-t="B2">B2</button></div>
+  <div class="subtabs catrow" id="subtabs"></div>
+  <div class="subtabs ablrow" id="ablrow" hidden></div>
+  <div class="subtabs leafrow" id="leaftabs"></div>
   <div class="pg"><i id="bar"></i></div>
 
   <div class="stats-panel">
@@ -361,7 +427,7 @@ button:focus-visible,input:focus-visible,.sent:focus-visible{outline:2px solid v
 
   <div class="xp" id="xp" data-r="0">
     <div class="xh">
-      <span class="xl"><i class="xg"></i>EXP цієї категорії</span>
+      <span class="xl"><i class="xg"></i>Загальний EXP</span>
       <span class="xv"><b id="xt">0</b><small id="xn">/ 24</small><em class="xpop" id="xpop"></em></span>
     </div>
     <div class="xrank">
@@ -375,125 +441,9 @@ button:focus-visible,input:focus-visible,.sent:focus-visible{outline:2px solid v
     <div class="foot-row">
       <button class="btn danger" id="reviewBtn" style="display:none" onclick="openErrors()"></button>
     </div>
-    <button class="btn p theory-btn" id="theory-btn" onclick="toggleTheory()">📖 Конспект (Теорія)</button>
   </div>
 
-  <div class="cheat" id="glossary"></div>
 
-  <!-- === ПОВНА ТЕОРІЯ === -->
-  <div id="theory-section">
-    <div class="theory-card">
-      <h1 style="margin-bottom:8px;font-size:1.4rem;background:linear-gradient(135deg,var(--sa),var(--pe));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Три минулі часи в німецькій мові</h1>
-      <p style="text-align:center;margin:0 0 18px"><em>Perfekt · Präteritum · Plusquamperfekt — коли вживати, як утворювати та як не плутати</em></p>
-
-      <div class="rule-box">🧭 <strong>ГОЛОВНА РІЗНИЦЯ:</strong><br>
-      • <strong>Perfekt</strong> (<em>Ich habe gelernt</em>) — переважно жива розмова, приватні повідомлення, листування з друзями.<br>
-      • <strong>Präteritum</strong> (<em>Ich lernte / Ich war</em>) — письмові розповіді, книги, новини; але для <strong>sein, haben</strong> і <strong>модальних дієслів</strong> — також і в розмові!<br>
-      • <strong>Plusquamperfekt</strong> (<em>Ich hatte gelernt</em>) — подія, яка відбулася <strong>ще раніше</strong> за іншу минулу подію.</div>
-
-      <h2>1. 🔵 Perfekt — минулий час у розмові</h2>
-      <p><strong>Формула:</strong> <code>haben / sein</code> (на 2-му місці) + <code>Partizip II</code> (у кінці речення).</p>
-      <div class="example">
-        Ich <span class="hl">habe</span> eine Pizza <span class="hl">gemacht</span>. — Я приготував піцу.<br>
-        Wir <span class="hl">sind</span> nach Hause <span class="hl">gefahren</span>. — Ми поїхали додому.
-      </div>
-
-      <h3>Коли haben, а коли sein?</h3>
-      <div class="table-wrap">
-        <table>
-          <tr><th>Зазвичай haben</th><th>Обов'язково sein</th></tr>
-          <tr>
-            <td>
-              • Усі дієслова з прямим додатком в <strong>Akkusativ</strong> (<em>lesen, kaufen, essen</em>)<br>
-              • Усі зворотні дієслова з <strong>sich</strong> (<em>sich beeilen, sich freuen</em>)<br>
-              • Модальні та більшість інших дієслів (<em>arbeiten, schlafen</em>)
-            </td>
-            <td>
-              • <strong>Рух</strong> з точки А в точку Б (<em>gehen, fahren, fliegen, kommen, laufen</em>)<br>
-              • <strong>Зміна стану</strong> (<em>aufwachen, einschlafen, sterben, wachsen, werden</em>)<br>
-              • <strong>Дієслова-винятки:</strong> <em>sein, bleiben, passieren, geschehen, gelingen, misslingen, begegnen, folgen</em>
-            </td>
-          </tr>
-        </table>
-      </div>
-
-      <div class="rule-box">⚠️ <strong>Обережно з рухом + Akkusativ!</strong> Якщо в дієслова руху з'являється прямий додаток (кого? що?), вживаємо <strong>haben</strong>:<br>
-      • <em>Er <strong>ist</strong> in die Garage gefahren.</em> (сам поїхав — рух)<br>
-      • <em>Er <strong>hat</strong> das Auto in die Garage gefahren.</em> (завів машину — є додаток <em>das Auto</em>)</div>
-
-      <h3>Як утворити Partizip II?</h3>
-      <div class="table-wrap">
-        <table>
-          <tr><th>Тип дієслова</th><th>Правило</th><th>Приклади</th></tr>
-          <tr><td><strong>Правильні (слабкі)</strong></td><td><code>ge-</code> + основа + <code>-t</code></td><td>machen → <strong>gemacht</strong>, lernen → <strong>gelernt</strong></td></tr>
-          <tr><td><strong>Основа на -t / -d / -m / -n</strong></td><td><code>ge-</code> + основа + <code>-et</code></td><td>arbeiten → <strong>gearbeitet</strong>, antworten → <strong>geantwortet</strong></td></tr>
-          <tr><td><strong>Відокремлюваний префікс</strong></td><td>префікс + <code>ge</code> + основа + <code>-t/-en</code></td><td>aufmachen → <strong>aufgemacht</strong>, anrufen → <strong>angerufen</strong></td></tr>
-          <tr><td><strong>Невідокремлюваний префікс</strong><br>(be-, ge-, er-, ver-, zer-, ent-, emp-, miss-)</td><td><strong>БЕЗ ge-!</strong></td><td>bezahlen → <strong>bezahlt</strong>, verstehen → <strong>verstanden</strong></td></tr>
-          <tr><td><strong>Дієслова на -ieren</strong></td><td><strong>БЕЗ ge-!</strong> + <code>-t</code></td><td>studieren → <strong>studiert</strong>, telefonieren → <strong>telefoniert</strong></td></tr>
-          <tr><td><strong>Сильні (неправильні)</strong></td><td><code>ge-</code> + часто зміна голосної + <code>-en</code></td><td>fahren → <strong>gefahren</strong>, trinken → <strong>getrunken</strong></td></tr>
-        </table>
-      </div>
-
-      <h3>Perfekt із модальними дієсловами</h3>
-      <p>У розмові модальні дієслова найчастіше ставлять у Präteritum (<em>Ich musste arbeiten</em>), але в Perfekt використовується конструкція з <strong>двома інфінітивами</strong> (Ersatzinfinitiv):</p>
-      <div class="example">
-        <code>haben + Infinitiv основного дієслова + Infinitiv модального</code><br>
-        Ich <span class="hl">habe</span> gestern länger <span class="hl">arbeiten müssen</span>. — Я мусив учора довше працювати.<br>
-        <em>У підрядному реченні (Nebensatz) haben ставиться ПЕРЕД двома інфінітивами:</em><br>
-        ..., weil ich gestern länger <span class="hl">habe arbeiten müssen</span>.
-      </div>
-
-      <h2>2. 🟣 Präteritum (Imperfekt) — розповідь та база</h2>
-      <p>Використовується в книгах, історіях, новинах, а в живому мовленні — постійно для <strong>sein (war), haben (hatte), werden (wurde), wissen (wusste)</strong> та <strong>модальних дієслів</strong>.</p>
-      <div class="table-wrap">
-        <table>
-          <tr><th>Особа</th><th>Слабкі (-te)</th><th>sein → war</th><th>haben → hatte</th><th>Сильні (gehen → ging)</th></tr>
-          <tr><td><strong>ich</strong></td><td>lernte / arbeitete</td><td>war</td><td>hatte</td><td>ging</td></tr>
-          <tr><td><strong>du</strong></td><td>lerntest / arbeitetest</td><td>warst</td><td>hattest</td><td>gingst</td></tr>
-          <tr><td><strong>er/sie/es</strong></td><td>lernte / arbeitete</td><td>war</td><td>hatte</td><td>ging</td></tr>
-          <tr><td><strong>wir</strong></td><td>lernten / arbeiteten</td><td>waren</td><td>hatten</td><td>gingen</td></tr>
-          <tr><td><strong>ihr</strong></td><td>lerntet / arbeitetet</td><td>wart</td><td>hattet</td><td>gingt</td></tr>
-          <tr><td><strong>sie/Sie</strong></td><td>lernten / arbeiteten</td><td>waren</td><td>hatten</td><td>gingen</td></tr>
-        </table>
-      </div>
-      <div class="tip-box">💡 <strong>Зверни увагу:</strong> у Präteritum форми для <strong>ich</strong> та <strong>er/sie/es</strong> ЗАВЖДИ однакові! А відокремлюваний префікс у Präteritum летить у кінець речення:<br>
-      <em>anrufen → Er <strong>rief</strong> mich gestern <strong>an</strong>.</em> · <em>aufmachen → Ich <strong>machte</strong> die Tür <strong>auf</strong>.</em></div>
-
-      <h3>Модальні дієслова в Präteritum (без умлаута!)</h3>
-      <ul>
-        <li><strong>können → konnte</strong> (<em>Ich konnte nicht schlafen.</em>)</li>
-        <li><strong>müssen → musste</strong> (<em>Wir mussten lange warten.</em>)</li>
-        <li><strong>wollen → wollte</strong> (<em>Sie wollte nur kurz fragen.</em>)</li>
-        <li><strong>sollen → sollte</strong> (<em>Du solltest doch anrufen.</em>)</li>
-        <li><strong>dürfen → durfte</strong> (<em>Ich durfte als Kind nicht lange fernsehen.</em>)</li>
-        <li><strong>mögen → mochte</strong> (<em>Er mochte keine Pilze.</em>)</li>
-      </ul>
-
-      <h2>3. 🟢 Plusquamperfekt — передминулий час</h2>
-      <p>Показує дію, яка вже завершилася <strong>ДО</strong> іншої дії в минулому (особливо зі сполучниками <strong>nachdem</strong>, <strong>als</strong>, <strong>bevor</strong>).</p>
-      <p><strong>Формула:</strong> <code>hatte / war</code> + <code>Partizip II</code>.</p>
-      <div class="example">
-        Als wir am Bahnhof ankamen, <span class="hl">war</span> der Zug schon <span class="hl">abgefahren</span>. (Спочатку поїзд поїхав, потім ми прийшли).<br>
-        Nachdem ich an der Kasse <span class="hl">bezahlt hatte</span>, packte ich meine Einkäufe ein. (У підрядному реченні <em>hatte/war</em> стоїть у самому кінці!).
-      </div>
-
-      <h3>Нюанс: geworden чи worden?</h3>
-      <div class="example">
-        • <span class="hl">geworden</span> — коли <em>werden</em> означає «ставати» (повнозначне дієслово): <em>Er ist Arzt <strong>geworden</strong>. / Sie war krank <strong>geworden</strong>.</em><br>
-        • <span class="hl">worden</span> — у пасиві (Passiv Perfekt / Plusquamperfekt): <em>Das Haus ist gebaut <strong>worden</strong>.</em>
-      </div>
-
-      <h2>4. ⚖️ Швидке порівняння трьох часів</h2>
-      <div class="table-wrap">
-        <table>
-          <tr><th>Час</th><th>Формула</th><th>Слова-маркери</th><th>Приклад</th></tr>
-          <tr><td><strong>Perfekt</strong></td><td>haben/sein + Partizip II</td><td>gestern, gerade, eben, schon, noch nie, heute Morgen</td><td><em>Ich habe den Film gesehen.</em></td></tr>
-          <tr><td><strong>Präteritum</strong></td><td>Präteritum-форма</td><td>damals, früher, 1995, als Kind, eines Tages</td><td><em>Ich sah den Film. / Ich war müde.</em></td></tr>
-          <tr><td><strong>Plusquamperfekt</strong></td><td>hatte/war + Partizip II</td><td>nachdem, bevor, als (+ schon)</td><td><em>Ich hatte den Film schon gesehen, als du kamst.</em></td></tr>
-        </table>
-      </div>
-    </div>
-  </div>
 </div>
 
 <!-- === МОДАЛКА ПОМИЛОК === -->
@@ -530,7 +480,7 @@ const THEME_NAME = {light:'Світла', dark:'Темна', autumn:'Осінь'
 function effTheme(){ const t = document.documentElement.getAttribute('data-theme'); return THEMES.includes(t) ? t : 'dark'; }
 function paintThemeIcon(){ const t = effTheme(), b = document.getElementById("theme-toggle"); b.textContent = THEME_ICON[t]; b.title = 'Тема: ' + THEME_NAME[t]; }
 const savedTheme = store.get('pp-theme');
-document.documentElement.setAttribute('data-theme', THEMES.includes(savedTheme) ? savedTheme : 'dark');
+document.documentElement.setAttribute('data-theme', THEMES.includes(savedTheme) ? savedTheme : 'winter');
 paintThemeIcon();
 function toggleTheme(){
   const n = THEMES[(THEMES.indexOf(effTheme()) + 1) % THEMES.length];
@@ -575,196 +525,1095 @@ function playSound(type){
 }
 
 /* ============ DATA ============ */
-const RAW_AUX = [
-  ["Heute ___ ich mit der S-Bahn zur Arbeit gefahren.", ["bin","habe","war","hatte"], "bin", "Сьогодні я поїхав на роботу міською електричкою.", "fahren (рух з місця на місце без додатка) → sein: ich bin gefahren.", "fahren · рух"],
-  ["Ja, ich ___ deine Nachricht schon gelesen.", ["habe","bin","hatte","war"], "habe", "Так, я вже прочитав твоє повідомлення.", "lesen має прямий додаток в Akkusativ → haben: ich habe gelesen.", "lesen + Akk."],
-  ["Ich ___ mich sehr beeilt, aber der Bus war schon weg.", ["habe","bin","war","hatte"], "habe", "Я дуже поспішав, але автобус уже поїхав.", "Усі зворотні дієслова (sich beeilen) утворюють Perfekt із haben.", "sich beeilen · зворотне"],
-  ["Mein Wecker hat nicht geklingelt. Ich ___ erst um 9 Uhr aufgewacht.", ["bin","habe","war","hatte"], "bin", "Мій будильник не задзвонив. Я прокинувся лише о 9-й годині.", "aufwachen — зміна стану (сон → пробудження), тому вживаємо sein.", "aufwachen · зміна стану"],
-  ["Gestern ___ wir wegen des Regens den ganzen Tag zu Hause geblieben.", ["sind","haben","waren","hatten"], "sind", "Учора через дощ ми весь день залишилися вдома.", "bleiben — дієслово-виняток, яке ЗАВЖДИ вживається з sein.", "bleiben · виняток"],
-  ["Er ___ sein neues Auto vorsichtig in die Garage gefahren.", ["hat","ist","war","hatte"], "hat", "Він обережно завів своє нове авто в гараж.", "Увага! Тут є прямий додаток (sein Auto в Akkusativ), тому fahren іде з haben!", "fahren + Akkusativ!"],
-  ["Er ___ gestern Abend schnell nach Berlin gefahren.", ["ist","hat","war","hatte"], "ist", "Учора ввечері він швидко поїхав до Берліна.", "Тут немає прямого додатка — просто рух у напрямку, тому ist gefahren.", "fahren · напрямок"],
-  ["Was ___ denn hier passiert? Warum liegt alles auf dem Boden?", ["ist","hat","war","wurde"], "ist", "Що ж тут трапилося? Чому все лежить на підлозі?", "passieren (траплятися) та geschehen завжди утворюють Perfekt із sein.", "passieren · виняток"],
-  ["Das kleine Kind ___ im Auto sofort eingeschlafen.", ["ist","hat","war","hatte"], "ist", "Маленька дитина одразу заснула в машині.", "einschlafen (засинати) — зміна стану → sein.", "einschlafen · зміна стану"],
-  ["Gestern ___ ich fast acht Stunden geschlafen.", ["habe","bin","war","hatte"], "habe", "Учора я спав майже вісім годин.", "schlafen (спати — процес, без зміни стану) → haben! Порівняй: einschlafen → ist.", "schlafen vs einschlafen"],
-  ["Letztes Jahr ___ meine Schwester nach München umgezogen.", ["ist","hat","war","hatte"], "ist", "Минулого року моя сестра переїхала до Мюнхена.", "umziehen (переїжджати в інше житло) означає зміну місця → sein.", "umziehen · переїзд"],
-  ["Ich ___ mich schnell umgezogen und bin losgegangen.", ["habe","bin","war","hatte"], "habe", "Я швидко переодягнувся і пішов.", "sich umziehen (переодягатися) — зворотне дієслово з sich → haben!", "sich umziehen · зворотне"],
-  ["Auf dem Weg ins Büro ___ ich zufällig meinem alten Chef begegnet.", ["bin","habe","war","hatte"], "bin", "Дорогою в офіс я випадково зустрів свого старого шефа.", "begegnen (+ Dativ) та folgen (+ Dativ) утворюють Perfekt із sein.", "begegnen · виняток"],
-  ["___ ihr am Wochenende ins Gebirge gefahren?", ["Seid","Habt","Wart","Hattet"], "Seid", "Ви їздили на вихідних у гори?", "fahren (рух) для ihr → seid ihr gefahren.", "ihr + fahren"],
-  ["Der Kuchen ___ mir heute leider nicht gelungen.", ["ist","hat","war","wurde"], "ist", "Пиріг мені сьогодні, на жаль, не вдався.", "gelingen (вдаватися) — дієслово-виняток, утворює Perfekt із sein.", "gelingen · виняток"],
-  ["Wir ___ uns gestern Abend in einem gemütlichen Café getroffen.", ["haben","sind","waren","hatten"], "haben", "Ми зустрілися вчора ввечері в затишному кафе.", "sich treffen (зворотне) та когось treffen (+ Akk) — завжди з haben.", "sich treffen"],
-  ["Der Flug nach Wien ___ pünktlich um 10 Uhr gestartet.", ["ist","hat","war","hatte"], "ist", "Рейс до Відня стартував вчасно о 10-й годині.", "starten та landen (про літак / рух) вживаються із sein.", "starten · рух"],
-  ["Ich ___ gestern im Homeoffice acht Stunden gearbeitet.", ["habe","bin","hatte","war"], "habe", "Учора я працював вісім годин з дому.", "arbeiten — звичайне дієслово процесу → haben.", "arbeiten"],
-  ["Mein Sohn ___ in diesem Jahr sehr stark gewachsen.", ["ist","hat","war","hatte"], "ist", "Мій син цього року дуже сильно виріс.", "wachsen (рости) позначає зміну стану → sein.", "wachsen · зміна стану"],
-  ["___ du dir vor dem Essen die Hände gewaschen?", ["Hast","Bist","Hattest","Warst"], "Hast", "Ти помив собі руки перед їжею?", "waschen (+ Akkusativ: die Hände) → haben (du hast).", "waschen + Akk."],
-  ["Nach dem langen Spaziergang ___ es plötzlich kalt geworden.", ["ist","hat","war","hatte"], "ist", "Після довгої прогулянки раптом стало холодно.", "werden (ставати) — зміна стану → ist geworden.", "werden · зміна стану"],
-  ["Der Hund ___ der Katze bis in den Garten gefolgt.", ["ist","hat","war","hatte"], "ist", "Собака біг слідом за кішкою аж до саду.", "folgen (слідувати за кимось) означає напрямлений рух → sein.", "folgen · рух/виняток"],
-  ["Wir ___ den ganzen Abend über Politik diskutiert.", ["haben","sind","hatten","waren"], "haben", "Ми весь вечір дискутували про політику.", "diskutieren (процес спілкування) → haben.", "diskutieren"],
-  ["Der Schlüssel ___ mir aus der Tasche gefallen.", ["ist","hat","war","hatte"], "ist", "Ключ випав у мене з кишені.", "fallen (падати — переміщення вниз) → sein.", "fallen · рух"]
-];
+/* Дієслова для Partizip II та Präteritum: інфінітив | переклад | допоміжне (h/s) | Partizip II | Präteritum (er/sie/es) | клас (s сильне / w слабке) | приставка (n без / t відокремлювана / u невідокремлювана) */
+const VERB_DATA = `
+achten|поважати|h|geachtet|achtete|w|n
+analysieren|аналізувати|h|analysiert|analysierte|w|n
+arbeiten|працювати|h|gearbeitet|arbeitete|w|n
+bilden|формувати|h|gebildet|bildete|w|n
+brauchen|потребувати|h|gebraucht|brauchte|w|n
+buchen|бронювати|h|gebucht|buchte|w|n
+buchstabieren|диктувати по буквах|h|buchstabiert|buchstabierte|w|n
+bügeln|прасувати|h|gebügelt|bügelte|w|n
+chatten|спілкуватися в чаті|h|gechattet|chattete|w|n
+dauern|тривати|h|gedauert|dauerte|w|n
+diskutieren|обговорювати|h|diskutiert|diskutierte|w|n
+faulenzen|ледарювати|h|gefaulenzt|faulenzte|w|n
+feiern|святкувати|h|gefeiert|feierte|w|n
+formulieren|формулювати|h|formuliert|formulierte|w|n
+fotografieren|фотографувати|h|fotografiert|fotografierte|w|n
+fragen|питати|h|gefragt|fragte|w|n
+sich freuen|радіти|h|sich gefreut|freute sich|w|n
+frühstücken|снідати|h|gefrühstückt|frühstückte|w|n
+führen|вести|h|geführt|führte|w|n
+funktionieren|працювати (про механізм)|h|funktioniert|funktionierte|w|n
+glauben|вірити|h|geglaubt|glaubte|w|n
+gratulieren|вітати (з днем народження)|h|gratuliert|gratulierte|w|n
+grüßen|вітати (вітатися)|h|gegrüßt|grüßte|w|n
+holen|приносити, забирати|h|geholt|holte|w|n
+hören|чути, слухати|h|gehört|hörte|w|n
+informieren|інформувати|h|informiert|informierte|w|n
+joggen|бігати (трусцою)|h|gejoggt|joggte|w|n
+kaufen|купувати|h|gekauft|kaufte|w|n
+kochen|варити, готувати|h|gekocht|kochte|w|n
+kombinieren|комбінувати|h|kombiniert|kombinierte|w|n
+kommunizieren|спілкуватися|h|kommuniziert|kommunizierte|w|n
+konjugieren|відмінювати (дієслово)|h|konjugiert|konjugierte|w|n
+konstruieren|конструювати|h|konstruiert|konstruierte|w|n
+kontrollieren|контролювати|h|kontrolliert|kontrollierte|w|n
+kosten|коштувати|h|gekostet|kostete|w|n
+landen|приземлятися|s|gelandet|landete|w|n
+leben|жити|h|gelebt|lebte|w|n
+lernen|вчити, навчатися|h|gelernt|lernte|w|n
+lösen|розв'язувати|h|gelöst|löste|w|n
+machen|робити|h|gemacht|machte|w|n
+malen|малювати|h|gemalt|malte|w|n
+markieren|позначати|h|markiert|markierte|w|n
+notieren|записувати|h|notiert|notierte|w|n
+nutzen|використовувати|h|genutzt|nutzte|w|n
+öffnen|відкривати|h|geöffnet|öffnete|w|n
+ordnen|упорядковувати|h|geordnet|ordnete|w|n
+präsentieren|презентувати|h|präsentiert|präsentierte|w|n
+produzieren|виробляти|h|produziert|produzierte|w|n
+putzen|прибирати|h|geputzt|putzte|w|n
+reden|говорити|h|geredet|redete|w|n
+regnen|дощити|h|geregnet|regnete|w|n
+reservieren|резервувати|h|reserviert|reservierte|w|n
+sagen|казати|h|gesagt|sagte|w|n
+saugen|пилососити|h|gesaugt|saugte|w|n
+scannen|сканувати|h|gescannt|scannte|w|n
+schmecken|смакувати|h|geschmeckt|schmeckte|w|n
+schneien|падати (про сніг)|h|geschneit|schneite|w|n
+spazieren|гуляти|s|spaziert|spazierte|w|n
+spielen|грати|h|gespielt|spielte|w|n
+spülen|мити (посуд)|h|gespült|spülte|w|n
+starten|стартувати|h|gestartet|startete|w|n
+staubsaugen|пилососити|h|staubgesaugt|staubsaugte|w|n
+stimmen|бути правдою|h|gestimmt|stimmte|w|n
+stören|заважати|h|gestört|störte|w|n
+streiken|страйкувати|h|gestreikt|streikte|w|n
+studieren|навчатися (в університеті)|h|studiert|studierte|w|n
+suchen|шукати|h|gesucht|suchte|w|n
+surfen|серфити|h|gesurft|surfte|w|n
+tanzen|танцювати|h|getanzt|tanzte|w|n
+tauschen|обмінювати|h|getauscht|tauschte|w|n
+telefonieren|телефонувати|h|telefoniert|telefonierte|w|n
+wandern|мандрувати|s|gewandert|wanderte|w|n
+wohnen|жити (мешкати)|h|gewohnt|wohnte|w|n
+zahlen|платити|h|gezahlt|zahlte|w|n
+zeigen|показувати|h|gezeigt|zeigte|w|n
+abholen|забирати|h|abgeholt|holte ab|w|t
+absagen|скасовувати|h|abgesagt|sagte ab|w|t
+anfassen|торкатися|h|angefasst|fasste an|w|t
+ankreuzen|відмічати (хрестиком)|h|angekreuzt|kreuzte an|w|t
+anprobieren|приміряти|h|anprobiert|probierte an|w|t
+aufräumen|прибирати (наводити порядок)|h|aufgeräumt|räumte auf|w|t
+ausdrucken|друкувати|h|ausgedruckt|druckte aus|w|t
+durchführen|проводити|h|durchgeführt|führte durch|w|t
+einkaufen|купувати (продукти)|h|eingekauft|kaufte ein|w|t
+einpacken|пакувати|h|eingepackt|packte ein|w|t
+nachfragen|перепитувати, уточнювати|h|nachgefragt|fragte nach|w|t
+umformen|перетворювати|h|umgeformt|formte um|w|t
+umtauschen|обмінювати|h|umgetauscht|tauschte um|w|t
+vorstellen|представляти|h|vorgestellt|stellte vor|w|t
+weiterleiten|пересилати|h|weitergeleitet|leitete weiter|w|t
+zuordnen|призначати, відносити до|h|zugeordnet|ordnete zu|w|t
+beantworten|відповідати|h|beantwortet|beantwortete|w|u
+bedienen|обслуговувати|h|bedient|bediente|w|u
+belegen|займати, записуватися|h|belegt|belegte|w|u
+bemalen|розписувати|h|bemalt|bemalte|w|u
+berichten|розповідати|h|berichtet|berichtete|w|u
+bestellen|замовляти|h|bestellt|bestellte|w|u
+besuchen|відвідувати|h|besucht|besuchte|w|u
+bezahlen|платити|h|bezahlt|bezahlte|w|u
+entwickeln|розробляти|h|entwickelt|entwickelte|w|u
+ergänzen|доповнювати|h|ergänzt|ergänzte|w|u
+erwarten|очікувати|h|erwartet|erwartete|w|u
+übernachten|ночувати|h|übernachtet|übernachtete|w|u
+übersetzen|перекладати|h|übersetzt|übersetzte|w|u
+unterrichten|викладати|h|unterrichtet|unterrichtete|w|u
+untersuchen|досліджувати|h|untersucht|untersuchte|w|u
+vereinbaren|домовлятися|h|vereinbart|vereinbarte|w|u
+verfügen|мати (у розпорядженні)|h|verfügt|verfügte|w|u
+versichern|страхувати, запевняти|h|versichert|versicherte|w|u
+wiederholen|повторювати|h|wiederholt|wiederholte|w|u
+bieten|пропонувати|h|geboten|bot|s|n
+bleiben|залишатися|s|geblieben|blieb|s|n
+essen|їсти|h|gegessen|aß|s|n
+fahren|їхати|s|gefahren|fuhr|s|n
+finden|знаходити|h|gefunden|fand|s|n
+fliegen|летіти|s|geflogen|flog|s|n
+geben|давати|h|gegeben|gab|s|n
+gehen|йти|s|gegangen|ging|s|n
+halten|тримати, зупинятися|h|gehalten|hielt|s|n
+heißen|називатися|h|geheißen|hieß|s|n
+helfen|допомагати|h|geholfen|half|s|n
+klingen|звучати|h|geklungen|klang|s|n
+kommen|приходити|s|gekommen|kam|s|n
+laufen|бігти, ходити|s|gelaufen|lief|s|n
+lesen|читати|h|gelesen|las|s|n
+liegen|лежати|h|gelegen|lag|s|n
+nehmen|брати|h|genommen|nahm|s|n
+scheinen|світити, здаватися|h|geschienen|schien|s|n
+schlafen|спати|h|geschlafen|schlief|s|n
+schreiben|писати|h|geschrieben|schrieb|s|n
+schwimmen|плавати|h|geschwommen|schwamm|s|n
+sehen|бачити|h|gesehen|sah|s|n
+sitzen|сидіти|h|gesessen|saß|s|n
+sprechen|говорити|h|gesprochen|sprach|s|n
+stehen|стояти|h|gestanden|stand|s|n
+tragen|носити|h|getragen|trug|s|n
+treiben|займатися, гнати|h|getrieben|trieb|s|n
+trinken|пити|h|getrunken|trank|s|n
+tun|робити|h|getan|tat|s|n
+waschen|прати, мити|h|gewaschen|wusch|s|n
+abheben|знімати (гроші)|h|abgehoben|hob ab|s|t
+abschließen|замикати|h|abgeschlossen|schloss ab|s|t
+anbieten|пропонувати|h|angeboten|bot an|s|t
+anfangen|починати|h|angefangen|fing an|s|t
+ankommen|прибувати|s|angekommen|kam an|s|t
+anrufen|телефонувати|h|angerufen|rief an|s|t
+aufstehen|вставати|s|aufgestanden|stand auf|s|t
+ausgehen|виходити (з дому, гуляти)|s|ausgegangen|ging aus|s|t
+ausleihen|позичати, брати напрокат|h|ausgeliehen|lieh aus|s|t
+aussehen|виглядати|h|ausgesehen|sah aus|s|t
+aussprechen|вимовляти|h|ausgesprochen|sprach aus|s|t
+aussteigen|виходити (з транспорту)|s|ausgestiegen|stieg aus|s|t
+einladen|запрошувати|h|eingeladen|lud ein|s|t
+einziehen|в'їжджати|s|eingezogen|zog ein|s|t
+fernsehen|дивитися телевізор|h|ferngesehen|sah fern|s|t
+herunterladen|завантажувати|h|heruntergeladen|lud herunter|s|t
+mitnehmen|брати з собою|h|mitgenommen|nahm mit|s|t
+stattfinden|відбуватися|h|stattgefunden|fand statt|s|t
+teilnehmen|брати участь|h|teilgenommen|nahm teil|s|t
+umziehen|переїжджати|s|umgezogen|zog um|s|t
+vorbeikommen|заходити (у гості)|s|vorbeigekommen|kam vorbei|s|t
+wehtun|боліти|h|wehgetan|tat weh|s|t
+beginnen|починати|h|begonnen|begann|s|u
+bekommen|отримувати|h|bekommen|bekam|s|u
+besitzen|володіти|h|besessen|besaß|s|u
+bestehen|складати (іспит)|h|bestanden|bestand|s|u
+unternehmen|робити, підприємство|h|unternommen|unternahm|s|u
+unterstreichen|підкреслювати|h|unterstrichen|unterstrich|s|u
+verbinden|з'єднувати|h|verbunden|verband|s|u
+verschieben|переносити|h|verschoben|verschob|s|u
+verstehen|розуміти|h|verstanden|verstand|s|u
+`.trim().split("\n").map(l => l.trim().split("|").map(x => x.trim()));
 
-const RAW_PART = [
-  ["Ich habe gestern endlich mein Zimmer ___.", ["aufgeräumt","geaufräumt","aufräumen","aufgeräumen"], "aufgeräumt", "Я вчора нарешті прибрав свою кімнату.", "Відокремлюваний префікс auf-: префікс + ge + основа + t → aufgeräumt.", "aufräumen"],
-  ["Ich habe gestern Abend lange mit meiner Mutter ___.", ["telefoniert","getelefoniert","telefonieren","telefonierte"], "telefoniert", "Я вчора ввечері довго розмовляв по телефону з мамою.", "Дієслова на -ieren утворюють Partizip II БЕЗ префікса ge-: telefoniert.", "telefonieren (-ieren)"],
-  ["An der Kasse habe ich kontaktlos mit Karte ___.", ["bezahlt","gebezahlt","bezahlen","bezahlte"], "bezahlt", "На касі я заплатив безконтактно карткою.", "Невідокремлюваний префікс be- не приймає ge-: bezahlt.", "bezahlen (be-)"],
-  ["Hast du den neuen deutschen Film schon ___?", ["gesehen","geseht","sehen","sah"], "gesehen", "Ти вже бачив новий німецький фільм?", "sehen — сильне дієслово: ge + seh + en → gesehen.", "sehen (сильне)"],
-  ["Wir haben am Wochenende viel Wasser und Tee ___.", ["getrunken","getrinkt","getranken","trinken"], "getrunken", "Ми на вихідних пили багато води й чаю.", "trinken — сильне дієслово зі зміною голосної (i → u): getrunken.", "trinken (i → a → u)"],
-  ["Er hat mir bei dem Umzug sehr ___.", ["geholfen","gehelft","gehalfen","helfen"], "geholfen", "Він мені дуже допоміг з переїздом.", "helfen — сильне дієслово (e → o): geholfen.", "helfen (e → a → o)"],
-  ["Ich habe gestern im Supermarkt für die ganze Woche ___.", ["eingekauft","geeinkauft","einkaufen","eingekaufen"], "eingekauft", "Я вчора скупився в супермаркеті на весь тиждень.", "einkaufen має відокремлюваний префікс ein-: eingekauft.", "einkaufen (ein-)"],
-  ["Warum hast du mir auf meine E-Mail nicht ___?", ["geantwortet","geantworten","antwortet","beantwortet"], "geantwortet", "Чому ти не відповів мені на електронний лист?", "Основа закінчується на -t (antwort-), тому додається -et: geantwortet.", "antworten (-et)"],
-  ["Meine Oma hat zum Geburtstag einen Apfelkuchen ___.", ["gebacken","gebackt","backen","buk"], "gebacken", "Моя бабуся спекла до дня народження яблучний пиріг.", "backen у Partizip II зберігає сильну форму: gebacken.", "backen"],
-  ["Ich habe deinen Namen leider ___.", ["vergessen","gevergasst","gevergessen","vergaß"], "vergessen", "Я, на жаль, забув твоє ім'я.", "Невідокремлюваний префікс ver- (без ge-) + сильна форма → vergessen.", "vergessen (ver-)"],
-  ["Der Kellner hat uns einen sehr guten Wein ___.", ["empfohlen","geempfohlen","empfehlt","empfahl"], "empfohlen", "Офіціант порекомендував нам дуже хороше вино.", "Невідокремлюваний префікс emp- (без ge-) + зміна голосної → empfohlen.", "empfehlen (emp-)"],
-  ["Wann bist du gestern Abend nach Hause ___?", ["gekommen","gekommt","kommen","kam"], "gekommen", "Коли ти вчора ввечері прийшов додому?", "kommen — сильне дієслово: gekommen.", "kommen"],
-  ["Sie hat drei Jahre lang in Wien Informatik ___.", ["studiert","gestudiert","studieren","studierte"], "studiert", "Вона три роки вивчала інформатику у Відні.", "Дієслова на -ieren: БЕЗ ge- → studiert.", "studieren (-ieren)"],
-  ["Hast du schon mit dem neuen Kollegen ___?", ["gesprochen","gesprecht","gesprachen","sprechen"], "gesprochen", "Ти вже поговорив із новим колегою?", "sprechen — сильне дієслово (e → o): gesprochen.", "sprechen (e → a → o)"],
-  ["Ich habe meinen Hausschlüssel im Büro ___.", ["verloren","geverloren","verliert","verlor"], "verloren", "Я загубив свій ключ від дому в офісі.", "verlieren: префікс ver- (без ge-) + зміна голосної → verloren.", "verlieren (ver-)"],
-  ["Wir haben die Einladung zur Hochzeit gerne ___.", ["angenommen","geangenommen","annehmen","angenimmt"], "angenommen", "Ми охоче прийняли запрошення на весілля.", "annehmen = відокремлюваний префікс an- + ge + nommen (від nehmen) → angenommen.", "annehmen"],
-  ["Er hat mir zum Geburtstag ein tolles Buch ___.", ["mitgebracht","gemitgebracht","mitbringen","mitbrachte"], "mitgebracht", "Він приніс мені на день народження чудову книгу.", "mitbringen (мішане дієслово з відокремлюваним префіксом): mit + ge + bracht.", "mitbringen"],
-  ["Ich habe lange über dein Angebot ___.", ["nachgedacht","genachdacht","nachdenken","nachgedenkt"], "nachgedacht", "Я довго думав над твоєю пропозицією.", "nachdenken (мішане дієслово): nach + ge + dacht → nachgedacht.", "nachdenken"],
-  ["Am Bahnhof bin ich in die Linie U2 ___.", ["umgestiegen","geumstiegen","umsteigen","umgesteigt"], "umgestiegen", "На вокзалі я пересів на лінію U2.", "umsteigen (тут 'пересідати' — відокремлюваний префікс): um + ge + stiegen.", "umsteigen"],
-  ["Der Mechaniker hat mein Fahrrad schnell ___.", ["repariert","gerepariert","reparieren","reparierte"], "repariert", "Механік швидко відремонтував мій велосипед.", "reparieren (-ieren) → без ge-: repariert.", "reparieren (-ieren)"],
-  ["Sie hat die Prüfung beim ersten Mal ___.", ["bestanden","gebestanden","besteht","bestand"], "bestanden", "Вона склала іспит з першого разу.", "bestehen (префікс be- без ge-) → bestanden.", "bestehen (be-)"],
-  ["Wir haben uns im Urlaub wunderbar ___.", ["entspannt","geentspannt","entspannen","entspannte"], "entspannt", "Ми чудово розслабилися у відпустці.", "entspannen має невідокремлюваний префікс ent- → без ge-: entspannt.", "sich entspannen (ent-)"],
-  ["Mein Bruder ist gestern zum ersten Mal nach Spanien ___.", ["geflogen","gefliegt","fliegen","flog"], "geflogen", "Мій брат учора вперше полетів до Іспанії.", "fliegen — сильне дієслово (ie → o): geflogen.", "fliegen"],
-  ["Hast du das Formular schon komplett ___?", ["ausgefüllt","geausfüllt","ausfüllen","ausfüllt"], "ausgefüllt", "Ти вже повністю заповнив формуляр?", "ausfüllen (відокремлюваний префікс aus-): aus + ge + füllt.", "ausfüllen"],
-  ["Er ist leider schon vor fünf Jahren ___.", ["gestorben","gesterbt","sterben","starb"], "gestorben", "Він, на жаль, помер уже п'ять років тому.", "sterben — сильне дієслово (e → o): gestorben.", "sterben"]
-];
-
-const RAW_PRAT = [
-  ["Ich ___ gestern nach der Arbeit sehr müde.", ["war","bin","wurde","hatte"], "war", "Я був учора після роботи дуже втомлений.", "Дієслово sein у розмові та на письмі зазвичай іде в Präteritum: ich war.", "sein (ich)"],
-  ["Gestern ___ ich einen wichtigen Termin beim Zahnarzt.", ["hatte","habe","war","hätte"], "hatte", "Учора в мене був важливий прийом у стоматолога.", "Дієслово haben у минулому часі майже завжди вживають у Präteritum: ich hatte.", "haben (ich)"],
-  ["Ich ___ gestern nicht kommen, weil ich Fieber hatte.", ["konnte","kann","gekonnt","könnte"], "konnte", "Я не зміг учора прийти, бо мав температуру.", "Модальне дієслово können у Präteritum (без умлаута!): ich konnte.", "können (ich)"],
-  ["Am Samstag ___ wir die ganze Wohnung putzen.", ["mussten","müssen","musste","gemusst"], "mussten", "У суботу ми мусили прибирати всю квартиру.", "müssen у Präteritum для wir → wir mussten.", "müssen (wir)"],
-  ["Entschuldigung, ich ___ nur kurz nach meinem Termin fragen.", ["wollte","will","gewollt","wolltest"], "wollte", "Перепрошую, я хотів лише коротко запитати про свій запис.", "Ввічлива розмовна форма у минулому: Ich wollte nur kurz fragen (wollen → wollte).", "wollen (ich)"],
-  ["Früher ___ mein Vater in einer großen Fabrik.", ["arbeitete","arbeittete","arbeitet","gearbeitet"], "arbeitete", "Раніше мій батько працював на великій фабриці.", "Основа на -t (arbeit-) отримує додаткову -e- перед -te: er arbeitete.", "arbeiten (er)"],
-  ["Als Kind ___ ich jeden Sommer Urlaub bei meiner Oma.", ["machte","mache","gemacht","machten"], "machte", "У дитинстві я щоліта проводив канікули в бабусі.", "Слабке дієслово machen у Präteritum: ich machte.", "machen (ich)"],
-  ["Nach dem Abendessen ___ ich noch eine Runde im Park spazieren.", ["ging","gehe","gegangen","gingst"], "ging", "Після вечері я ще пішов прогулятися в парку.", "Сильне дієслово gehen → Präteritum: ich ging.", "gehen (ich)"],
-  ["Ich ___ leider nichts von deinen Plänen.", ["wusste","weiß","gewusst","wussten"], "wusste", "Я, на жаль, нічого не знав про твої плани.", "Дієслово wissen часто вживається у Präteritum: ich wusste.", "wissen (ich)"],
-  ["Draußen ___ es am Abend plötzlich dunkel und kalt.", ["wurde","wird","geworden","war"], "wurde", "Надворі ввечері раптом стало темно й холодно.", "werden (ставати) у Präteritum: es wurde.", "werden (es)"],
-  ["Als Kind ___ ich überhaupt keinen Spinat.", ["mochte","mag","gemocht","mochten"], "mochte", "У дитинстві я взагалі не любив шпинат.", "mögen у Präteritum (без умлаута, зміна g → ch): ich mochte.", "mögen (ich)"],
-  ["Wir ___ als Kinder nach 20 Uhr nicht mehr fernsehen.", ["durften","dürfen","durfte","gedurft"], "durften", "Нам у дитинстві не дозволяли дивитися телевізор після 20-ї години.", "dürfen у Präteritum для wir (без умлаута!): wir durften.", "dürfen (wir)"],
-  ["Er ___ mich gestern spät am Abend noch einmal an.", ["rief","ruft","angerufen","riefe"], "rief", "Він зателефонував мені вчора пізно ввечері ще раз.", "anrufen у Präteritum: префікс an стоїть у кінці, а основа в 2-й позиції → er rief ... an.", "anrufen (er)"],
-  ["Ich ___ ehrlich gesagt, dass heute Sonntag ist.", ["dachte","denke","gedacht","dachtest"], "dachte", "Чесно кажучи, я думав, що сьогодні неділя.", "denken — мішане дієслово: Präteritum ich dachte.", "denken (ich)"],
-  ["Die Kellnerin ___ uns sofort die Speisekarte.", ["brachte","bringt","gebracht","brachtet"], "brachte", "Офіціантка одразу принесла нам меню.", "bringen — мішане дієслово: sie brachte.", "bringen (sie)"],
-  ["Am Sonntag ___ ich bis elf Uhr vormittags.", ["schlief","schlafe","geschlafen","schlieft"], "schlief", "У неділю я спав до одинадцятої ранку.", "schlafen — сильне дієслово: ich schlief.", "schlafen (ich)"],
-  ["Er ___ mir seine Telefonnummer auf einen Zettel.", ["schrieb","schreibt","geschrieben","schreiben"], "schrieb", "Він написав мені свій номер телефону на папірці.", "schreiben — сильне дієслово (ei → ie): er schrieb.", "schreiben (er)"],
-  ["Vor zehn Jahren ___ es hier noch keinen Supermarkt.", ["gab","gibt","gegeben","gaben"], "gab", "Десять років тому тут ще не було супермаркету.", "es gibt у Präteritum → es gab (від geben).", "es gibt → es gab"],
-  ["Wo ___ ihr denn gestern Abend so lange?", ["wart","warst","waren","seid"], "wart", "Де ж ви були вчора ввечері так довго?", "sein у Präteritum для ihr → ihr wart.", "sein (ihr)"],
-  ["Sie ___ langsam die schwere Tür auf.", ["machte","aufmachte","gemacht","macht"], "machte", "Вона повільно відчинила важкі двері.", "aufmachen у Präteritum: префікс auf у кінці речення → sie machte ... auf.", "aufmachen (sie)"],
-  ["Er ___ seine Jacke und verließ wortlos das Zimmer.", ["nahm","nimmt","genommen","nahmt"], "nahm", "Він узяв свою куртку і мовчки вийшов із кімнати.", "nehmen — сильне дієслово: er nahm.", "nehmen (er)"],
-  ["Im Urlaub ___ wir jeden Morgen am Strand entlang.", ["liefen","laufen","lief","gelaufen"], "liefen", "У відпустці ми щоранку бігали вздовж пляжу.", "laufen — сильне дієслово, для wir → wir liefen.", "laufen (wir)"],
-  ["Du ___ mir doch gestern Bescheid sagen!", ["solltest","sollst","gesollt","sollte"], "solltest", "Ти ж мав мені вчора повідомити!", "sollen у Präteritum для du → du solltest.", "sollen (du)"],
-  ["Als er mich ___, winkte er mir sofort zu.", ["sah","sieht","gesehen","sahen"], "sah", "Коли він мене побачив, він одразу мені помахав.", "sehen — сильне дієслово: er sah.", "sehen (er)"],
-  ["Wir ___ damals schon sehr gut über das Problem Bescheid.", ["wussten","wissen","wusste","gewusst"], "wussten", "Ми тоді вже дуже добре знали про цю проблему.", "wissen у Präteritum для wir → wir wussten.", "wissen (wir)"]
-];
-
-const RAW_MIX = [
-  ["Als wir endlich am Bahnhof ankamen, ___ der Zug schon ___.", ["war ... abgefahren","ist ... abgefahren","hatte ... abgefahren","fuhr ... ab"], "war ... abgefahren", "Коли ми нарешті прибули на вокзал, поїзд уже поїхав.", "Поїзд поїхав РАНІШЕ за наш прихід → Plusquamperfekt з рухом: war abgefahren.", "Plusquamperfekt · раніша дія"],
-  ["Ich ___ schon das Abendessen gekocht, als meine Freunde klingelten.", ["hatte","habe","war","bin"], "hatte", "Я вже приготував вечерю, коли подзвонили у двері мої друзі.", "Приготування їжі завершилося ДО приходу друзів → Plusquamperfekt: hatte gekocht.", "Plusquamperfekt (kochen)"],
-  ["Nachdem ich an der Kasse ___, packte ich meine Einkäufe ein.", ["bezahlt hatte","bezahlt habe","bezahlte","hatte bezahlt"], "bezahlt hatte", "Після того як я заплатив на касі, я спакував свої покупки.", "Після nachdem (якщо головне в Präteritum) вживаємо Plusquamperfekt, допоміжне дієслово в кінці: bezahlt hatte.", "nachdem + Plusquamperfekt"],
-  ["Er konnte die Wohnungstür nicht öffnen, weil er seinen Schlüssel ___.", ["verloren hatte","verliert","hat verloren","verloren war"], "verloren hatte", "Він не міг відчинити двері квартири, бо загубив свій ключ.", "Втрата ключа сталася раніше за спробу відчинити двері (контекст у Präteritum) + Nebensatz → verloren hatte.", "Причина в передминулому"],
-  ["Sie blieb gestern zu Hause, weil sie in der Nacht krank ___.", ["geworden war","ist geworden","geworden ist","worden war"], "geworden war", "Вона залишилася вчора вдома, бо вночі захворіла.", "Спочатку захворіла вночі (werden → sein), потім залишилася вдома (blieb) → ...weil sie krank geworden war.", "Plusquamperfekt + Nebensatz"],
-  ["Oh nein, ich ___ mein Portemonnaie zu Hause vergessen!", ["habe","bin","hatte","war"], "habe", "О ні, я забув свій гаманець вдома!", "Жива ситуація в кафе прямо зараз (результат у теперішньому) → звичайний розмовний Perfekt: ich habe vergessen.", "Perfekt у живій розмові"],
-  ["Wo ___ du gestern Abend? Ich habe dich dreimal angerufen!", ["warst","bist","gewesen","hattest"], "warst", "Де ти був учора ввечері? Я тобі тричі телефонував!", "Дієслово sein у живій розмові найприродніше звучить у Präteritum: Wo warst du?", "sein у розмові"],
-  ["Ich ___ gestern im Büro leider zwei Stunden länger arbeiten müssen.", ["habe","bin","hatte","musste"], "habe", "Я мусив учора в офісі, на жаль, працювати на дві години довше.", "Модальна конструкція в Perfekt з двома інфінітивами (arbeiten müssen) завжди вимагає haben!", "Perfekt + модальний інфінітив"],
-  ["Mein Großvater ist mit 24 Jahren ein sehr guter Arzt ___.", ["geworden","worden","werden","wurde"], "geworden", "Мій дідусь у 24 роки став дуже хорошим лікарем.", "Коли werden — самостійне дієслово ('ставати'), Partizip II = geworden (worden — лише для пасиву!).", "geworden vs worden"],
-  ["Dieses alte Rathaus ist schon im 19. Jahrhundert gebaut ___.", ["worden","geworden","werden","wurde"], "worden", "Ця стара ратуша була збудована ще в ХІХ столітті.", "Це пасив у Perfekt (ist + Partizip II + worden). У пасиві префікс ge- відпадає: worden!", "Passiv Perfekt (worden)"],
-  ["Nachdem wir zwei Stunden im Stau ___, kamen wir endlich ans Meer.", ["gestanden hatten","gestanden haben","standen","hatten gestanden"], "gestanden hatten", "Після того як ми дві години простояли в заторі, ми нарешті дісталися моря.", "Головне речення у Präteritum (kamen), тому після nachdem іде Plusquamperfekt з дієсловом у кінці: gestanden hatten.", "nachdem + Plusquamperfekt"],
-  ["___ ich 2018 zum ersten Mal nach Berlin kam, kannte ich dort niemanden.", ["Als","Wenn","Nachdem","Bevor"], "Als", "Коли я у 2018 році вперше приїхав до Берліна, я там нікого не знав.", "Одноразова подія в минулому → сполучник Als.", "als vs wenn у минулому"],
-  ["Immer ___ ich früher meine Oma besuchte, backte sie mir Pfannkuchen.", ["wenn","als","nachdem","bevor"], "wenn", "Щоразу, коли я раніше відвідував бабусю, вона пекла мені млинці.", "Багаторазова, повторювана дія в минулому (immer wenn / jedes Mal wenn) → wenn!", "immer wenn (багаторазово)"],
-  ["Bevor er nach Deutschland zog, ___ er schon zwei Jahre Deutsch gelernt.", ["hatte","hat","ist","war"], "hatte", "Перед тим як він переїхав до Німеччини, він уже два роки вчив німецьку.", "Дія (вивчення мови) відбувалася до переїзду в минулому → Plusquamperfekt: hatte gelernt.", "bevor + Plusquamperfekt"],
-  ["Nachdem ich gegessen ___, gehe ich meistens eine Runde spazieren.", ["habe","hatte","bin","war"], "habe", "Після того як я поїм, я зазвичай іду трохи прогулятися.", "Увага! Головне речення в Präsens (gehe), тому в підрядному з nachdem достатньо Perfekt: gegessen habe.", "nachdem + Präsens"],
-  ["Er erzählte mir gestern, dass er schon mal in Tokio ___.", ["gewesen war","gewesen ist","war gewesen","ist"], "gewesen war", "Він розповів мені вчора, що раніше вже бував у Токіо.", "Поїздка в Токіо була ще раніше за вчорашню розповідь → Plusquamperfekt у Nebensatz: gewesen war.", "Plusquamperfekt у Nebensatz"]
-];
-
-const RAW_VERBS = [
-  ["gehen", "йти (пішки)", "ging · ist gegangen", ["ging · ist gegangen","ging · hat gegangen","gehte · ist gegangen","ging · ist gegangt"], "Сильне дієслово руху: gehen – ging – ist gegangen."],
-  ["kommen", "приходити, приїжджати", "kam · ist gekommen", ["kam · ist gekommen","kommte · ist gekommen","kam · hat gekommen","kamen · ist gekommt"], "Сильне дієслово руху: kommen – kam – ist gekommen."],
-  ["fahren", "їхати", "fuhr · ist gefahren", ["fuhr · ist gefahren","fahrte · ist gefahren","fuhr · hat gefahren","fuhren · ist gefahrt"], "Сильне дієслово руху: fahren – fuhr – ist gefahren (з додатком: hat gefahren).", ["fuhr · hat gefahren"]],
-  ["sehen", "бачити, дивитися", "sah · hat gesehen", ["sah · hat gesehen","sehte · hat gesehen","sah · ist gesehen","sahen · hat geseht"], "Сильне дієслово: sehen – sah – hat gesehen."],
-  ["essen", "їсти", "aß · hat gegessen", ["aß · hat gegessen","esste · hat gegessen","aß · hat geessen","aßen · ist gegessen"], "Сильне дієслово (у Partizip II додаткове -g-): essen – aß – hat gegessen."],
-  ["trinken", "пити", "trank · hat getrunken", ["trank · hat getrunken","trinkte · hat getrunken","trank · hat getrinkt","trank · ist getrunken"], "Сильне дієслово (i – a – u): trinken – trank – hat getrunken."],
-  ["sprechen", "говорити, розмовляти", "sprach · hat gesprochen", ["sprach · hat gesprochen","sprechte · hat gesprochen","sprach · hat gesprecht","sprach · ist gesprochen"], "Сильне дієслово (e – a – o): sprechen – sprach – hat gesprochen."],
-  ["nehmen", "брати", "nahm · hat genommen", ["nahm · hat genommen","nehmte · hat genommen","nahm · hat genehmt","nahm · ist genommen"], "Сильне дієслово: nehmen – nahm – hat genommen."],
-  ["geben", "давати", "gab · hat gegeben", ["gab · hat gegeben","gebte · hat gegeben","gab · hat gegebt","gab · ist gegeben"], "Сильне дієслово: geben – gab – hat gegeben."],
-  ["finden", "знаходити", "fand · hat gefunden", ["fand · hat gefunden","findete · hat gefunden","fand · ist gefunden","fand · hat gefindet"], "Сильне дієслово (i – a – u): finden – fand – hat gefunden."],
-  ["bleiben", "залишатися", "blieb · ist geblieben", ["blieb · ist geblieben","blieb · hat geblieben","bleibte · ist geblieben","blieb · ist gebleibt"], "Сильне дієслово-виняток (завжди з sein!): bleiben – blieb – ist geblieben."],
-  ["schreiben", "писати", "schrieb · hat geschrieben", ["schrieb · hat geschrieben","schreibte · hat geschrieben","schrieb · ist geschrieben","schrieb · hat geschreibt"], "Сильне дієслово (ei – ie – ie): schreiben – schrieb – hat geschrieben."],
-  ["lesen", "читати", "las · hat gelesen", ["las · hat gelesen","leste · hat gelesen","las · hat gelest","las · ist gelesen"], "Сильне дієслово: lesen – las – hat gelesen."],
-  ["schlafen", "спати", "schlief · hat geschlafen", ["schlief · hat geschlafen","schlief · ist geschlafen","schlafte · hat geschlafen","schlief · hat geschlaft"], "Сильне дієслово: schlafen – schlief – hat geschlafen."],
-  ["helfen", "допомагати", "half · hat geholfen", ["half · hat geholfen","helfte · hat geholfen","half · ist geholfen","half · hat gehelft"], "Сильне дієслово (e – a – o): helfen – half – hat geholfen."],
-  ["treffen", "зустрічати", "traf · hat getroffen", ["traf · hat getroffen","treffte · hat getroffen","traf · ist getroffen","traf · hat getrefft"], "Сильне дієслово: treffen – traf – hat getroffen."],
-  ["denken", "думати", "dachte · hat gedacht", ["dachte · hat gedacht","denkte · hat gedenkt","dachte · ist gedacht","dachte · hat gedenkt"], "Мішане дієслово: denken – dachte – hat gedacht."],
-  ["bringen", "приносити", "brachte · hat gebracht", ["brachte · hat gebracht","bringte · hat gebringt","brachte · ist gebracht","brang · hat gebrungen"], "Мішане дієслово: bringen – brachte – hat gebracht."],
-  ["wissen", "знати (факт)", "wusste · hat gewusst", ["wusste · hat gewusst","wisste · hat gewisst","wusste · ist gewusst","wusste · hat gewussen"], "Мішане дієслово: wissen – wusste – hat gewusst."],
-  ["kennen", "знати (когось, бути знайомим)", "kannte · hat gekannt", ["kannte · hat gekannt","kennte · hat gekennt","kannte · ist gekannt","kannte · hat gekonnen"], "Мішане дієслово: kennen – kannte – hat gekannt."],
-  ["laufen", "бігти, ходити пішки", "lief · ist gelaufen", ["lief · ist gelaufen","laufte · ist gelauft","lief · hat gelaufen","lief · ist geloffen"], "Сильне дієслово руху: laufen – lief – ist gelaufen."],
-  ["fliegen", "летіти", "flog · ist geflogen", ["flog · ist geflogen","fliegte · ist gefliegt","flog · hat geflogen","flog · ist gefliegt"], "Сильне дієслово руху: fliegen – flog – ist geflogen."],
-  ["schwimmen", "плавати", "schwamm · ist geschwommen", ["schwamm · ist geschwommen","schwimmte · hat geschwimmt","schwamm · hat geschwommen","schwomm · ist geschwammen"], "Сильне дієслово: schwimmen – schwamm – ist/hat geschwommen.", ["schwamm · hat geschwommen"]],
-  ["anrufen", "телефонувати", "rief an · hat angerufen", ["rief an · hat angerufen","rufte an · hat angerufen","rief an · ist angerufen","anrief · hat geanrufen"], "Відокремлюваний префікс: anrufen – rief an – hat angerufen."],
-  ["aufstehen", "вставати (з ліжка)", "stand auf · ist aufgestanden", ["stand auf · ist aufgestanden","stand auf · hat aufgestanden","stehte auf · ist aufgesteht","aufstand · ist geaufstanden"], "Зміна положення/стану з sein: aufstehen – stand auf – ist aufgestanden."],
-  ["ankommen", "прибувати", "kam an · ist angekommen", ["kam an · ist angekommen","kam an · hat angekommen","kommte an · ist angekommt","ankam · ist geankommen"], "Рух з sein: ankommen – kam an – ist angekommen."],
-  ["einsteigen", "сідати (в транспорт)", "stieg ein · ist eingestiegen", ["stieg ein · ist eingestiegen","stieg ein · hat eingestiegen","steigte ein · ist eingesteigt","einstieg · ist geeinstiegen"], "Рух з sein: einsteigen – stieg ein – ist eingestiegen."],
-  ["umziehen", "переїжджати", "zog um · ist umgezogen", ["zog um · ist umgezogen","ziehte um · ist umgezieht","zog um · hat umgezogen","umzog · ist geumzogen"], "Переїзд з sein: umziehen – zog um – ist umgezogen (але sich umziehen → hat)."],
-  ["verlieren", "губити, програвати", "verlor · hat verloren", ["verlor · hat verloren","verlierte · hat verliert","verlor · hat geverloren","verlor · ist verloren"], "Невідокремлюваний префікс ver- (без ge-): verlieren – verlor – hat verloren."],
-  ["gewinnen", "вигравати", "gewann · hat gewonnen", ["gewann · hat gewonnen","gewinnte · hat gewinnt","gewann · ist gewonnen","gewann · hat gegewonnen"], "Префікс ge- вже є в основі: gewinnen – gewann – hat gewonnen."],
-  ["beginnen", "починати(ся)", "begann · hat begonnen", ["begann · hat begonnen","beginnte · hat beginnt","begann · ist begonnen","begann · hat gebegonnen"], "Невідокремлюваний префікс be-: beginnen – begann – hat begonnen."],
-  ["vergessen", "забувати", "vergaß · hat vergessen", ["vergaß · hat vergessen","vergesste · hat vergesst","vergaß · hat gevergessen","vergaß · ist vergessen"], "Невідокремлюваний префікс ver-: vergessen – vergaß – hat vergessen."],
-  ["empfehlen", "рекомендувати", "empfahl · hat empfohlen", ["empfahl · hat empfohlen","empfehlte · hat empfehlt","empfahl · hat geempfohlen","empfahl · ist empfohlen"], "Невідокремлюваний префікс emp-: empfehlen – empfahl – hat empfohlen."],
-  ["entscheiden", "вирішувати", "entschied · hat entschieden", ["entschied · hat entschieden","entscheidete · hat entscheidet","entschied · hat geentschieden","entschied · ist entschieden"], "Невідокремлюваний префікс ent-: entscheiden – entschied – hat entschieden."],
-  ["passieren", "траплятися, відбуватися", "passierte · ist passiert", ["passierte · ist passiert","passierte · hat passiert","passierte · ist gepassiert","passierte · hat gepassiert"], "Дієслово на -ieren (без ge-) + виняток із sein: passieren – passierte – ist passiert."]
-];
-
-const TABS = [
-  { id: "aux",   label: "haben / sein", title: "ДОПОМІЖНЕ ДІЄСЛОВО (PERFEKT)", ph: "Введи: habe, bin, sind, ist …" },
-  { id: "part",  label: "Partizip II",  title: "УТВОРИ PARTIZIP II",          ph: "Введи форму Partizip II …" },
-  { id: "prat",  label: "Präteritum",   title: "ФОРМА PRÄTERITUM",             ph: "Введи дієслово в Präteritum …" },
-  { id: "mix",   label: "Контекст & Мікс", title: "PERFEKT · PRÄTERITUM · PLUSQUAMPERFEKT", ph: "Введи правильну форму …" },
-  { id: "verbs", label: "Дієслова (Бліц)", title: "3 ФОРМИ: PRÄTERITUM · PERFEKT", ph: "Напр.: ging, ist gegangen" }
-];
-
-const ITEMS = {};
-TABS.forEach(t => ITEMS[t.id] = []);
-
-function buildSentenceItems(rawArr, targetId){
-  rawArr.forEach(r => {
-    const sent = r[0], opts = r[1], corr = r[2], ua = r[3], ex = r[4], hint = (targetId === "aux" || targetId === "mix") ? "" : (r[5] || ""), alts = r[6] || [];
-    const parts = corr.split(/\s*\.\.\.\s*/);
-    let idx = 0;
-    const fullSent = sent.replace(/___/g, () => parts[idx++] || corr);
-    ITEMS[targetId].push({
-      s: sent.replace(/___/g, '<span class="blank">&nbsp;</span>') + (hint ? ` <span class="verb-badge">${hint}</span>` : ''),
-      options: opts.slice(),
-      a: corr,
-      ans: fullSent,
-      ex: ex,
-      lbl: ua,
-      full: fullSent,
-      alt: [corr.replace(/\s*\.\.\.\s*/g, " "), ...alts]
-    });
-  });
+const PRE_NAME = { n: "OHNE PRÄFIX", t: "TRENNBAR", u: "UNTRENNBAR" };
+const PRE_TXT  = { n: "ohne Präfix", t: "trennbar", u: "untrennbar" };
+const uniq = a => [...new Set(a)];
+const VERB_HTML = (inf, tag) => `<span style="font-size:1.45rem;font-weight:700;color:var(--tx)">${inf}</span> <span class="verb-badge">${tag}</span>`;
+const KIND_TXT = { s: "stark", w: "schwach", m: "gemischt" };
+function verbItem(mode, v){
+  const [inf, ua, aux, pii, prat, kind, pre] = v;
+  const ax = aux === "s" ? "ist" : "hat", ox = aux === "s" ? "hat" : "ist";
+  const kTxt = KIND_TXT[kind] + ", " + PRE_TXT[pre];
+  if(mode === "part"){
+    const corr = `${ax} ${pii}`;
+    const opts = uniq([corr, `${ax} ${inf}`, `${ax} ${pii.replace("ge", "")}`, `${ox} ${pii}`, `${ox} ${inf}`, `${ax} ge${pii}`]).slice(0, 4);
+    const pp = uniq([pii, inf, pii.replace(/^ge/, ""), `ge${pii}`]).slice(0, 4);
+    return { s: VERB_HTML(inf, "Partizip II"), options: opts, a: corr, ans: `${inf} — ${corr}`,
+      aux: [ax, ox], auxOk: ax, pp, ppOk: pii,
+      ex: `${kTxt}: ${inf} → ${corr}`, lbl: ua, full: `${inf}. ${corr}`, alt: [] };
+  }
+  const parts = prat.split(" ");
+  const merged = pre === "t" && !inf.includes(" ") && parts.length === 2 ? parts[1] + parts[0] : null;
+  const trap = kind === "w" && prat.endsWith("e") ? prat.slice(0, -1) : inf.slice(0, -2) + "te";
+  const wrong = [pre === "t" ? merged : null, kind === "w" ? trap : pii, pii, trap, inf]
+    .filter(x => x && x !== prat)[0] || inf;
+  const opts = uniq([prat, wrong]);
+  return { s: VERB_HTML(inf, "er/sie/es"), options: opts, a: prat, ans: `${inf} — ${prat}`,
+    ex: `${kTxt}: ${inf} → ${prat}`, lbl: ua, full: `${inf}. ${prat}`, alt: [] };
 }
 
-buildSentenceItems(RAW_AUX,  "aux");
-buildSentenceItems(RAW_PART, "part");
-buildSentenceItems(RAW_PRAT, "prat");
-buildSentenceItems(RAW_MIX,  "mix");
+const TOPICS = [{ id: "part", label: "Partizip II" }, { id: "prat", label: "Präteritum" }];
+const CATN = { w: "🧱 Schwache Verben", s: "💪 Starke Verben", m: "🔀 Gemischte Verben" };
+const TITLE_KIND = { w: "SCHWACH", s: "STARK", m: "GEMISCHT" };
+const PREFS = [{ k: "n", label: "Ohne Präfix" }, { k: "t", label: "Trennbar" }, { k: "u", label: "Untrennbar" }];
 
-RAW_VERBS.forEach(v => {
-  const inf = v[0], ua = v[1], corr = v[2], opts = v[3], ex = v[4], alts = v[5] || [];
-  const plainSpace = corr.replace(/\s*·\s*/g, " ");
-  ITEMS.verbs.push({
-    s: `<span style="font-size:1.45rem;font-weight:700;color:var(--tx)">${inf}</span> <span class="verb-badge">er/sie/es</span>`,
-    sch: `<span class="np">Значення:</span> ${ua} · <em>напиши Präteritum та Perfekt</em>`,
-    options: opts.slice(),
-    a: corr,
-    ans: `${inf} — ${corr}`,
-    ex: ex,
-    lbl: "",
-    full: `${inf}. ${corr.replace(/·/g, ",")}`,
-    alt: [plainSpace, ...(alts.map(x => x.replace(/\s*·\s*/g, " "))), ...alts]
-  });
-});
+/* Рівень A2: змішані, сильні та слабкі дієслова з приставками (інфінітив | переклад | h/s | Partizip II | Präteritum | клас m/s/w | приставка n/t/u) */
+const VERB_A2_RAW = `
+bringen|приносити|h|gebracht|brachte|m|n
+senden|надсилати|h|gesandt|sandte|m|n
+mitbringen|приносити з собою|h|mitgebracht|brachte mit|m|t
+mithaben|мати з собою|h|mitgehabt|hatte mit|m|t
+nachdenken|думати, розмірковувати|h|nachgedacht|dachte nach|m|t
+backen|пекти|h|gebacken|backte|s|n
+bieten|пропонувати|h|geboten|bot|s|n
+bleiben|залишатися|s|geblieben|blieb|s|n
+braten|смажити|h|gebraten|briet|s|n
+essen|їсти|h|gegessen|aß|s|n
+fahren|їхати|s|gefahren|fuhr|s|n
+finden|знаходити|h|gefunden|fand|s|n
+fliegen|летіти|s|geflogen|flog|s|n
+geben|давати|h|gegeben|gab|s|n
+gehen|йти|s|gegangen|ging|s|n
+gelten|діяти, вважатися|h|gegolten|galt|s|n
+halten|тримати|h|gehalten|hielt|s|n
+hängen|висіти, вішати|h|gehangen|hing|s|n
+heißen|називатися|h|geheißen|hieß|s|n
+helfen|допомагати|h|geholfen|half|s|n
+klingen|звучати|h|geklungen|klang|s|n
+kommen|приходити|s|gekommen|kam|s|n
+lassen|залишати, дозволяти|h|gelassen|ließ|s|n
+laufen|бігти|s|gelaufen|lief|s|n
+leihen|позичати|h|geliehen|lieh|s|n
+lesen|читати|h|gelesen|las|s|n
+liegen|лежати|h|gelegen|lag|s|n
+nehmen|брати|h|genommen|nahm|s|n
+scheiden|розлучати, розділяти|h|geschieden|schied|s|n
+scheinen|світити|h|geschienen|schien|s|n
+schlafen|спати|h|geschlafen|schlief|s|n
+schließen|зачиняти|h|geschlossen|schloss|s|n
+schneiden|різати|h|geschnitten|schnitt|s|n
+schreiben|писати|h|geschrieben|schrieb|s|n
+schwimmen|плавати|h|geschwommen|schwamm|s|n
+sehen|бачити|h|gesehen|sah|s|n
+sinken|тонути, опускатися|s|gesunken|sank|s|n
+sitzen|сидіти|h|gesessen|saß|s|n
+sprechen|говорити|h|gesprochen|sprach|s|n
+stehen|стояти|h|gestanden|stand|s|n
+steigen|підійматися|s|gestiegen|stieg|s|n
+sterben|помирати|s|gestorben|starb|s|n
+streichen|мазати, викреслювати|h|gestrichen|strich|s|n
+sich streiten|сперечатися|h|sich gestritten|stritt sich|s|n
+tragen|носити|h|getragen|trug|s|n
+treffen|зустрічати|h|getroffen|traf|s|n
+treiben|займатися, гнати|h|getrieben|trieb|s|n
+trinken|пити|h|getrunken|trank|s|n
+tun|робити|h|getan|tat|s|n
+wachsen|рости|s|gewachsen|wuchs|s|n
+waschen|прати|h|gewaschen|wusch|s|n
+abbrechen|обривати|h|abgebrochen|brach ab|s|t
+abfahren|відправлятися|s|abgefahren|fuhr ab|s|t
+abgeben|віддавати|h|abgegeben|gab ab|s|t
+abheben|знімати (гроші)|h|abgehoben|hob ab|s|t
+ablaufen|спливати, минати|s|abgelaufen|lief ab|s|t
+abschließen|замикати|h|abgeschlossen|schloss ab|s|t
+anbieten|пропонувати|h|angeboten|bot an|s|t
+anbraten|підсмажувати|h|angebraten|briet an|s|t
+anfangen|починати|h|angefangen|fing an|s|t
+anhalten|зупиняти|h|angehalten|hielt an|s|t
+ankommen|прибувати|s|angekommen|kam an|s|t
+anrufen|телефонувати|h|angerufen|rief an|s|t
+anschließen|підключати|h|angeschlossen|schloss an|s|t
+anschneiden|порушувати (тему)|h|angeschnitten|schnitt an|s|t
+ansteigen|зростати|s|angestiegen|stieg an|s|t
+anziehen|одягати|h|angezogen|zog an|s|t
+aufgeben|здаватися, здавати|h|aufgegeben|gab auf|s|t
+aufleben lassen|відроджувати|h|aufleben lassen|ließ aufleben|s|t
+aufnehmen|приймати|h|aufgenommen|nahm auf|s|t
+aufstehen|вставати|s|aufgestanden|stand auf|s|t
+ausgeben|витрачати|h|ausgegeben|gab aus|s|t
+ausgehen|виходити|s|ausgegangen|ging aus|s|t
+ausleihen|позичати|h|ausgeliehen|lieh aus|s|t
+aussehen|виглядати|h|ausgesehen|sah aus|s|t
+aussprechen|вимовляти|h|ausgesprochen|sprach aus|s|t
+aussteigen|виходити (з транспорту)|s|ausgestiegen|stieg aus|s|t
+bereitstehen|бути напоготові|h|bereitgestanden|stand bereit|s|t
+durchgeben|передавати|h|durchgegeben|gab durch|s|t
+einladen|запрошувати|h|eingeladen|lud ein|s|t
+sich einschreiben|записуватися|h|sich eingeschrieben|schrieb sich ein|s|t
+einsteigen|сідати|s|eingestiegen|stieg ein|s|t
+einziehen|в'їжджати|s|eingezogen|zog ein|s|t
+fernsehen|дивитися ТБ|h|ferngesehen|sah fern|s|t
+herunterladen|завантажувати|h|heruntergeladen|lud herunter|s|t
+mitnehmen|брати з собою|h|mitgenommen|nahm mit|s|t
+mitschreiben|записувати|h|mitgeschrieben|schrieb mit|s|t
+spazieren gehen|гуляти|s|spazieren gegangen|ging spazieren|s|t
+stattfinden|відбуватися|h|stattgefunden|fand statt|s|t
+teilnehmen|брати участь|h|teilgenommen|nahm teil|s|t
+umziehen|переїжджати|s|umgezogen|zog um|s|t
+vorschlagen|пропонувати|h|vorgeschlagen|schlug vor|s|t
+wehtun|боліти|h|wehgetan|tat weh|s|t
+zunehmen|набирати (вагу)|h|zugenommen|nahm zu|s|t
+zurückbekommen|отримувати назад|h|zurückbekommen|bekam zurück|s|t
+zurückrufen|передзвонювати|h|zurückgerufen|rief zurück|s|t
+zusehen|дивитися|h|zugesehen|sah zu|s|t
+sich befinden|знаходитися|h|sich befunden|befand sich|s|u
+beginnen|починати|h|begonnen|begann|s|u
+bekommen|отримувати|h|bekommen|bekam|s|u
+beraten|консультувати|h|beraten|beriet|s|u
+beschreiben|описувати|h|beschrieben|beschrieb|s|u
+besitzen|володіти|h|besessen|besaß|s|u
+betragen|становити|h|betragen|betrug|s|u
+sich bewerben|подавати заявку|h|sich beworben|bewarb sich|s|u
+empfangen|приймати|h|empfangen|empfing|s|u
+sich entscheiden|вирішувати|h|sich entschieden|entschied sich|s|u
+entstehen|виникати|s|entstanden|entstand|s|u
+erfahren|дізнаватися|h|erfahren|erfuhr|s|u
+erfinden|винаходити|h|erfunden|erfand|s|u
+erhalten|отримувати|h|erhalten|erhielt|s|u
+gefallen|подобатися|h|gefallen|gefiel|s|u
+gewinnen|вигравати|h|gewonnen|gewann|s|u
+übernehmen|перейняти|h|übernommen|übernahm|s|u
+übertragen|передавати|h|übertragen|übertrug|s|u
+überweisen|переказувати|h|überwiesen|überwies|s|u
+sich unterhalten|розмовляти|h|sich unterhalten|unterhielt sich|s|u
+unternehmen|робити|h|unternommen|unternahm|s|u
+unterstreichen|підкреслювати|h|unterstrichen|unterstrich|s|u
+verbinden|з'єднувати|h|verbunden|verband|s|u
+vergessen|забувати|h|vergessen|vergaß|s|u
+vergleichen|порівнювати|h|verglichen|verglich|s|u
+verlieren|губити|h|verloren|verlor|s|u
+verschieben|переносити|h|verschoben|verschob|s|u
+verschreiben|прописувати|h|verschrieben|verschrieb|s|u
+versprechen|обіцяти|h|versprochen|versprach|s|u
+verstehen|розуміти|h|verstanden|verstand|s|u
+vertreten|представляти|h|vertreten|vertrat|s|u
+absolvieren|закінчувати (навчання)|h|absolviert|absolvierte|w|n
+achten|поважати|h|geachtet|achtete|w|n
+sich amüsieren|розважатися|h|sich amüsiert|amüsierte sich|w|n
+angeln|ловити рибу|h|geangelt|angelte|w|n
+arbeiten|працювати|h|gearbeitet|arbeitete|w|n
+sich ärgern|дратуватися|h|sich geärgert|ärgerte sich|w|n
+bauen|будувати|h|gebaut|baute|w|n
+bilden|формувати|h|gebildet|bildete|w|n
+brauchen|потребувати|h|gebraucht|brauchte|w|n
+buchen|бронювати|h|gebucht|buchte|w|n
+buchstabieren|диктувати по буквах|h|buchstabiert|buchstabierte|w|n
+bügeln|прасувати|h|gebügelt|bügelte|w|n
+chatten|спілкуватися в чаті|h|gechattet|chattete|w|n
+checken|перевіряти|h|gecheckt|checkte|w|n
+dauern|тривати|h|gedauert|dauerte|w|n
+diskutieren|обговорювати|h|diskutiert|diskutierte|w|n
+dokumentieren|документувати|h|dokumentiert|dokumentierte|w|n
+drehen|крутити, знімати (фільм)|h|gedreht|drehte|w|n
+drücken|натискати|h|gedrückt|drückte|w|n
+sich duschen|приймати душ|h|sich geduscht|duschte sich|w|n
+faulenzen|ледарювати|h|gefaulenzt|faulenzte|w|n
+feiern|святкувати|h|gefeiert|feierte|w|n
+folgen|слідувати|s|gefolgt|folgte|w|n
+formulieren|формулювати|h|formuliert|formulierte|w|n
+fotografieren|фотографувати|h|fotografiert|fotografierte|w|n
+fragen|питати|h|gefragt|fragte|w|n
+sich freuen|радіти|h|sich gefreut|freute sich|w|n
+frühstücken|снідати|h|gefrühstückt|frühstückte|w|n
+sich fühlen|почуватися|h|sich gefühlt|fühlte sich|w|n
+führen|вести|h|geführt|führte|w|n
+funktionieren|працювати (механізм)|h|funktioniert|funktionierte|w|n
+gratulieren|вітати|h|gratuliert|gratulierte|w|n
+gründen|заснувати|h|gegründet|gründete|w|n
+grüßen|вітати|h|gegrüßt|grüßte|w|n
+heiraten|одружуватися|h|geheiratet|heiratete|w|n
+holen|приносити, забирати|h|geholt|holte|w|n
+hören|чути|h|gehört|hörte|w|n
+informieren|інформувати|h|informiert|informierte|w|n
+sich interessieren|цікавитися|h|sich interessiert|interessierte sich|w|n
+joggen|бігати|h|gejoggt|joggte|w|n
+kalkulieren|калькулювати|h|kalkuliert|kalkulierte|w|n
+kaufen|купувати|h|gekauft|kaufte|w|n
+kleben|клеїти|h|geklebt|klebte|w|n
+klettern|лазити|s|geklettert|kletterte|w|n
+kochen|варити|h|gekocht|kochte|w|n
+kombinieren|комбінувати|h|kombiniert|kombinierte|w|n
+kommunizieren|спілкуватися|h|kommuniziert|kommunizierte|w|n
+konjugieren|відмінювати|h|konjugiert|konjugierte|w|n
+konstruieren|конструювати|h|konstruiert|konstruierte|w|n
+kontrollieren|контролювати|h|kontrolliert|kontrollierte|w|n
+sich konzentrieren|зосереджуватися|h|sich konzentriert|konzentrierte sich|w|n
+koordinieren|координувати|h|koordiniert|koordinierte|w|n
+kopieren|копіювати|h|kopiert|kopierte|w|n
+kosten|коштувати|h|gekostet|kostete|w|n
+landen|приземлятися|s|gelandet|landete|w|n
+leben|жити|h|gelebt|lebte|w|n
+legen|класти|h|gelegt|legte|w|n
+lernen|вчити|h|gelernt|lernte|w|n
+loben|хвалити|h|gelobt|lobte|w|n
+löschen|видаляти|h|gelöscht|löschte|w|n
+lösen|розв'язувати|h|gelöst|löste|w|n
+machen|робити|h|gemacht|machte|w|n
+mähen|косити|h|gemäht|mähte|w|n
+malen|малювати|h|gemalt|malte|w|n
+markieren|позначати|h|markiert|markierte|w|n
+sich merken|запам'ятовувати|h|sich gemerkt|merkte sich|w|n
+mieten|орендувати|h|gemietet|mietete|w|n
+nähen|шити|h|genäht|nähte|w|n
+notieren|записувати|h|notiert|notierte|w|n
+nutzen|використовувати|h|genutzt|nutzte|w|n
+öffnen|відкривати|h|geöffnet|öffnete|w|n
+ordnen|упорядковувати|h|geordnet|ordnete|w|n
+organisieren|організовувати|h|organisiert|organisierte|w|n
+passen|підходити|h|gepasst|passte|w|n
+passieren|траплятися|s|passiert|passierte|w|n
+pflanzen|саджати|h|gepflanzt|pflanzte|w|n
+pflücken|збирати (квіти, плоди)|h|gepflückt|pflückte|w|n
+planen|планувати|h|geplant|plante|w|n
+posten|публікувати|h|gepostet|postete|w|n
+präsentieren|презентувати|h|präsentiert|präsentierte|w|n
+probieren|пробувати|h|probiert|probierte|w|n
+produzieren|виробляти|h|produziert|produzierte|w|n
+profitieren|отримувати користь|h|profitiert|profitierte|w|n
+prüfen|перевіряти|h|geprüft|prüfte|w|n
+putzen|прибирати|h|geputzt|putzte|w|n
+reagieren|реагувати|h|reagiert|reagierte|w|n
+reden|говорити|h|geredet|redete|w|n
+reduzieren|зменшувати|h|reduziert|reduzierte|w|n
+regnen|дощити|h|geregnet|regnete|w|n
+reisen|подорожувати|s|gereist|reiste|w|n
+reklamieren|скаржитися|h|reklamiert|reklamierte|w|n
+reparieren|ремонтувати|h|repariert|reparierte|w|n
+reservieren|резервувати|h|reserviert|reservierte|w|n
+retten|рятувати|h|gerettet|rettete|w|n
+revolutionieren|революціонізувати|h|revolutioniert|revolutionierte|w|n
+rudern|веслувати|h|gerudert|ruderte|w|n
+sagen|казати|h|gesagt|sagte|w|n
+saugen|пилососити|h|gesaugt|saugte|w|n
+scannen|сканувати|h|gescannt|scannte|w|n
+schauen|дивитися|h|geschaut|schaute|w|n
+schenken|дарувати|h|geschenkt|schenkte|w|n
+schicken|надсилати|h|geschickt|schickte|w|n
+schmecken|смакувати|h|geschmeckt|schmeckte|w|n
+schneien|падати (сніг)|h|geschneit|schneite|w|n
+segeln|плавати на вітрильнику|s|gesegelt|segelte|w|n
+sich setzen|сідати|h|sich gesetzt|setzte sich|w|n
+sich sonnen|засмагати|h|sich gesonnt|sonnte sich|w|n
+sortieren|сортувати|h|sortiert|sortierte|w|n
+sparen|заощаджувати|h|gespart|sparte|w|n
+spielen|грати|h|gespielt|spielte|w|n
+spülen|мити (посуд)|h|gespült|spülte|w|n
+stammen|походити|s|gestammt|stammte|w|n
+stärken|зміцнювати|h|gestärkt|stärkte|w|n
+starten|стартувати|h|gestartet|startete|w|n
+Staub saugen|пилососити|h|Staub gesaugt|saugte Staub|w|n
+stellen|ставити|h|gestellt|stellte|w|n
+steuern|керувати|h|gesteuert|steuerte|w|n
+stimmen|бути правдою|h|gestimmt|stimmte|w|n
+stören|заважати|h|gestört|störte|w|n
+streiken|страйкувати|h|gestreikt|streikte|w|n
+studieren|навчатися|h|studiert|studierte|w|n
+suchen|шукати|h|gesucht|suchte|w|n
+surfen|серфити|h|gesurft|surfte|w|n
+tanzen|танцювати|h|getanzt|tanzte|w|n
+tauchen|пірнати|s|getaucht|tauchte|w|n
+tauschen|обмінювати|h|getauscht|tauschte|w|n
+telefonieren|телефонувати|h|telefoniert|telefonierte|w|n
+trainieren|тренуватися|h|trainiert|trainierte|w|n
+transportieren|транспортувати|h|transportiert|transportierte|w|n
+wählen|обирати|h|gewählt|wählte|w|n
+wandern|мандрувати|s|gewandert|wanderte|w|n
+warnen|попереджати|h|gewarnt|warnte|w|n
+warten|чекати|h|gewartet|wartete|w|n
+wechseln|міняти|h|gewechselt|wechselte|w|n
+wohnen|жити (мешкати)|h|gewohnt|wohnte|w|n
+würzen|приправляти|h|gewürzt|würzte|w|n
+zahlen|платити|h|gezahlt|zahlte|w|n
+zählen|рахувати|h|gezählt|zählte|w|n
+zeigen|показувати|h|gezeigt|zeigte|w|n
+abbauen|демонтувати|h|abgebaut|baute ab|w|t
+abholen|забирати|h|abgeholt|holte ab|w|t
+absagen|скасовувати|h|abgesagt|sagte ab|w|t
+absichern|забезпечувати|h|abgesichert|sicherte ab|w|t
+anfassen|торкатися|h|angefasst|fasste an|w|t
+anführen|наводити (приклад)|h|angeführt|führte an|w|t
+ankreuzen|відмічати|h|angekreuzt|kreuzte an|w|t
+sich anmelden|реєструватися|h|sich angemeldet|meldete sich an|w|t
+anprobieren|приміряти|h|anprobiert|probierte an|w|t
+anschalten|вмикати|h|angeschaltet|schaltete an|w|t
+aufräumen|прибирати|h|aufgeräumt|räumte auf|w|t
+sich ausbreiten|поширюватися|h|sich ausgebreitet|breitete sich aus|w|t
+ausdrucken|друкувати|h|ausgedruckt|druckte aus|w|t
+ausrichten|організовувати|h|ausgerichtet|richtete aus|w|t
+austauschen|обмінювати|h|ausgetauscht|tauschte aus|w|t
+ausüben|займатися (професією)|h|ausgeübt|übte aus|w|t
+auswählen|вибирати|h|ausgewählt|wählte aus|w|t
+durchführen|проводити|h|durchgeführt|führte durch|w|t
+einkaufen|купувати|h|eingekauft|kaufte ein|w|t
+einpacken|пакувати|h|eingepackt|packte ein|w|t
+einstellen|наймати, налаштовувати|h|eingestellt|stellte ein|w|t
+fertigstellen|завершувати|h|fertiggestellt|stellte fertig|w|t
+herstellen|виробляти|h|hergestellt|stellte her|w|t
+kennenlernen|знайомитися|h|kennengelernt|lernte kennen|w|t
+nachfragen|перепитувати|h|nachgefragt|fragte nach|w|t
+umformen|перетворювати|h|umgeformt|formte um|w|t
+umtauschen|обмінювати|h|umgetauscht|tauschte um|w|t
+sich vorbereiten|готуватися|h|sich vorbereitet|bereitete sich vor|w|t
+vorstellen|представляти|h|vorgestellt|stellte vor|w|t
+sich weiterbilden|підвищувати кваліфікацію|h|sich weitergebildet|bildete sich weiter|w|t
+weiterführen|продовжувати|h|weitergeführt|führte weiter|w|t
+weiterleiten|пересилати|h|weitergeleitet|leitete weiter|w|t
+zuhören|слухати|h|zugehört|hörte zu|w|t
+zuordnen|призначати|h|zugeordnet|ordnete zu|w|t
+zurückblicken|озиратися назад|h|zurückgeblickt|blickte zurück|w|t
+beachten|звертати увагу|h|beachtet|beachtete|w|u
+beantworten|відповідати|h|beantwortet|beantwortete|w|u
+bedienen|обслуговувати|h|bedient|bediente|w|u
+behandeln|лікувати, розглядати|h|behandelt|behandelte|w|u
+belegen|займати (курс)|h|belegt|belegte|w|u
+bemalen|розписувати|h|bemalt|bemalte|w|u
+benutzen|користуватися|h|benutzt|benutzte|w|u
+beobachten|спостерігати|h|beobachtet|beobachtete|w|u
+berichten|розповідати|h|berichtet|berichtete|w|u
+sich beschäftigen|займатися|h|sich beschäftigt|beschäftigte sich|w|u
+besichtigen|оглядати|h|besichtigt|besichtigte|w|u
+bestellen|замовляти|h|bestellt|bestellte|w|u
+bestimmen|визначати|h|bestimmt|bestimmte|w|u
+besuchen|відвідувати|h|besucht|besuchte|w|u
+betrachten|розглядати|h|betrachtet|betrachtete|w|u
+betreuen|опікуватися|h|betreut|betreute|w|u
+sich bewegen|рухатися|h|sich bewegt|bewegte sich|w|u
+bewundern|захоплюватися|h|bewundert|bewunderte|w|u
+sich bezeichnen|називати себе|h|sich bezeichnet|bezeichnete sich|w|u
+bezahlen|платити|h|bezahlt|bezahlte|w|u
+entdecken|відкривати|h|entdeckt|entdeckte|w|u
+sich entspannen|розслаблятися|h|sich entspannt|entspannte sich|w|u
+entwickeln|розробляти|h|entwickelt|entwickelte|w|u
+erarbeiten|опрацьовувати|h|erarbeitet|erarbeitete|w|u
+erfragen|з'ясовувати|h|erfragt|erfragte|w|u
+sich erholen|відпочивати|h|sich erholt|erholte sich|w|u
+sich erinnern|пам'ятати|h|sich erinnert|erinnerte sich|w|u
+erklären|пояснювати|h|erklärt|erklärte|w|u
+erkunden|досліджувати|h|erkundet|erkundete|w|u
+erleben|переживати|h|erlebt|erlebte|w|u
+eröffnen|відкривати|h|eröffnet|eröffnete|w|u
+erreichen|досягати|h|erreicht|erreichte|w|u
+errichten|споруджувати|h|errichtet|errichtete|w|u
+erstellen|створювати|h|erstellt|erstellte|w|u
+erwähnen|згадувати|h|erwähnt|erwähnte|w|u
+erwarten|очікувати|h|erwartet|erwartete|w|u
+erweitern|розширювати|h|erweitert|erweiterte|w|u
+erzielen|досягати (результату)|h|erzielt|erzielte|w|u
+sich überlegen|обдумувати|h|sich überlegt|überlegte sich|w|u
+übernachten|ночувати|h|übernachtet|übernachtete|w|u
+überreichen|вручати|h|überreicht|überreichte|w|u
+übersetzen|перекладати|h|übersetzt|übersetzte|w|u
+überwachen|контролювати|h|überwacht|überwachte|w|u
+unterrichten|викладати|h|unterrichtet|unterrichtete|w|u
+unterstützen|підтримувати|h|unterstützt|unterstützte|w|u
+unterteilen|ділити|h|unterteilt|unterteilte|w|u
+untersuchen|досліджувати|h|untersucht|untersuchte|w|u
+verbessern|покращувати|h|verbessert|verbesserte|w|u
+verdienen|заробляти|h|verdient|verdiente|w|u
+verfügen|мати (у розпорядженні)|h|verfügt|verfügte|w|u
+vergrößern|збільшувати|h|vergrößert|vergrößerte|w|u
+verlangen|вимагати|h|verlangt|verlangte|w|u
+sich verlieben|закохуватися|h|sich verliebt|verliebte sich|w|u
+vermieten|здавати в оренду|h|vermietet|vermietete|w|u
+verschicken|відправляти|h|verschickt|verschickte|w|u
+versichern|страхувати|h|versichert|versicherte|w|u
+vertiefen|поглиблювати|h|vertieft|vertiefte|w|u
+wiederholen|повторювати|h|wiederholt|wiederholte|w|u
+`.trim().split("\n").map(l => l.trim().split("|").map(x => x.trim()));
+/* Дублікати з A1 не додаються: слово лишається лише на нижчому рівні */
+const VERB_A2 = (() => { const seen = new Set(VERB_DATA.map(v => v[0])); return VERB_A2_RAW.filter(v => { if(seen.has(v[0])) return false; seen.add(v[0]); return true; }); })();
+
+/* Рівень B1: нові дієслова (ті, що вже є в A1/A2, не дублюються) */
+const VERB_B1_RAW = `
+denken|думати|h|gedacht|dachte|m|n
+kennen|знати (бути знайомим)|h|gekannt|kannte|m|n
+nennen|називати|h|genannt|nannte|m|n
+wenden|застосовувати, звертатися|h|gewendet|wendete|m|n
+anwenden|застосовувати|h|angewendet|wendete an|m|t
+zurückhaben|мати назад|h|zurückgehabt|hatte zurück|m|t
+erkennen|розпізнавати|h|erkannt|erkannte|m|u
+ernennen|призначати|h|ernannt|ernannte|m|u
+verbringen|проводити (час)|h|verbracht|verbrachte|m|u
+verwenden|використовувати|h|verwendet|verwendete|m|u
+bitten|просити|h|gebeten|bat|s|n
+greifen|хапати, брати|h|gegriffen|griff|s|n
+leiden|страждати|h|gelitten|litt|s|n
+werben|рекламувати|h|geworben|warb|s|n
+ziehen|тягнути|h|gezogen|zog|s|n
+abnehmen|знижувати (вагу)|h|abgenommen|nahm ab|s|t
+abschneiden|обрізати|h|abgeschnitten|schnitt ab|s|t
+ansprechen|звертатися, подобатися|h|angesprochen|sprach an|s|t
+aufwachsen|рости, виховуватися|s|aufgewachsen|wuchs auf|s|t
+ausfallen|відпадати, не відбутися|s|ausgefallen|fiel aus|s|t
+ausladen|вивантажувати|h|ausgeladen|lud aus|s|t
+beitragen|сприяти|h|beigetragen|trug bei|s|t
+bekannt geben|оголошувати|h|bekannt gegeben|gab bekannt|s|t
+einbeziehen|залучати|h|einbezogen|bezog ein|s|t
+einschreiben|записувати|h|eingeschrieben|schrieb ein|s|t
+eintragen|вписувати|h|eingetragen|trug ein|s|t
+hervorheben|виділяти|h|hervorgehoben|hob hervor|s|t
+loslassen|відпускати|h|losgelassen|ließ los|s|t
+schiefgehen|провалитися|s|schiefgegangen|ging schief|s|t
+umgehen|обходити|s|umgangen|ging um|s|t
+vorweisen|демонструвати|h|vorgewiesen|wies vor|s|t
+wegwerfen|викидати|h|weggeworfen|warf weg|s|t
+weiterfahren|продовжувати їхати|s|weitergefahren|fuhr weiter|s|t
+weitergeben|передавати|h|weitergegeben|gab weiter|s|t
+zulassen|допускати|h|zugelassen|ließ zu|s|t
+zurückfahren|їхати назад|s|zurückgefahren|fuhr zurück|s|t
+zurückgehen|повертатися|s|zurückgegangen|ging zurück|s|t
+zurückgreifen|звертатися до|h|zurückgegriffen|griff zurück|s|t
+zurückkommen|повертатися|s|zurückgekommen|kam zurück|s|t
+beweisen|доводити|h|bewiesen|bewies|s|u
+empfehlen|рекомендувати|h|empfohlen|empfahl|s|u
+empfinden|відчувати|h|empfunden|empfand|s|u
+entwerfen|розробляти, проєктувати|h|entworfen|entwarf|s|u
+ergeben|виявлятися|h|ergeben|ergab|s|u
+erklingen|лунати|h|erklungen|erklang|s|u
+erscheinen|з'являтися|s|erschienen|erschien|s|u
+genießen|насолоджуватися|h|genossen|genoss|s|u
+geraten|потрапляти|s|geraten|geriet|s|u
+hinterlassen|залишати (після себе)|h|hinterlassen|hinterließ|s|u
+überfallen|нападати|h|überfallen|überfiel|s|u
+überschreiben|переписувати (майно)|h|überschrieben|überschrieb|s|u
+überstehen|пережити|h|überstanden|überstand|s|u
+unterbrechen|перебивати|h|unterbrochen|unterbrach|s|u
+verlassen|залишати, покидати|h|verlassen|verließ|s|u
+vermeiden|уникати|h|vermieden|vermied|s|u
+verraten|зраджувати, розкривати|h|verraten|verriet|s|u
+widersprechen|суперечити|h|widersprochen|widersprach|s|u
+aktivieren|активувати|h|aktiviert|aktivierte|w|n
+akzeptieren|приймати|h|akzeptiert|akzeptierte|w|n
+ändern|змінювати|h|geändert|änderte|w|n
+blättern|гортати|h|geblättert|blätterte|w|n
+boomen|бумувати, зростати|h|geboomt|boomte|w|n
+desinfizieren|дезінфікувати|h|desinfiziert|desinfizierte|w|n
+dienen|служити|h|gedient|diente|w|n
+engagieren|залучати, займатися громадською роботою|h|engagiert|engagierte|w|n
+finanzieren|фінансувати|h|finanziert|finanzierte|w|n
+fördern|сприяти, підтримувати|h|gefördert|förderte|w|n
+frisieren|робити зачіску|h|frisiert|frisierte|w|n
+grillen|грилювати|h|gegrillt|grillte|w|n
+handeln|діяти, торгувати|h|gehandelt|handelte|w|n
+hassen|ненавидіти|h|gehasst|hasste|w|n
+ignorieren|ігнорувати|h|ignoriert|ignorierte|w|n
+integrieren|інтегрувати|h|integriert|integrierte|w|n
+intensivieren|інтенсифікувати|h|intensiviert|intensivierte|w|n
+kämpfen|боротися|h|gekämpft|kämpfte|w|n
+klassifizieren|класифікувати|h|klassifiziert|klassifizierte|w|n
+klopfen|стукати|h|geklopft|klopfte|w|n
+konzipieren|розробляти концепцію|h|konzipiert|konzipierte|w|n
+kritisieren|критикувати|h|kritisiert|kritisierte|w|n
+lächeln|усміхатися|h|gelächelt|lächelte|w|n
+lachen|сміятися|h|gelacht|lachte|w|n
+lauern|підстерігати|h|gelauert|lauerte|w|n
+lehren|навчати|h|gelehrt|lehrte|w|n
+leiten|керувати|h|geleitet|leitete|w|n
+lindern|полегшувати|h|gelindert|linderte|w|n
+modernisieren|модернізувати|h|modernisiert|modernisierte|w|n
+nerven|діймати|h|genervt|nervte|w|n
+nicken|кивати|h|genickt|nickte|w|n
+orientieren|орієнтувати|h|orientiert|orientierte|w|n
+packen|пакувати|h|gepackt|packte|w|n
+pfeffern|перчити|h|gepfeffert|pfefferte|w|n
+pflegen|доглядати|h|gepflegt|pflegte|w|n
+platzen|лопатися|s|geplatzt|platzte|w|n
+prägen|формувати|h|geprägt|prägte|w|n
+rauchen|курити|h|geraucht|rauchte|w|n
+renovieren|ремонтувати|h|renoviert|renovierte|w|n
+restaurieren|реставрувати|h|restauriert|restaurierte|w|n
+salzen|солити|h|gesalzen|salzte|w|n
+sammeln|збирати|h|gesammelt|sammelte|w|n
+schaffen|встигати, створювати|h|geschafft|schaffte|w|n
+schälen|чистити (овочі)|h|geschält|schälte|w|n
+schminken|гримувати|h|geschminkt|schminkte|w|n
+schonen|берегти|h|geschont|schonte|w|n
+schützen|захищати|h|geschützt|schützte|w|n
+sichern|забезпечувати|h|gesichert|sicherte|w|n
+sorgen|турбуватися, піклуватися|h|gesorgt|sorgte|w|n
+sperren|блокувати|h|gesperrt|sperrte|w|n
+spezialisieren|спеціалізувати|h|spezialisiert|spezialisierte|w|n
+tanken|заправляти|h|getankt|tankte|w|n
+träumen|мріяти|h|geträumt|träumte|w|n
+trennen|розділяти|h|getrennt|trennte|w|n
+visualisieren|візуалізувати|h|visualisiert|visualisierte|w|n
+widmen|присвячувати|h|gewidmet|widmete|w|n
+wirken|діяти, здаватися|h|gewirkt|wirkte|w|n
+zeichnen|малювати|h|gezeichnet|zeichnete|w|n
+ablegen|класти, відкладати|h|abgelegt|legte ab|w|t
+ablenken|відволікати|h|abgelenkt|lenkte ab|w|t
+ablösen|замінювати|h|abgelöst|löste ab|w|t
+abschalten|вимикати|h|abgeschaltet|schaltete ab|w|t
+anlocken|приваблювати|h|angelockt|lockte an|w|t
+anpassen|пристосовувати|h|angepasst|passte an|w|t
+anregen|спонукати|h|angeregt|regte an|w|t
+aufbauen|будувати, створювати|h|aufgebaut|baute auf|w|t
+aufklären|роз'яснювати|h|aufgeklärt|klärte auf|w|t
+ausfüllen|заповнювати|h|ausgefüllt|füllte aus|w|t
+ausrauben|грабувати|h|ausgeraubt|raubte aus|w|t
+ausruhen|відпочивати|h|ausgeruht|ruhte aus|w|t
+ausstrahlen|транслювати, випромінювати|h|ausgestrahlt|strahlte aus|w|t
+auswerten|оцінювати (дані)|h|ausgewertet|wertete aus|w|t
+darstellen|зображати|h|dargestellt|stellte dar|w|t
+einatmen|вдихати|h|eingeatmet|atmete ein|w|t
+einführen|впроваджувати|h|eingeführt|führte ein|w|t
+einläuten|починати (про початок)|h|eingeläutet|läutete ein|w|t
+einprägen|запам'ятовувати|h|eingeprägt|prägte ein|w|t
+einreichen|подавати (документи)|h|eingereicht|reichte ein|w|t
+einrichten|облаштовувати|h|eingerichtet|richtete ein|w|t
+einsetzen|застосовувати|h|eingesetzt|setzte ein|w|t
+nachholen|наздоганяти|h|nachgeholt|holte nach|w|t
+umbauen|перебудовувати|h|umgebaut|baute um|w|t
+umrühren|розмішувати|h|umgerührt|rührte um|w|t
+umsetzen|реалізовувати|h|umgesetzt|setzte um|w|t
+weiterbilden|підвищувати кваліфікацію|h|weitergebildet|bildete weiter|w|t
+zurücklegen|відкладати (гроші), проходити|h|zurückgelegt|legte zurück|w|t
+bearbeiten|обробляти|h|bearbeitet|bearbeitete|w|u
+befördern|просувати|h|befördert|beförderte|w|u
+begrüßen|вітати|h|begrüßt|begrüßte|w|u
+benötigen|потребувати|h|benötigt|benötigte|w|u
+berühren|торкатися|h|berührt|berührte|w|u
+beschädigen|пошкоджувати|h|beschädigt|beschädigte|w|u
+beschäftigen|займати, наймати|h|beschäftigt|beschäftigte|w|u
+beschweren|скаржитися|h|beschwert|beschwerte|w|u
+besiegen|перемагати|h|besiegt|besiegte|w|u
+bestreuen|посипати|h|bestreut|bestreute|w|u
+bevorzugen|віддавати перевагу|h|bevorzugt|bevorzugte|w|u
+bewältigen|долати|h|bewältigt|bewältigte|w|u
+bewegen|рухати|h|bewegt|bewegte|w|u
+bewerten|оцінювати|h|bewertet|bewertete|w|u
+entfernen|видаляти|h|entfernt|entfernte|w|u
+entschärfen|знешкоджувати|h|entschärft|entschärfte|w|u
+entspannen|розслабляти|h|entspannt|entspannte|w|u
+ereignen|відбуватися|h|ereignet|ereignete|w|u
+erforschen|досліджувати|h|erforscht|erforschte|w|u
+erfüllen|виконувати|h|erfüllt|erfüllte|w|u
+erholen|відновлювати сили|h|erholt|erholte|w|u
+erinnern|нагадувати|h|erinnert|erinnerte|w|u
+erledigen|виконувати (справу)|h|erledigt|erledigte|w|u
+ernähren|годувати|h|ernährt|ernährte|w|u
+erteilen|надавати (дозвіл)|h|erteilt|erteilte|w|u
+erwecken|пробуджувати|h|erweckt|erweckte|w|u
+erzählen|розповідати|h|erzählt|erzählte|w|u
+gehören|належати|h|gehört|gehörte|w|u
+gelangen|досягати, потрапляти|s|gelangt|gelangte|w|u
+überlegen|обдумувати|h|überlegt|überlegte|w|u
+überprüfen|перевіряти|h|überprüft|überprüfte|w|u
+überqueren|перетинати|h|überquert|überquerte|w|u
+überraschen|дивувати|h|überrascht|überraschte|w|u
+überzeugen|переконувати|h|überzeugt|überzeugte|w|u
+unterbreiten|пропонувати|h|unterbreitet|unterbreitete|w|u
+unterzeichnen|підписувати|h|unterzeichnet|unterzeichnete|w|u
+verändern|змінювати|h|verändert|veränderte|w|u
+veranschaulichen|наочно показувати|h|veranschaulicht|veranschaulichte|w|u
+verarbeiten|обробляти|h|verarbeitet|verarbeitete|w|u
+verbeugen|кланятися|h|verbeugt|verbeugte|w|u
+vereinheitlichen|уніфікувати|h|vereinheitlicht|vereinheitlichte|w|u
+vererben|успадковувати|h|vererbt|vererbte|w|u
+verfolgen|переслідувати, стежити|h|verfolgt|verfolgte|w|u
+verhaften|арештовувати|h|verhaftet|verhaftete|w|u
+verkaufen|продавати|h|verkauft|verkaufte|w|u
+verlängern|продовжувати (термін)|h|verlängert|verlängerte|w|u
+vermissen|сумувати (за кимось)|h|vermisst|vermisste|w|u
+verrühren|розмішувати|h|verrührt|verrührte|w|u
+verschenken|дарувати|h|verschenkt|verschenkte|w|u
+versorgen|забезпечувати|h|versorgt|versorgte|w|u
+verspäten|запізнювати|h|verspätet|verspätete|w|u
+verursachen|спричиняти|h|verursacht|verursachte|w|u
+zerplatzen|лопатися|s|zerplatzt|zerplatzte|w|u
+zerstören|руйнувати|h|zerstört|zerstörte|w|u
+`.trim().split("\n").map(l => l.trim().split("|").map(x => x.trim()));
+const VERB_B1 = (() => { const seen = new Set([...VERB_DATA, ...VERB_A2].map(v => v[0])); return VERB_B1_RAW.filter(v => { if(seen.has(v[0])) return false; seen.add(v[0]); return true; }); })();
+
+/* Рівень B2: нові дієслова (дублікати з A1/A2/B1 не додаються) */
+const VERB_B2_RAW = `
+wissen|знати (факт)|h|gewusst|wusste|m|n
+anerkennen|визнавати|h|anerkannt|erkannte an|m|t
+beibringen|навчати, пояснювати|h|beigebracht|brachte bei|m|t
+einbringen|вносити, вкладати|h|eingebracht|brachte ein|m|t
+unterbringen|розміщувати|h|untergebracht|brachte unter|m|t
+vorhaben|планувати|h|vorgehabt|hatte vor|m|t
+zurücksenden|відсилати назад|h|zurückgesandt|sandte zurück|m|t
+überdenken|переосмислювати|h|überdacht|überdachte|m|u
+fliehen|втікати|s|geflohen|floh|s|n
+fließen|текти|s|geflossen|floss|s|n
+messen|вимірювати|h|gemessen|maß|s|n
+raten|радити, вгадувати|h|geraten|riet|s|n
+rufen|кликати|h|gerufen|rief|s|n
+streiten|сперечатися|h|gestritten|stritt|s|n
+treten|ступати|s|getreten|trat|s|n
+werfen|кидати|h|geworfen|warf|s|n
+abhängen|залежати|h|abgehangen|hing ab|s|t
+abziehen|знімати, відтягувати|h|abgezogen|zog ab|s|t
+angeben|вказувати, хвалитися|h|angegeben|gab an|s|t
+annehmen|приймати|h|angenommen|nahm an|s|t
+auffallen|впадати в око|s|aufgefallen|fiel auf|s|t
+aufgreifen|підхоплювати (тему)|h|aufgegriffen|griff auf|s|t
+aufhalten|затримувати|h|aufgehalten|hielt auf|s|t
+aufschließen|відмикати|h|aufgeschlossen|schloss auf|s|t
+auftreten|виступати, траплятися|s|aufgetreten|trat auf|s|t
+ausschließen|виключати|h|ausgeschlossen|schloss aus|s|t
+beitreten|вступати (до організації)|s|beigetreten|trat bei|s|t
+durchfallen|провалюватися|s|durchgefallen|fiel durch|s|t
+durchlesen|прочитувати|h|durchgelesen|las durch|s|t
+eingehen|надходити|s|eingegangen|ging ein|s|t
+einnehmen|приймати (ліки), займати|h|eingenommen|nahm ein|s|t
+eintreten|входити, вступати|s|eingetreten|trat ein|s|t
+einweisen|направляти|h|eingewiesen|wies ein|s|t
+entgegenkommen|йти назустріч|s|entgegengekommen|kam entgegen|s|t
+festhalten|тримати, фіксувати|h|festgehalten|hielt fest|s|t
+hinweisen|вказувати|h|hingewiesen|wies hin|s|t
+nachschlagen|шукати (у словнику)|h|nachgeschlagen|schlug nach|s|t
+nachvollziehen|розуміти, відтворювати|h|nachvollzogen|vollzog nach|s|t
+nachweisen|доводити|h|nachgewiesen|wies nach|s|t
+schwerfallen|важко даватися|s|schwergefallen|fiel schwer|s|t
+vorankommen|просуватися|s|vorangekommen|kam voran|s|t
+vorgehen|діяти, йти вперед|s|vorgegangen|ging vor|s|t
+vorkommen|траплятися, здаватися|s|vorgekommen|kam vor|s|t
+vornehmen|брати на себе, здійснювати|h|vorgenommen|nahm vor|s|t
+vortragen|доповідати|h|vorgetragen|trug vor|s|t
+wahrnehmen|сприймати|h|wahrgenommen|nahm wahr|s|t
+zugeben|визнавати|h|zugegeben|gab zu|s|t
+zuraten|радити|h|zugeraten|riet zu|s|t
+zusammenschließen|об'єднувати|h|zusammengeschlossen|schloss zusammen|s|t
+befehlen|наказувати|h|befohlen|befahl|s|u
+befinden|знаходитися|h|befunden|befand|s|u
+behalten|зберігати, запам'ятовувати|h|behalten|behielt|s|u
+beschließen|вирішувати|h|beschlossen|beschloss|s|u
+besprechen|обговорювати|h|besprochen|besprach|s|u
+bestreiten|заперечувати, оплачувати|h|bestritten|bestritt|s|u
+betreffen|стосуватися|h|betroffen|betraf|s|u
+betreiben|експлуатувати, займатися|h|betrieben|betrieb|s|u
+beziehen|отримувати, переїжджати|h|bezogen|bezog|s|u
+bewerben|подавати заявку|h|beworben|bewarb|s|u
+entfallen|відпадати|s|entfallen|entfiel|s|u
+entgehen|уникнути, проминути|s|entgangen|entging|s|u
+enthalten|містити|h|enthalten|enthielt|s|u
+entlassen|звільняти|h|entlassen|entließ|s|u
+entscheiden|вирішувати|h|entschieden|entschied|s|u
+entschließen|вирішувати (наважитися)|h|entschlossen|entschloss|s|u
+ergreifen|хапати, вживати заходів|h|ergriffen|ergriff|s|u
+erwägen|розглядати, обмірковувати|h|erwogen|erwog|s|u
+gebieten|наказувати|h|geboten|gebot|s|u
+gelingen|вдаватися|s|gelungen|gelang|s|u
+geschehen|відбуватися|s|geschehen|geschah|s|u
+missverstehen|неправильно розуміти|h|missverstanden|missverstand|s|u
+überfliegen|пробігати очима|h|überflogen|überflog|s|u
+übergeben|передавати|h|übergeben|übergab|s|u
+übertreffen|перевершувати|h|übertroffen|übertraf|s|u
+umschreiben|переписувати, описувати|h|umschrieben|umschrieb|s|u
+unterhalten|розважати, підтримувати|h|unterhalten|unterhielt|s|u
+unterscheiden|розрізняти|h|unterschieden|unterschied|s|u
+unterschreiben|підписувати|h|unterschrieben|unterschrieb|s|u
+unterweisen|навчати|h|unterwiesen|unterwies|s|u
+verbergen|приховувати|h|verborgen|verbarg|s|u
+verfahren|діяти (за процедурою)|h|verfahren|verfuhr|s|u
+vergelten|відплачувати|h|vergolten|vergalt|s|u
+verleihen|надавати, позичати|h|verliehen|verlieh|s|u
+appellieren|закликати|h|appelliert|appellierte|w|n
+argumentieren|аргументувати|h|argumentiert|argumentierte|w|n
+blicken|дивитися|h|geblickt|blickte|w|n
+danken|дякувати|h|gedankt|dankte|w|n
+dekorieren|прикрашати|h|dekoriert|dekorierte|w|n
+demonstrieren|демонструвати|h|demonstriert|demonstrierte|w|n
+eignen|бути придатним|h|geeignet|eignete|w|n
+einigen|домовлятися|h|geeinigt|einigte|w|n
+fehlen|бракувати|h|gefehlt|fehlte|w|n
+flexibilisieren|робити гнучкішим|h|flexibilisiert|flexibilisierte|w|n
+forschen|досліджувати|h|geforscht|forschte|w|n
+fordern|вимагати|h|gefordert|forderte|w|n
+garantieren|гарантувати|h|garantiert|garantierte|w|n
+hindern|перешкоджати|h|gehindert|hinderte|w|n
+hoffen|сподіватися|h|gehofft|hoffte|w|n
+identifizieren|ідентифікувати|h|identifiziert|identifizierte|w|n
+imitieren|імітувати|h|imitiert|imitierte|w|n
+initiieren|ініціювати|h|initiiert|initiierte|w|n
+installieren|встановлювати|h|installiert|installierte|w|n
+investieren|інвестувати|h|investiert|investierte|w|n
+irritieren|збивати з пантелику|h|irritiert|irritierte|w|n
+klagen|скаржитися, позиватися|h|geklagt|klagte|w|n
+klammern|скріплювати|h|geklammert|klammerte|w|n
+klappen|вдаватися|h|geklappt|klappte|w|n
+klären|з'ясовувати|h|geklärt|klärte|w|n
+kommentieren|коментувати|h|kommentiert|kommentierte|w|n
+kooperieren|співпрацювати|h|kooperiert|kooperierte|w|n
+korrigieren|виправляти|h|korrigiert|korrigierte|w|n
+kreuzen|перетинати|h|gekreuzt|kreuzte|w|n
+kündigen|звільняти, розривати договір|h|gekündigt|kündigte|w|n
+kürzen|скорочувати|h|gekürzt|kürzte|w|n
+liefern|постачати|h|geliefert|lieferte|w|n
+maximieren|максимізувати|h|maximiert|maximierte|w|n
+meinen|вважати, мати на увазі|h|gemeint|meinte|w|n
+melden|повідомляти|h|gemeldet|meldete|w|n
+motivieren|мотивувати|h|motiviert|motivierte|w|n
+operieren|оперувати|h|operiert|operierte|w|n
+optimieren|оптимізувати|h|optimiert|optimierte|w|n
+pendeln|курсувати (на роботу)|h|gependelt|pendelte|w|n
+qualifizieren|кваліфікувати|h|qualifiziert|qualifizierte|w|n
+recherchieren|досліджувати (джерела)|h|recherchiert|recherchierte|w|n
+rechtfertigen|виправдовувати|h|gerechtfertigt|rechtfertigte|w|n
+regeln|регулювати|h|geregelt|regelte|w|n
+regulieren|регулювати|h|reguliert|regulierte|w|n
+respektieren|поважати|h|respektiert|respektierte|w|n
+richten|спрямовувати|h|gerichtet|richtete|w|n
+ruhen|спочивати|h|geruht|ruhte|w|n
+schaden|шкодити|h|geschadet|schadete|w|n
+schalten|вмикати|h|geschaltet|schaltete|w|n
+schätzen|цінувати, оцінювати|h|geschätzt|schätzte|w|n
+scheitern|зазнавати невдачі|s|gescheitert|scheiterte|w|n
+schildern|описувати|h|geschildert|schilderte|w|n
+schulen|навчати|h|geschult|schulte|w|n
+schwanken|коливатися|h|geschwankt|schwankte|w|n
+signalisieren|сигналізувати|h|signalisiert|signalisierte|w|n
+spüren|відчувати|h|gespürt|spürte|w|n
+stecken|стримувати, знаходитися|h|gesteckt|steckte|w|n
+steigern|підвищувати|h|gesteigert|steigerte|w|n
+stornieren|скасовувати|h|storniert|stornierte|w|n
+strukturieren|структурувати|h|strukturiert|strukturierte|w|n
+tagen|засідати|h|getagt|tagte|w|n
+tapezieren|оклеювати шпалерами|h|tapeziert|tapezierte|w|n
+teilen|ділити|h|geteilt|teilte|w|n
+testen|тестувати|h|getestet|testete|w|n
+tippen|друкувати, стукати|h|getippt|tippte|w|n
+trauen|довіряти|h|getraut|traute|w|n
+trösten|втішати|h|getröstet|tröstete|w|n
+üben|практикувати|h|geübt|übte|w|n
+urteilen|судити|h|geurteilt|urteilte|w|n
+wünschen|бажати|h|gewünscht|wünschte|w|n
+würfeln|кидати кубик|h|gewürfelt|würfelte|w|n
+zertifizieren|сертифікувати|h|zertifiziert|zertifizierte|w|n
+zögern|вагатися|h|gezögert|zögerte|w|n
+zweifeln|сумніватися|h|gezweifelt|zweifelte|w|n
+abmelden|відписувати, знімати з обліку|h|abgemeldet|meldete ab|w|t
+abrechnen|розраховувати|h|abgerechnet|rechnete ab|w|t
+abmachen|домовлятися|h|abgemacht|machte ab|w|t
+ablehnen|відхиляти|h|abgelehnt|lehnte ab|w|t
+abstimmen|голосувати, узгоджувати|h|abgestimmt|stimmte ab|w|t
+anfordern|запитувати|h|angefordert|forderte an|w|t
+anmerken|помічати|h|angemerkt|merkte an|w|t
+anstrengen|напружувати|h|angestrengt|strengte an|w|t
+ausbauen|розширювати|h|ausgebaut|baute aus|w|t
+ausbilden|навчати (фахово)|h|ausgebildet|bildete aus|w|t
+ausmachen|домовлятися, вимикати|h|ausgemacht|machte aus|w|t
+ausprobieren|пробувати|h|ausprobiert|probierte aus|w|t
+ausreichen|вистачати|h|ausgereicht|reichte aus|w|t
+ausrüsten|оснащувати|h|ausgerüstet|rüstete aus|w|t
+auswirken|впливати|h|ausgewirkt|wirkte aus|w|t
+bloßstellen|ганьбити|h|bloßgestellt|stellte bloß|w|t
+durchsetzen|відстоювати|h|durchgesetzt|setzte durch|w|t
+einarbeiten|вводити в курс справи|h|eingearbeitet|arbeitete ein|w|t
+einbauen|вбудовувати|h|eingebaut|baute ein|w|t
+eindecken|забезпечувати (запасами)|h|eingedeckt|deckte ein|w|t
+einleiten|ініціювати|h|eingeleitet|leitete ein|w|t
+einloggen|входити в систему|h|eingeloggt|loggte ein|w|t
+einschätzen|оцінювати|h|eingeschätzt|schätzte ein|w|t
+einzahlen|вносити (гроші)|h|eingezahlt|zahlte ein|w|t
+fortbilden|підвищувати кваліфікацію|h|fortgebildet|bildete fort|w|t
+freistellen|звільняти (від обов'язку)|h|freigestellt|stellte frei|w|t
+herausfordern|кидати виклик|h|herausgefordert|forderte heraus|w|t
+herausholen|витягувати|h|herausgeholt|holte heraus|w|t
+herausstellen|виявлятися|h|herausgestellt|stellte heraus|w|t
+herumpassieren|проходити повз|s|herumpassiert|passierte herum|w|t
+mitarbeiten|працювати разом|h|mitgearbeitet|arbeitete mit|w|t
+mitbestimmen|брати участь у рішеннях|h|mitbestimmt|bestimmte mit|w|t
+mitteilen|повідомляти|h|mitgeteilt|teilte mit|w|t
+mitwirken|брати участь|h|mitgewirkt|wirkte mit|w|t
+umrechnen|перераховувати|h|umgerechnet|rechnete um|w|t
+umstellen|перемикати, переробляти|h|umgestellt|stellte um|w|t
+voraussetzen|передбачати|h|vorausgesetzt|setzte voraus|w|t
+vorlegen|подавати (документ)|h|vorgelegt|legte vor|w|t
+weiterarbeiten|продовжувати роботу|h|weitergearbeitet|arbeitete weiter|w|t
+weiterverarbeiten|далі обробляти|h|weiterverarbeitet|verarbeitete weiter|w|t
+zuarbeiten|допомагати (роботою)|h|zugearbeitet|arbeitete zu|w|t
+zusagen|погоджуватися|h|zugesagt|sagte zu|w|t
+zusammenarbeiten|співпрацювати|h|zusammengearbeitet|arbeitete zusammen|w|t
+zusammenfassen|узагальнювати|h|zusammengefasst|fasste zusammen|w|t
+zusammenstellen|складати, компонувати|h|zusammengestellt|stellte zusammen|w|t
+zuschicken|надсилати|h|zugeschickt|schickte zu|w|t
+zustimmen|погоджуватися|h|zugestimmt|stimmte zu|w|t
+zutrauen|довіряти (здатностям)|h|zugetraut|traute zu|w|t
+bedanken|дякувати|h|bedankt|bedankte|w|u
+bedauern|шкодувати|h|bedauert|bedauerte|w|u
+beenden|закінчувати|h|beendet|beendete|w|u
+begegnen|зустрічати|s|begegnet|begegnete|w|u
+beglückwünschen|вітати (з успіхом)|h|beglückwünscht|beglückwünschte|w|u
+begründen|обґрунтовувати|h|begründet|begründete|w|u
+beharren|наполягати|h|beharrt|beharrte|w|u
+beherrschen|володіти|h|beherrscht|beherrschte|w|u
+beleidigen|ображати|h|beleidigt|beleidigte|w|u
+bemerken|помічати|h|bemerkt|bemerkte|w|u
+bemühen|намагатися|h|bemüht|bemühte|w|u
+benachrichtigen|повідомляти|h|benachrichtigt|benachrichtigte|w|u
+beanspruchen|вимагати, займати|h|beansprucht|beanspruchte|w|u
+beantragen|подавати заяву|h|beantragt|beantragte|w|u
+berechnen|розраховувати|h|berechnet|berechnete|w|u
+berechtigen|давати право|h|berechtigt|berechtigte|w|u
+bereiten|готувати|h|bereitet|bereitete|w|u
+berücksichtigen|враховувати|h|berücksichtigt|berücksichtigte|w|u
+beruhigen|заспокоювати|h|beruhigt|beruhigte|w|u
+beschränken|обмежувати|h|beschränkt|beschränkte|w|u
+beseitigen|усувати|h|beseitigt|beseitigte|w|u
+besetzen|займати (посаду)|h|besetzt|besetzte|w|u
+bestätigen|підтверджувати|h|bestätigt|bestätigte|w|u
+betätigen|приводити в дію|h|betätigt|betätigte|w|u
+beteiligen|залучати|h|beteiligt|beteiligte|w|u
+betonen|наголошувати|h|betont|betonte|w|u
+beurteilen|оцінювати|h|beurteilt|beurteilte|w|u
+bewirken|спричиняти|h|bewirkt|bewirkte|w|u
+entfalten|розгортати|h|entfaltet|entfaltete|w|u
+entkalken|видаляти накип|h|entkalkt|entkalkte|w|u
+entschuldigen|вибачати|h|entschuldigt|entschuldigte|w|u
+enttäuschen|розчаровувати|h|enttäuscht|enttäuschte|w|u
+erfordern|вимагати|h|erfordert|erforderte|w|u
+erfreuen|радувати|h|erfreut|erfreute|w|u
+erhoffen|сподіватися|h|erhofft|erhoffte|w|u
+erkundigen|дізнаватися|h|erkundigt|erkundigte|w|u
+erleichtern|полегшувати|h|erleichtert|erleichterte|w|u
+ermöglichen|дати змогу|h|ermöglicht|ermöglichte|w|u
+ersetzen|замінювати|h|ersetzt|ersetzte|w|u
+erstatten|відшкодовувати|h|erstattet|erstattete|w|u
+gestalten|оформлювати, створювати|h|gestaltet|gestaltete|w|u
+genehmigen|схвалювати|h|genehmigt|genehmigte|w|u
+gewöhnen|привчати|h|gewöhnt|gewöhnte|w|u
+überbrücken|перекривати, долати|h|überbrückt|überbrückte|w|u
+übermitteln|передавати (інформацію)|h|übermittelt|übermittelte|w|u
+überreden|умовляти|h|überredet|überredete|w|u
+umfassen|охоплювати|h|umfasst|umfasste|w|u
+unterdrücken|пригнічувати|h|unterdrückt|unterdrückte|w|u
+unterlegen|підкладати|h|unterlegt|unterlegte|w|u
+verabreden|домовлятися|h|verabredet|verabredete|w|u
+veranlassen|спонукати|h|veranlasst|veranlasste|w|u
+vereinfachen|спрощувати|h|vereinfacht|vereinfachte|w|u
+vereinen|об'єднувати|h|vereint|vereinte|w|u
+verfassen|складати (текст)|h|verfasst|verfasste|w|u
+verhandeln|вести переговори|h|verhandelt|verhandelte|w|u
+verhindern|запобігати|h|verhindert|verhinderte|w|u
+verlegen|переносити, прокладати|h|verlegt|verlegte|w|u
+vermitteln|посередничати|h|vermittelt|vermittelte|w|u
+vermuten|припускати|h|vermutet|vermutete|w|u
+verpassen|пропускати|h|verpasst|verpasste|w|u
+verpflichten|зобов'язувати|h|verpflichtet|verpflichtete|w|u
+verrechnen|зараховувати|h|verrechnet|verrechnete|w|u
+verringern|зменшувати|h|verringert|verringerte|w|u
+verschwenden|марнувати|h|verschwendet|verschwendete|w|u
+verstärken|посилювати|h|verstärkt|verstärkte|w|u
+vertrösten|відкладати (вирішення)|h|vertröstet|vertröstete|w|u
+verwalten|керувати (майном)|h|verwaltet|verwaltete|w|u
+verweilen|зупинятися|h|verweilt|verweilte|w|u
+verwickeln|втягувати|h|verwickelt|verwickelte|w|u
+verwirklichen|реалізовувати|h|verwirklicht|verwirklichte|w|u
+verzichten|відмовлятися|h|verzichtet|verzichtete|w|u
+verzögern|затримувати|h|verzögert|verzögerte|w|u
+freuen|радіти (sich freuen: тішитися)|h|gefreut|freute|w|n
+interessieren|цікавити|h|interessiert|interessierte|w|n
+konzentrieren|концентрувати|h|konzentriert|konzentrierte|w|n
+merken|помічати, запам'ятовувати|h|gemerkt|merkte|w|n
+setzen|саджати, ставити|h|gesetzt|setzte|w|n
+anmelden|реєструвати|h|angemeldet|meldete an|w|t
+auffordern|запрошувати, просити|h|aufgefordert|forderte auf|w|t
+aufleuchten|спалахувати|h|aufgeleuchtet|leuchtete auf|w|t
+einschalten|вмикати|h|eingeschaltet|schaltete ein|w|t
+vorbereiten|готувати|h|vorbereitet|bereitete vor|w|t
+`.trim().split("\n").map(l => l.trim().split("|").map(x => x.trim()));
+const VERB_B2 = (() => { const seen = new Set([...VERB_DATA, ...VERB_A2, ...VERB_B1].map(v => v[0])); return VERB_B2_RAW.filter(v => { if(seen.has(v[0])) return false; seen.add(v[0]); return true; }); })();
+
+const VERB_ALL = [...VERB_DATA.map(v => ["A1", v]), ...VERB_A2.map(v => ["A2", v]), ...VERB_B1.map(v => ["B1", v]), ...VERB_B2.map(v => ["B2", v])];
+const pfx = lvl => lvl === "A1" ? "" : lvl.toLowerCase() + "_";
+const leafList = [];
+VERB_ALL.forEach(([lvl, v]) => TOPICS.forEach(tp => {
+  const id = `${pfx(lvl)}${tp.id}_${v[5]}${v[6]}`;
+  if(!leafList.some(o => o.id === id)) leafList.push({ id, lvl, tp: tp.id, kind: v[5], pre: v[6] });
+}));
+const KIND_ORD = { w: 0, s: 1, m: 2 };
+const LVL_ORD = { A1: 0, A2: 1, B1: 2, B2: 3 };
+leafList.sort((a, b) => (LVL_ORD[a.lvl] - LVL_ORD[b.lvl])
+  || (TOPICS.findIndex(x => x.id === a.tp) - TOPICS.findIndex(x => x.id === b.tp))
+  || (KIND_ORD[a.kind] - KIND_ORD[b.kind])
+  || (PREFS.findIndex(p => p.k === a.pre) - PREFS.findIndex(p => p.k === b.pre)));
+const TABS = leafList.map(o => ({
+  id: o.id, lvl: o.lvl, grp: o.tp, kind: o.kind, cat: `${pfx(o.lvl)}${o.tp}_${o.kind}`, ab: null, pre: o.pre,
+  label: PREFS.find(p => p.k === o.pre).label,
+  title: `${o.lvl} · ${o.tp === "part" ? "PARTIZIP II" : "PRÄTERITUM"} · ${TITLE_KIND[o.kind]} · ${PRE_NAME[o.pre]}`,
+  ph: o.tp === "part" ? "Введи hat/ist + Partizip II …" : "Введи Präteritum (er/sie/es) …"
+}));
+const ITEMS = {};
+TABS.forEach(t => ITEMS[t.id] = []);
+VERB_ALL.forEach(([lvl, v]) => TOPICS.forEach(tp => ITEMS[`${pfx(lvl)}${tp.id}_${v[5]}${v[6]}`].push(verbItem(tp.id, v))));
 
 const KEY = id => "tp_v2_perfekt_" + id;   // префікс tp_v2_<id> збігається з data-id у index.html; ці ключі синхронізує sync.js
 const OLD_KEY = id => "pp_v1_" + id;         // старий формат (x = EXP), лише для одноразової міграції
@@ -795,7 +1644,7 @@ const catXp = id => Math.max(0, Math.min(catMax(id), (S[id].x || 0) - (S[id].p |
 const calcXp = () => TABS.reduce((a, t) => a + catXp(t.id), 0);
 const bump = (t, net) => { t.x++; t.p += 1 - net; };   // net = зміна EXP: +1, 0 або −1
 
-let tab = TABS[0].id, cur = 0, answered = false, picked = -1, curOpts = [], tm, reviewMode = false;
+let tab = TABS[0].id, cur = 0, answered = false, picked = -1, curOpts = [], tm, reviewMode = false, auxPhase = false;
 const TB = () => TABS.find(t => t.id === tab);
 let mode = store.get("pp-mode") === "type" ? "type" : "mc";
 const isMc = () => mode === "mc";
@@ -824,12 +1673,31 @@ function getSpeechText(){
 }
 function speakCurrent(){ speak(getSpeechText()); }
 
+const subsOf = g => TABS.filter(t => t.grp === g);
+const tabDoneCnt = t => Object.keys(S[t.id].k).filter(k => S[t.id].k[k] >= maxStreak()).length;
+function fillRail(el, items, onOn){
+  el.querySelectorAll("[data-t]").forEach(b => {
+    const it = items.find(x => x.id === b.dataset.t);
+    const r = it.stat();
+    b.classList.toggle("on", onOn(it));
+    b.querySelector("small").textContent = `${r[0]}/${r[1]}`;
+  });
+}
 function renderTabs(){
-  $("tabs").innerHTML = TABS.map(t => {
-    const s = S[t.id];
-    const done = Object.keys(s.k).filter(k => s.k[k] >= maxStreak()).length;
-    return `<button class="tab ${t.id === tab ? 'on' : ''}" data-t="${t.id}">${t.label}<small>${done}/${ITEMS[t.id].length}</small></button>`;
-  }).join("");
+  const cur = TB(), lvl = cur.lvl, topic = cur.grp, catId = cur.cat;
+  const stat = list => [list.reduce((a, t) => a + tabDoneCnt(t), 0), list.reduce((a, t) => a + ITEMS[t.id].length, 0)];
+  $("lvl").querySelectorAll("[data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === lvl));
+  const tb = $("tabs");
+  if(tb.dataset.g !== lvl){ tb.dataset.g = lvl; tb.innerHTML = TOPICS.map(x => `<button class="tab" data-t="${x.id}">${x.label}<small></small></button>`).join(""); }
+  fillRail(tb, TOPICS.map(x => ({ id: x.id, stat: () => stat(TABS.filter(t => t.lvl === lvl && t.grp === x.id)) })), it => it.id === topic);
+  const kinds = ["w", "s", "m"].filter(k => TABS.some(t => t.lvl === lvl && t.grp === topic && t.kind === k));
+  const sb = $("subtabs"), skey = lvl + "|" + topic;
+  if(sb.dataset.g !== skey){ sb.dataset.g = skey; sb.innerHTML = kinds.map(k => `<button class="subtab" data-t="${pfx(lvl)}${topic}_${k}">${CATN[k]}<small></small></button>`).join(""); }
+  fillRail(sb, kinds.map(k => ({ id: `${pfx(lvl)}${topic}_${k}`, stat: () => stat(TABS.filter(t => t.cat === `${pfx(lvl)}${topic}_${k}`)) })), it => it.id === catId);
+  $("ablrow").hidden = true;
+  const lf = $("leaftabs"), leaves = TABS.filter(t => t.cat === catId);
+  if(lf.dataset.g !== catId){ lf.dataset.g = catId; lf.innerHTML = leaves.map(t => `<button class="subtab leaf" data-t="${t.id}">${t.label}<small></small></button>`).join(""); }
+  fillRail(lf, leaves.map(t => ({ id: t.id, stat: () => [tabDoneCnt(t), ITEMS[t.id].length] })), it => it.id === tab);
   renderModes();
 }
 function renderModes(){
@@ -858,16 +1726,24 @@ function renderCard(){
   $("stat-correct").textContent = t.r;
   $("stat-wrong").textContent = t.w;
   $("bar").style.width = `${Math.min(done, total) / total * 100}%`;
-  updateXp(catXp(tab));
+  updateXp(totalXp());
   renderTabs();
+}
+function drawOpts(list, cls, step){
+  curOpts = sh(list); picked = -1;
+  $("opts").innerHTML = (step ? `<div class="step">${step}</div>` : "") +
+    curOpts.map((x, j) => `<button class="opt ${cls}" data-o="${j}">${x}</button>`).join("");
 }
 function renderOpts(){
   const it = items()[cur];
-  curOpts = it.options ? sh(it.options) : [];
-  $("opts").innerHTML = curOpts.map((x, j) => `<button class="opt" data-o="${j}">${x}</button>`).join("");
+  auxPhase = !!it.aux;
+  if(auxPhase) drawOpts(it.aux, "aux", "Крок 1 із 2 · обери допоміжне дієслово");
+  else { curOpts = it.options ? sh(it.options) : [];
+    $("opts").innerHTML = curOpts.map((x, j) => `<button class="opt" data-o="${j}">${x}</button>`).join(""); }
 }
 function markOpts(){
-  const a = items()[cur].a;
+  const it = items()[cur];
+  const a = it.aux ? (auxPhase ? it.auxOk : it.ppOk) : it.a;
   document.querySelectorAll("#opts .opt").forEach((b, j) => {
     b.disabled = true;
     if(curOpts[j] === a) b.classList.add("ok");
@@ -956,10 +1832,11 @@ function showReviewComplete(){
 function hideComplete(){ $("complete").hidden = true; }
 
 const RANK_Q = [[0,'🌱','Новачок'],[.1,'🌿','Учень'],[.24,'🧭','Дослідник'],[.44,'⚡','Знавець'],[.68,'🔥','Профі'],[.92,'💎','Майстер'],[1,'🏆','Легенда']];
-const ranks = () => RANK_Q.map(q => [Math.round(q[0] * catMax(tab)), q[1], q[2]]);
+const totalXp = () => TABS.reduce((a, t) => a + catXp(t.id), 0);
+const ranks = () => RANK_Q.map(q => [Math.round(q[0] * XP_MAX), q[1], q[2]]);
 const rankOf = x => { let r = 0; ranks().forEach((q, i) => { if(x >= q[0]) r = i; }); return r; };
 function updateXp(xv){
-  const RK = ranks(), M = catMax(tab);
+  const RK = ranks(), M = XP_MAX;
   const r = rankOf(xv), R = RK[r], N = RK[r+1], box = $("xp");
   box.dataset.r = r;
   box.classList.toggle("max", xv >= M);
@@ -980,13 +1857,13 @@ function popXp(d, up){
 }
 
 function finish(ok){
-  const t = T(), xBefore = catXp(tab), xLocked = xBefore >= catMax(tab);
+  const t = T(), xBefore = catXp(tab), xLocked = xBefore >= catMax(tab), xTotBefore = totalXp();
   answered = true;
   playSound(ok ? 'correct' : 'wrong');
   if(ok){ t.r++; bump(t, xLocked ? 0 : 1); t.k[cur] = Math.min(maxStreak(), streak(cur) + 1); if(reviewMode) rd().add(cur); }
   else  { t.w++; bump(t, (xLocked || xBefore <= 0) ? 0 : -1); t.k[cur] = 0; t.err[cur] = true; if(reviewMode) rd().delete(cur); }
   save(); showFb(ok, cur); markOpts(); renderCard(); renderReviewBtn();
-  { const xNow = catXp(tab), d = xNow - xBefore; if(d) popXp(d, rankOf(xNow) > rankOf(xBefore)); }
+  { const xNow = totalXp(), d = xNow - xTotBefore; if(d) popXp(d, rankOf(xNow) > rankOf(xTotBefore)); }
   if(ok){
     const c = $("card");
     c.classList.remove("win"); void c.offsetWidth; c.classList.add("win");
@@ -1016,8 +1893,16 @@ function check(){
 }
 function pick(j){
   if(answered || !isMc()) return;
+  const it = items()[cur];
   picked = j;
-  finish(curOpts[j] === items()[cur].a);
+  if(it.aux && auxPhase){
+    if(curOpts[j] !== it.auxOk){ finish(false); return; }
+    const chosen = curOpts[j];
+    auxPhase = false;
+    drawOpts(it.pp, "pp", `Крок 2 із 2 · <b>${chosen}</b> + Partizip II`);
+    return;
+  }
+  finish(curOpts[j] === (it.aux ? it.ppOk : it.a));
 }
 function showSol(){
   if(answered) return;
@@ -1077,91 +1962,31 @@ function startIdx(){
   return p.find(i => i > from && streak(i) < ms) ?? p.find(i => streak(i) < ms) ?? p[0];
 }
 function setTab(t){
-  hideComplete(); reviewMode = false; tab = t; store.set('pp-tab', t);
+  let id;
+  if(TABS.some(x => x.id === t)) id = t;
+  else if(/^(A1|A2|B1|B2)$/.test(t)) id = TB().lvl === t ? tab : TABS.find(x => x.lvl === t).id;
+  else if(TB().cat === t || TB().grp === t) id = tab;
+  else id = (TABS.find(x => x.cat === t) || TABS.find(x => x.grp === t && x.lvl === TB().lvl)).id;
+  hideComplete(); reviewMode = false; tab = id; store.set('pp-tab', id);
   $("card").classList.toggle("mc", isMc());
   renderTabs(); renderReviewBtn();
+  try { const on = document.querySelector("#tabs .tab.on"); if(on) on.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" }); } catch(e){}
   load(startIdx());
   if(tabDone()) showComplete();
 }
 
-function openTheory(){
-  const sec = $("theory-section");
-  if(!sec.classList.contains("show")){ sec.classList.add("show"); $("theory-btn").innerHTML = "❌ Закрити теорію"; }
-  setTimeout(() => sec.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
-}
-function toggleTheory(){
-  const sec = $("theory-section"), btn = $("theory-btn");
-  if(sec.classList.contains("show")){
-    sec.classList.remove("show"); btn.innerHTML = "📖 Конспект (Теорія)";
-    $("card").scrollIntoView({ behavior: "smooth", block: "start" });
-  } else openTheory();
-}
-
-const CHEAT = [
-  ["Завжди з sein","var(--sa)",[
-    ["gehen → ist gegangen","йти (рух)"],
-    ["fahren → ist gefahren","їхати (без додатка)"],
-    ["kommen → ist gekommen","приходити"],
-    ["fliegen → ist geflogen","летіти"],
-    ["aufwachen → ist aufgewacht","прокидатися (стан)"],
-    ["einschlafen → ist eingeschlafen","засинати (стан)"],
-    ["bleiben → ist geblieben","залишатися (виняток!)"],
-    ["passieren → ist passiert","траплятися (виняток!)"],
-    ["gelingen → ist gelungen","вдаватися (виняток!)"],
-    ["begegnen → ist begegnet","зустрічати (виняток!)"],
-    ["werden → ist geworden","ставати (стан)"],
-    ["sein → ist gewesen","бути"]
-  ]],
-  ["Präteritum-база","var(--pe)",[
-    ["sein → war / waren","був / були"],
-    ["haben → hatte / hatten","мав / мали"],
-    ["werden → wurde / wurden","став / стали"],
-    ["wissen → wusste","знав"],
-    ["denken → dachte","думав"],
-    ["bringen → brachte","приніс"],
-    ["können → konnte","міг"],
-    ["müssen → musste","мусив"],
-    ["wollen → wollte","хотів"],
-    ["dürfen → durfte","мав дозвіл"],
-    ["sollen → sollte","був повинен"],
-    ["es gibt → es gab","було (існувало)"]
-  ]],
-  ["Топ сильних дієслів","var(--ok)",[
-    ["sehen · sah · gesehen","бачити"],
-    ["essen · aß · gegessen","їсти"],
-    ["trinken · trank · getrunken","пити"],
-    ["sprechen · sprach · gesprochen","говорити"],
-    ["nehmen · nahm · genommen","брати"],
-    ["geben · gab · gegeben","давати"],
-    ["helfen · half · geholfen","допомагати"],
-    ["schreiben · schrieb · geschrieben","писати"],
-    ["lesen · las · gelesen","читати"],
-    ["schlafen · schlief · geschlafen","спати"],
-    ["finden · fand · gefunden","знаходити"],
-    ["verlieren · verlor · verloren","губити"]
-  ]],
-  ["Слова-маркери","var(--go)",[
-    ["gestern / heute Morgen","Perfekt (розмова)"],
-    ["schon / gerade / noch nie","Perfekt (результат)"],
-    ["damals / früher / als Kind","Präteritum (історія)"],
-    ["Als ich ... kam / war","одноразово в минулому"],
-    ["Immer wenn ich ...","багаторазово в минулому"],
-    ["Nachdem + hatte/war + Part.II","Plusquamperfekt (раніше)"],
-    ["ist Arzt geworden","став лікарем (werden)"],
-    ["ist gebaut worden","був збудований (Passiv)"]
-  ]]
-];
-let cheatG = 0;
-function renderCheat(){
-  const [, c, rows] = CHEAT[cheatG];
-  $("glossary").innerHTML = '<h2 class="cheat-title">Швидка шпаргалка</h2><p class="cheat-sub">Найважливіші форми й маркери для швидкого повторення</p>' +
-    '<div class="cheat-pills">' + CHEAT.map(([h, c2], i) => `<button type="button" class="cheat-pill${i === cheatG ? " on" : ""}" data-g="${i}" style="--c:${c2}">${h}</button>`).join("") + '</div>' +
-    `<div class="cheat-list" style="--c:${c}">` + rows.map(([d, u]) => `<div class="cheat-row"><b>${d}</b><span>${u}</span></div>`).join("") + '</div>';
-}
-renderCheat();
-$("glossary").onclick = e => { const b = e.target.closest("[data-g]"); if(b){ cheatG = +b.dataset.g; renderCheat(); } };
 
 $("tabs").onclick = e => { const b = e.target.closest("[data-t]"); if(b) setTab(b.dataset.t); };
+["lvl", "subtabs", "ablrow", "leaftabs"].forEach(id => $(id).onclick = e => { const b = e.target.closest("[data-t]"); if(b) setTab(b.dataset.t); });
+function dragRail(el){
+  let down = false, sx = 0, sl = 0, moved = false;
+  el.addEventListener("pointerdown", e => { if(e.pointerType !== "mouse" || e.button !== 0) return; down = true; moved = false; sx = e.clientX; sl = el.scrollLeft; el.classList.add("grab"); });
+  window.addEventListener("pointermove", e => { if(!down) return; const dx = e.clientX - sx; if(Math.abs(dx) > 4) moved = true; if(moved) el.scrollLeft = sl - dx; });
+  window.addEventListener("pointerup", () => { if(!down) return; down = false; el.classList.remove("grab"); if(moved){ el.dataset.drag = "1"; setTimeout(() => delete el.dataset.drag, 300); } });
+  el.addEventListener("click", e => { if(el.dataset.drag){ e.stopPropagation(); e.preventDefault(); } }, true);
+  el.addEventListener("wheel", e => { if(Math.abs(e.deltaY) > Math.abs(e.deltaX) && el.scrollWidth > el.clientWidth){ el.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+}
+["lvl", "tabs", "subtabs", "ablrow", "leaftabs"].forEach(id => dragRail($(id)));
 $("modeBtn").onclick = () => {
   mode = mode === "mc" ? "type" : "mc"; store.set("pp-mode", mode);
   clearTimeout(tm);
@@ -1202,7 +2027,7 @@ function applyStorage(){
       if(v) S[t.id] = v;
     });
     publishProgress();
-    if(answered){ updateXp(catXp(tab)); renderTabs(); }
+    if(answered){ updateXp(totalXp()); renderTabs(); }
     else { renderCard(); renderReviewBtn(); }
   } catch(e){}
 }
@@ -1247,9 +2072,9 @@ publishProgress(); // при завантаженні
 /* ===== ЕФЕКТИ-ДОЩИКИ ПІД ТЕМУ ===== */
 (function(){
 const rnd=a=>a[Math.random()*a.length|0];
-const th=()=>{const t=document.documentElement.getAttribute('data-theme');return ['light','dark','autumn','winter','sakura','candy'].includes(t)?t:'dark'};
+const th=()=>{const t=document.documentElement.getAttribute('data-theme');return ['light','dark','autumn','winter','sakura','candy'].includes(t)?t:'winter'};
 const RM=window.matchMedia('(prefers-reduced-motion: reduce)');
-let on=store.get('pp-fx')==='on',ses=0,live=0;
+let on=store.get('pp-fx')!=='off',ses=0,live=0;
 const btn=document.getElementById('fx-toggle');
 function paint(){btn.classList.toggle('off',!on);btn.title=on?'Ефекти: увімкнено':'Ефекти: вимкнено';}
 function spawn(kind,n){
@@ -1286,6 +2111,8 @@ wrap('showComplete',celeb);
 if(typeof window.showComplete!=='function')wrap('closeTab',celeb);
 wrap('showReviewComplete',()=>{try{if(tabDone())celeb();}catch(e){}});
 new MutationObserver(()=>fx(18)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// постійний легкий снігопад у зимовій темі (поки ефекти увімкнені)
+setInterval(()=>{if(on&&!document.hidden&&th()==='winter')spawn('snow',2)},1100);
 paint();
 })();
 </script>
