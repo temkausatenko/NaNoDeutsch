@@ -429,6 +429,16 @@ button:focus-visible,input:focus-visible,.sent:focus-visible{outline:2px solid v
 .fc-hint i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sa);box-shadow:0 0 10px var(--pr-glow)}
 .fc-back-title{font-size:.66rem;letter-spacing:.19em;text-transform:uppercase;color:var(--mu);font-weight:800;text-align:center;margin-bottom:3px}
 .fc-back-infinitive{font-size:clamp(1.45rem,5vw,2rem);letter-spacing:-.045em;text-transform:none;color:var(--tx);font-weight:850;margin:0 0 7px;text-shadow:0 3px 18px color-mix(in srgb,var(--pr) 28%,transparent)}
+.fc-prep{display:inline-flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:6px;line-height:1.3;margin:0 auto 2px;padding:8px 14px;border-radius:999px;
+  color:#f0d7ff;background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(59,130,246,.14));
+  border:1px solid rgba(167,139,250,.48);box-shadow:0 5px 16px rgba(124,58,237,.12),inset 0 1px 0 rgba(255,255,255,.08);
+  font-size:clamp(.9rem,2.8vw,1.05rem);font-weight:850;letter-spacing:.015em;text-align:center}
+.fc-prep .prep-label{font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;color:var(--mu);font-weight:800;margin-right:2px;line-height:1;white-space:nowrap}
+.fc-prep .prep-val{display:inline;white-space:nowrap}
+.fc-prep .prep-case{color:#8fe5d4;font-weight:900}
+:root[data-theme="light"] .fc-prep,:root[data-theme="sakura"] .fc-prep{color:#6337a5;background:linear-gradient(135deg,rgba(167,139,250,.16),rgba(96,165,250,.12));border-color:rgba(124,58,237,.3)}
+:root[data-theme="light"] .fc-prep .prep-case,:root[data-theme="sakura"] .fc-prep .prep-case{color:#087f70}
+
 .fc-back-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin-top:9px;counter-reset:verbform}
 .fc-form{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;
   min-height:132px;padding:16px 9px 15px;border-radius:17px;overflow:hidden;min-width:0;text-align:center;
@@ -452,6 +462,9 @@ button:focus-visible,input:focus-visible,.sent:focus-visible{outline:2px solid v
 .fc-form:nth-child(3){background:linear-gradient(155deg,color-mix(in srgb,#38cdb2 22%,var(--card)),color-mix(in srgb,#38cdb2 5%,var(--card)) 78%);border-color:color-mix(in srgb,#38cdb2 48%,var(--bd))}
 .fc-form:nth-child(3)::after{background:linear-gradient(90deg,transparent,#5ce0c7,transparent)}
 .fc-form:nth-child(3)::before{color:#6be4cf}
+.fc-form:nth-child(4){background:linear-gradient(155deg,color-mix(in srgb,#f5ad45 23%,var(--card)),color-mix(in srgb,#f5ad45 5%,var(--card)) 78%);border-color:color-mix(in srgb,#f5ad45 48%,var(--bd))}
+.fc-form:nth-child(4)::after{background:linear-gradient(90deg,transparent,#ffc46b,transparent)}
+.fc-form:nth-child(4)::before{color:#ffc46b}
 .fc-form:hover{transform:translateY(-3px);border-color:var(--sa);box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 13px 25px rgba(0,0,0,.2)}
 .fc-form b .ax-s,.fc-form b .ax-h{color:var(--ax-h)}
 .fc-tap{font-size:.78rem;color:var(--sa);font-weight:600}
@@ -853,17 +866,169 @@ function present3(inf, pre){
   return form;
 }
 
+/* РЕКЦІЯ: перевірено 852 унікальні леми зі словників A1–B2.
+   Тут наведені поширені керовані прийменникові конструкції; у значеннях позначено Akk./Dat.
+   Для рефлексивних значень явно вказано sich. Відсутність позначки означає, що окрему сталу
+   прийменникову конструкцію для цього значення не додаємо. */
+const FIXED_PREPS = {
+  "abhängen": "von + Dat.",
+  "abmelden": "(sich/jdn.) von + Dat.",
+  "achten": "auf + Akk.",
+  "anfangen": "mit + Dat.",
+  "ankommen": "auf + Akk.",
+  "anmelden": "(sich/jdn.) für + Akk. / zu + Dat. / bei + Dat.",
+  "anpassen": "(sich/jdn.) an + Akk.",
+  "appellieren": "an + Akk.",
+  "arbeiten": "an + Dat. / bei + Dat. / mit + Dat.",
+  "argumentieren": "für + Akk. / gegen + Akk.",
+  "aufbauen": "auf + Dat.",
+  "ausgeben": "für + Akk.",
+  "ausgehen": "von + Dat.",
+  "ausruhen": "sich: von + Dat.",
+  "austauschen": "sich: mit + Dat. / über + Akk.",
+  "auswirken": "sich: auf + Akk.",
+  "bedanken": "sich: bei + Dat. / für + Akk.",
+  "beginnen": "mit + Dat.",
+  "beitragen": "zu + Dat.",
+  "bemühen": "sich: um + Akk.",
+  "berichten": "über + Akk. / von + Dat.",
+  "beschweren": "sich: bei + Dat. / über + Akk.",
+  "beschäftigen": "sich: mit + Dat.",
+  "bestehen": "aus + Dat. / auf + Dat.",
+  "beteiligen": "sich: an + Dat.",
+  "bewerben": "sich: um + Akk. / bei + Dat.",
+  "beziehen": "sich: auf + Akk.",
+  "bitten": "um + Akk.",
+  "danken": "für + Akk.",
+  "demonstrieren": "für + Akk. / gegen + Akk.",
+  "denken": "an + Akk. / über + Akk.",
+  "diskutieren": "mit + Dat. / über + Akk.",
+  "eignen": "sich: für + Akk. / zu + Dat.",
+  "einarbeiten": "sich: in + Akk.",
+  "eingehen": "auf + Akk.",
+  "einladen": "zu + Dat.",
+  "einsetzen": "sich: für + Akk.",
+  "einstellen": "sich: auf + Akk.",
+  "eintreten": "für + Akk. / gegen + Akk.",
+  "einziehen": "in + Akk.",
+  "engagieren": "sich: für + Akk.",
+  "entscheiden": "sich: für + Akk. / gegen + Akk. / zwischen + Dat.",
+  "entschließen": "sich: zu + Dat.",
+  "entschuldigen": "sich: bei + Dat. / für + Akk.",
+  "entstehen": "aus + Dat.",
+  "entwickeln": "sich: zu + Dat.",
+  "ergeben": "sich: aus + Dat.",
+  "erhoffen": "sich: von + Dat.",
+  "erholen": "sich: von + Dat.",
+  "erinnern": "an + Akk.",
+  "erkundigen": "sich: bei + Dat. / nach + Dat. / über + Akk.",
+  "erzählen": "von + Dat.",
+  "fliehen": "vor + Dat.",
+  "forschen": "an + Dat.",
+  "fragen": "nach + Dat.",
+  "freuen": "sich: auf + Akk. / über + Akk.",
+  "führen": "zu + Dat.",
+  "gehen": "es geht um + Akk.",
+  "gehören": "zu + Dat.",
+  "gelangen": "zu + Dat.",
+  "gratulieren": "zu + Dat.",
+  "greifen": "nach + Dat. / zu + Dat.",
+  "halten": "von + Dat.",
+  "handeln": "von + Dat. / mit + Dat.",
+  "helfen": "bei + Dat.",
+  "hindern": "jdn. an + Dat.",
+  "hinweisen": "auf + Akk.",
+  "hoffen": "auf + Akk.",
+  "hören": "von + Dat.",
+  "identifizieren": "sich: mit + Dat.",
+  "informieren": "über + Akk.",
+  "integrieren": "sich: in + Akk.",
+  "interessieren": "sich: für + Akk.",
+  "investieren": "in + Akk.",
+  "klagen": "über + Akk.",
+  "klammern": "sich: an + Akk.",
+  "kommunizieren": "mit + Dat. / über + Akk.",
+  "konzentrieren": "sich: auf + Akk.",
+  "kämpfen": "für + Akk. / gegen + Akk. / um + Akk. / mit + Dat.",
+  "lachen": "über + Akk.",
+  "lauern": "auf + Akk.",
+  "leben": "von + Dat.",
+  "leiden": "an + Dat. / unter + Dat.",
+  "melden": "sich: bei + Dat.",
+  "messen": "sich: mit + Dat.",
+  "mitwirken": "an + Dat.",
+  "nachdenken": "über + Akk.",
+  "nachfragen": "bei + Dat. / nach + Dat.",
+  "orientieren": "sich: an + Dat.",
+  "passen": "zu + Dat.",
+  "profitieren": "von + Dat.",
+  "raten": "zu + Dat.",
+  "reagieren": "auf + Akk.",
+  "reden": "mit + Dat. / über + Akk.",
+  "retten": "jdn. vor + Dat.",
+  "schmecken": "nach + Dat.",
+  "schreiben": "an + Akk. / über + Akk.",
+  "schützen": "jdn. vor + Dat.",
+  "sich anmelden": "(sich/jdn.) für + Akk. / zu + Dat. / bei + Dat.",
+  "sich beschäftigen": "mit + Dat.",
+  "sich bewerben": "um + Akk. / bei + Dat.",
+  "sich entscheiden": "für + Akk. / gegen + Akk. / zwischen + Dat.",
+  "sich erholen": "von + Dat.",
+  "sich erinnern": "an + Akk.",
+  "sich freuen": "auf + Akk. / über + Akk.",
+  "sich interessieren": "für + Akk.",
+  "sich konzentrieren": "auf + Akk.",
+  "sich streiten": "(sich) mit + Dat. / über + Akk. / um + Akk.",
+  "sich unterhalten": "mit + Dat. / über + Akk.",
+  "sich vorbereiten": "(sich/jdn.) auf + Akk. / für + Akk.",
+  "sich ärgern": "über + Akk.",
+  "sorgen": "für + Akk. / sich sorgen um + Akk.",
+  "sprechen": "mit + Dat. / über + Akk.",
+  "stammen": "aus + Dat.",
+  "sterben": "an + Dat.",
+  "streiten": "(sich) mit + Dat. / über + Akk. / um + Akk.",
+  "suchen": "nach + Dat.",
+  "teilnehmen": "an + Dat.",
+  "telefonieren": "mit + Dat.",
+  "treffen": "sich: mit + Dat.",
+  "trennen": "(sich) von + Dat.",
+  "träumen": "von + Dat.",
+  "umgehen": "mit + Dat.",
+  "unterhalten": "sich: mit + Dat. / über + Akk.",
+  "unterscheiden": "(sich) von + Dat. / nach + Dat.",
+  "unterstützen": "jdn. bei + Dat.",
+  "verabreden": "sich: mit + Dat. / zu + Dat.",
+  "verbinden": "mit + Dat.",
+  "verfügen": "über + Akk.",
+  "vergleichen": "mit + Dat.",
+  "verlangen": "nach + Dat.",
+  "verpflichten": "sich: zu + Dat.",
+  "verzichten": "auf + Akk.",
+  "vorbereiten": "(sich/jdn.) auf + Akk. / für + Akk.",
+  "vorgehen": "gegen + Akk. / nach + Dat.",
+  "warnen": "vor + Dat.",
+  "warten": "auf + Akk.",
+  "werben": "für + Akk. / um + Akk.",
+  "wirken": "auf + Akk.",
+  "zurückgreifen": "auf + Akk.",
+  "zusammenarbeiten": "mit + Dat.",
+  "zweifeln": "an + Dat.",
+  "zählen": "auf + Akk.",
+  "übersetzen": "aus + Dat. / in + Akk.",
+  "überzeugen": "jdn. von + Dat.",
+};
+
 function verbItem(mode, v){
   const [inf, ua, aux, pii, prat, kind, pre] = v;
   const ax = aux === "s" ? "ist" : "hat", ox = aux === "s" ? "hat" : "ist";
   const kTxt = `<span class="kc k-${kind}">${KIND_TXT[kind]}</span>, ${PRE_TXT[pre]}`, axc = aux === "s" ? "ax-s" : "ax-h";
   if(mode === "card"){
     const corr = `${ax} ${pii}`;
-    return { card: 1, s: VERB_HTML(inf, "Картка", kind), a: "know", front: inf, present3: present3(inf, pre),
+    return { card: 1, s: VERB_HTML(inf, "Картка", kind), a: "know", front: inf, present3: present3(inf, pre), prep: FIXED_PREPS[inf] || "",
       ans: `${inf} — ${prat}, ${corr}`,
       ansH: `${inf} — ${prat}, <span class="${axc}">${ax}</span> ${pii}`,
       cardBack: `<div class="fc-r"><span>Präteritum · er/sie/es</span><b>${prat}</b></div><div class="fc-r"><span>Partizip II</span><b><span class="${axc}">${ax}</span> ${pii}</b></div>`,
-      ex: `${kTxt}: ${inf} → ${prat} → <span class="${axc}">${ax}</span> ${pii}`,
+      ex: `${kTxt}: ${inf} → ${present3(inf, pre)} → ${prat} → <span class="${axc}">${ax}</span> ${pii}`,
       lbl: ua, full: `${inf}. ${prat}. ${corr}`, alt: [] };
   }
   if(mode === "part"){
@@ -884,7 +1049,7 @@ function verbItem(mode, v){
     ex: `${kTxt}: ${inf} → ${prat}`, lbl: ua, full: `${inf}. ${prat}`, alt: [] };
 }
 
-const TOPICS = [{ id: "part", label: "Partizip II" }, { id: "prat", label: "Präteritum" }, { id: "card", label: "🃏 Карточки" }];
+const TOPICS = [{ id: "part", label: "Partizip II" }, { id: "prat", label: "Präteritum" }, { id: "card", label: "🃏 Картки" }];
 const CATN = { w: "🧱 Schwache Verben", s: "💪 Starke Verben", m: "🔀 Gemischte Verben" };
 const TITLE_KIND = { w: "SCHWACH", s: "STARK", m: "GEMISCHT" };
 const PREFS = [{ k: "n", label: "Ohne Präfix" }, { k: "t", label: "Trennbar" }, { k: "u", label: "Untrennbar" }];
@@ -1765,7 +1930,7 @@ leafList.sort((a, b) => (LVL_ORD[a.lvl] - LVL_ORD[b.lvl])
 const TABS = leafList.map(o => ({
   id: o.id, lvl: o.lvl, grp: o.tp, kind: o.kind, cat: `${pfx(o.lvl)}${o.tp}_${o.kind}`, ab: null, pre: o.pre,
   label: PREFS.find(p => p.k === o.pre).label,
-  title: `${o.lvl} · ${o.tp === "part" ? "PARTIZIP II" : o.tp === "card" ? "KARTEN" : "PRÄTERITUM"} · ${TITLE_KIND[o.kind]} · ${PRE_NAME[o.pre]}`,
+  title: `${o.lvl} · ${o.tp === "part" ? "PARTIZIP II" : o.tp === "card" ? "КАРТКИ" : "PRÄTERITUM"} · ${TITLE_KIND[o.kind]} · ${PRE_NAME[o.pre]}`,
   ph: o.tp === "part" ? "Введи hat/ist + Partizip II …" : "Введи Präteritum (er/sie/es) …"
 }));
 const ITEMS = {};
@@ -1862,7 +2027,7 @@ function renderModes(){
   const b = $("modeBtn");
   b.hidden = TB().grp === "card";
   b.textContent = mode === "mc" ? "👆 Обери" : "✏️ Впиши";
-  b.title = mode === "mc" ? "Зараз вибір варіантів. Натисніть, щоб вводити вручну." : "Зараз ручний ввід. Натисніть, щоб обирати варіанти.";
+  b.title = mode === "mc" ? "Зараз вибір варіантів. Натисни, щоб вводити вручну." : "Зараз ручний ввід. Натисни, щоб обирати варіанти.";
 }
 let trShown = false;
 function renderLab(){
@@ -1872,17 +2037,17 @@ function renderLab(){
 }
 function renderCard(){
   const it = items()[cur], t = T(), tb = TB();
-  if(reviewMode) $("title").innerHTML = `🔁 РОБОТА НАД ПОМИЛКАМИ · залишилось <span class="rv-count">${reviewQueue().length}<i>/</i>${reviewPool().length}</span>`;
+  if(reviewMode) $("title").innerHTML = `🔁 РОБОТА НАД ПОМИЛКАМИ · залишилося <span class="rv-count">${reviewQueue().length}<i>/</i>${reviewPool().length}</span>`;
   else { $("title").textContent = tb.title; if(isRetryCard) $("title").insertAdjacentHTML("beforeend", '<span class="rt-badge">🔁 повтор</span>'); }
   if(it.card){
     const flipped = !!fcFlipped;
     const back = it.cardBack || "";
     const m = back.match(/<div class="fc-r"><span>Präteritum[^<]*<\/span><b>(.*?)<\/b><\/div><div class="fc-r"><span>Partizip II<\/span><b>(.*?)<\/b><\/div>/);
     const prat = m ? stripHTML(m[1]) : "";
-    const part = m ? stripHTML(m[2]).replace(/^(?:hat|ist)\\s+/i, "") : "";
+    const perfekt = m ? stripHTML(m[2]) : "";
     const level = TB().lvl || "A1";
-    $("sent").innerHTML = `<span class="fc-scene${flipped ? " is-flipped" : ""}" id="flashcard" role="button" tabindex="0" aria-label="Karte umdrehen"><span class="fc-inner"><span class="fc-face front"><span class="fc-back-title">Wortschatz · ${level}</span><span class="fc-word">${it.front || stripHTML(it.s)}</span><span class="fc-tap">Tippe auf die Karte</span><span class="fc-hint"><i></i> Rückseite ansehen</span></span><span class="fc-face back"><span class="fc-back-title fc-back-infinitive">${it.front || stripHTML(it.s)}</span><span class="fc-back-grid"><span class="fc-form"><span>Präsens · er/sie/es</span><b>${it.present3 || "—"}</b></span><span class="fc-form"><span>Präteritum · er/sie/es</span><b>${prat || "—"}</b></span><span class="fc-form"><span>Partizip II</span><b>${part || "—"}</b></span></span></span></span></span>`;
-    $("sent").title = "Нажми на карточку, чтобы перевернуть";
+    $("sent").innerHTML = `<span class="fc-scene${flipped ? " is-flipped" : ""}" id="flashcard" role="button" tabindex="0" aria-label="Karte umdrehen"><span class="fc-inner"><span class="fc-face front"><span class="fc-back-title">Wortschatz · ${level}</span><span class="fc-word">${it.front || stripHTML(it.s)}</span><span class="fc-tap">Tippe auf die Karte</span><span class="fc-hint"><i></i> Rückseite ansehen</span></span><span class="fc-face back"><span class="fc-back-title fc-back-infinitive">${it.front || stripHTML(it.s)}</span>${it.prep ? `<span class="fc-prep"><span class="prep-label">Präposition + Kasus</span><span class="prep-val">${it.prep.replace(/(Akk\.|Dat\.|Nom\.)/g, '<span class="prep-case">$1</span>')}</span></span>` : ""}<span class="fc-back-grid"><span class="fc-form"><span>Präsens · er/sie/es</span><b>${it.present3 || "—"}</b></span><span class="fc-form"><span>Präteritum · er/sie/es</span><b>${prat || "—"}</b></span><span class="fc-form"><span>Partizip II</span><b>${perfekt.replace(/^(?:hat|ist)\s+/i, "") || "—"}</b></span></span></span></span></span>`;
+    $("sent").title = "Натисни на картку, щоб перевернути";
   } else {
     $("sent").innerHTML = it.s;
     $("sent").title = "Натисни, щоб почути німецькою";
@@ -2104,24 +2269,22 @@ function finish(ok){
   else  { t.w++; bump(t, (xLocked || xBefore <= 0) ? 0 : -1); t.k[cur] = 0; t.err[cur] = true; if(reviewMode) rd().delete(cur); else scheduleRetry(cur); }
   save(); showFb(ok, cur); markOpts(); renderCard(); renderReviewBtn();
   { const xNow = totalXp(), d = xNow - xTotBefore; if(d) popXp(d, rankOf(xNow) > rankOf(xTotBefore)); }
+  clearTimeout(tm);
   if(ok){
     const c = $("card");
     c.classList.remove("win"); void c.offsetWidth; c.classList.add("win");
-    clearTimeout(tm);
-    if(reviewMode){
-      if(reviewQueue().length === 0){
-        tm = setTimeout(() => { if(answered) showReviewComplete(); }, 1200);
-      } else {
-        tm = setTimeout(() => { if(answered){ const ni = nextIdx(); if(ni >= 0) loadAnim(ni); else showReviewComplete(); } }, 1100);
-      }
-    } else if(allDone()){
-      tm = setTimeout(() => { if(answered) showComplete(); }, 1200);
-    } else {
-      tm = setTimeout(() => { if(answered){ const ni = nextIdx(); if(ni >= 0) loadAnim(ni); } }, 1100);
-    }
-  } else {
-    if(isMc()){ clearTimeout(tm); tm = setTimeout(() => { if(answered){ const ni = nextIdx(); if(ni >= 0) loadAnim(ni); } }, 3600); }
+    // Успішна відповідь: автоперехід через 2 секунди.
+    // Кнопка «Далі» доступна одразу й скасовує очікування через advance().
+    tm = setTimeout(() => {
+      if(!answered) return;
+      if(reviewMode){
+        if(reviewQueue().length === 0) showReviewComplete();
+        else { const ni = nextIdx(); if(ni >= 0) loadAnim(ni); else showReviewComplete(); }
+      } else if(allDone()) showComplete();
+      else { const ni = nextIdx(); if(ni >= 0) loadAnim(ni); }
+    }, 2000);
   }
+  // Неправильна відповідь залишається на екрані до ручного натискання «Далі».
 }
 
 function check(){
