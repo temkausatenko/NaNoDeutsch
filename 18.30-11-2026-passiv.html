@@ -1177,16 +1177,16 @@ const P=[
 const ALTM=["sz","sl","ba"];
 const ALTD={
 sz:[
-["Die Aufgabe ist leicht zu lösen.","Завдання легко розв’язати (можна).","ist","zu",""],
-["Diese Regeln sind nicht schwer zu verstehen.","Ці правила нескладно зрозуміти (можна).","sind","zu",""],
-["Das Formular ist bis Freitag einzureichen.","Форму треба подати до п’ятниці (треба).","ist","einzureichen",""],
-["Die Ergebnisse sind morgen zu besprechen.","Результати треба обговорити завтра (треба).","sind","zu",""],
-["Der Fehler ist sofort zu beheben.","Помилку треба одразу виправити (треба).","ist","zu",""],
-["Die Hausaufgaben sind bis Montag abzugeben.","Домашні завдання треба здати до понеділка (треба).","sind","abzugeben",""]
+["Die Aufgabe ist leicht zu lösen.","Завдання легко розв’язати","ist","zu",""],
+["Diese Regeln sind nicht schwer zu verstehen.","Ці правила нескладно зрозуміти","sind","zu",""],
+["Das Formular ist bis Freitag einzureichen.","Форму треба подати до п’ятниці","ist","einzureichen",""],
+["Die Ergebnisse sind morgen zu besprechen.","Результати треба обговорити завтра","sind","zu",""],
+["Der Fehler ist sofort zu beheben.","Помилку треба одразу виправити","ist","zu",""],
+["Die Hausaufgaben sind bis Montag abzugeben.","Домашні завдання треба здати до понеділка","sind","abzugeben",""]
 ],
 sl:[
-["Das lässt sich leicht erklären.","Це легко пояснити (можна).","lässt","sich",""],
-["Der Termin lässt sich leicht verschieben.","Зустріч легко перенести (можна).","lässt","sich",""],
+["Das lässt sich leicht erklären.","Це легко пояснити","lässt","sich",""],
+["Der Termin lässt sich leicht verschieben.","Зустріч легко перенести","lässt","sich",""],
 ["Der Vertrag lässt sich kündigen.","Договір можна розірвати.","lässt","sich",""],
 ["Die Software lässt sich einfach installieren.","Програму можна легко встановити.","lässt","sich",""],
 ["Das Problem lässt sich nicht so leicht lösen.","Проблему не так легко розв’язати.","lässt","sich",""],
@@ -1204,8 +1204,8 @@ ba:[
 const ALTc={};
 const altList=(i,m)=>(isChoice(i)||P[i][0]!=="alt")?[]:(ALTc[m]||(ALTc[m]=ALTD[m].map(x=>{const y=x.slice();y[6]=2;y[7]=0;return y})));
 const ALTRU={
-sz:`<div class='rh'>🧩 <b>sein + zu + Infinitiv</b></div><div class='rf'>ist / sind + … + zu + Infinitiv</div><div class='rx'>Die Aufgabe ist leicht zu lösen.<span class='rt'>Завдання легко розв’язати (можна).</span></div><div class='rn'>📌 Значення: «можна» або «треба» — залежить від змісту.<br>⚠️ Дієслово в Infinitiv, не в Partizip II. Відокремлювані: <i>einreichen → einzureichen</i>.</div>`,
-sl:`<div class='rh'>🔁 <b>sich lassen + Infinitiv</b></div><div class='rf'>lässt / lassen + sich + … + Infinitiv</div><div class='rx'>Das lässt sich leicht erklären.<span class='rt'>Це легко пояснити (можна).</span></div><div class='rn'>📌 Значення лише «можна». <b>sich</b> не змінюється, <b>lassen</b> змінюється за підметом.<br>⚠️ Виконавця тут не називають.</div>`,
+sz:`<div class='rh'>🧩 <b>sein + zu + Infinitiv</b></div><div class='rf'>ist / sind + … + zu + Infinitiv</div><div class='rx'>Die Aufgabe ist leicht zu lösen.<span class='rt'>Завдання легко розв’язати</span></div><div class='rn'>📌 Значення: «можна» або «треба» — залежить від змісту.<br>⚠️ Дієслово в Infinitiv, не в Partizip II. Відокремлювані: <i>einreichen → einzureichen</i>.</div>`,
+sl:`<div class='rh'>🔁 <b>sich lassen + Infinitiv</b></div><div class='rf'>lässt / lassen + sich + … + Infinitiv</div><div class='rx'>Das lässt sich leicht erklären.<span class='rt'>Це легко пояснити</span></div><div class='rn'>📌 Значення лише «можна». <b>sich</b> не змінюється, <b>lassen</b> змінюється за підметом.<br>⚠️ Виконавця тут не називають.</div>`,
 ba:`<div class='rh'>🧱 <b>Adjektiv + -bar</b></div><div class='rf'>дієслово + -bar + ist / sind</div><div class='rx'>Der Text ist leicht lesbar.<span class='rt'>Текст легко читати.</span></div><div class='rn'>📌 lesen → lesbar, bedienen → bedienbar. Заперечення: <i>un-</i> (unlösbar).<br>⚠️ Тільки для дій, які можна виконати з предметом.</div>`
 };
 P[4][2]=`<div class='lm'><b>Passiv-альтернативи</b> — способи сказати «<b>можна / треба зробити</b>» без <b>werden</b>. Звучать природніше, але працюють <b>не завжди</b>.</div>
@@ -1396,9 +1396,9 @@ const MVD={
 const MVc={};
 const mvList=i=>isChoice(i)?[]:(MVc[i]||(MVc[i]=(MVD[i]||[]).map(x=>{const y=x.slice();y[6]=2;y[7]=0;return y})));
 
-const trList=i=>isChoice(i)?[]:(TRL[i]||[]);
+const trList=i=>isChoice(i)||P[i][0]==="man"?[]:(TRL[i]||[]);
 const list=(i,m)=>ALTM.includes(m)?altList(i,m):m=="mc"?mcOf(i):m=="gl"?glList(i):m=="tr"?trList(i):m=="mv"?mvList(i):tyList(i);
-const modesOf=i=>P[i][0]==="alt"?ALTM:MODES;
+const modesOf=i=>P[i][0]==="alt"?ALTM:P[i][0]==="man"?MODES.filter(m=>m!=="tr"):MODES;
 const reqTotal=i=>isChoice(i)?P[i][3].length:P[i][0]==="alt"?ALTM.reduce((n,m)=>n+altList(i,m).length,0):P[i][3].length+tyList(i).length+glList(i).length+trList(i).length+mvList(i).length;
 const reqDone=i=>isChoice(i)?cnt(i,"ty"):P[i][0]==="alt"?ALTM.reduce((n,m)=>n+cnt(i,m),0):cnt(i,"mc")+cnt(i,"ty")+cnt(i,"gl")+cnt(i,"tr")+cnt(i,"mv");
 const prevOf=i=>i>=NC?PN-1:i-1;
