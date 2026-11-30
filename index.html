@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#120d0b">
+<meta name="theme-color" content="#0c1727">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="sync.js"></script>
 <style>
@@ -120,12 +120,28 @@ html.is-hidden .leaves span,html.is-hidden .pp svg,html.is-hidden .lf{animation-
 @keyframes gust{from{transform:translate(var(--x0),var(--y0)) rotate(0)}to{transform:translate(var(--x1),var(--y1)) rotate(560deg)}}
 html.is-hidden .fog::before,html.is-hidden .fog::after{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.fog::before,.fog::after{animation:none}.pp.out{opacity:1;left:15px;transform:none}}
+/* ===== Зимовий вайб ===== */
+body{background:radial-gradient(1000px 560px at 50% -12%,#2c4d78 0%,#16283f 40%,#0c1727 75%) fixed}
+.hero{background:linear-gradient(135deg,rgba(125,211,252,.22),rgba(255,255,255,.04)),#16273d;border:1px solid rgba(186,230,253,.22);box-shadow:0 8px 28px rgba(0,0,0,.45),0 0 26px rgba(125,211,252,.12)}
+.hero small{color:#9fdcff}
+.bar{background:rgba(255,255,255,.1)}
+.bar i{background:linear-gradient(90deg,#1e6fa8,#38bdf8 60%,#e0f2fe);box-shadow:0 0 8px rgba(125,211,252,.55)}
+.go{color:#0c1727;background:linear-gradient(135deg,#e0f2fe,#38bdf8);box-shadow:0 0 18px rgba(125,211,252,.5)}
+.card{--c1:#60a5fa;--c2:#bae6fd;--glow:rgba(125,211,252,.35);background:linear-gradient(#162236,#162236) padding-box,conic-gradient(from 0deg,var(--c1) 0%,var(--c2) calc(var(--p)*1%),rgba(255,255,255,.08) calc(var(--p)*1%)) border-box}
+.card.done{background:linear-gradient(#162236,#162236) padding-box,conic-gradient(from var(--a),#e0f2fe,#7dd3fc,#ffffff,#38bdf8,#e0f2fe) border-box;box-shadow:0 4px 16px rgba(0,0,0,.4),0 0 22px rgba(125,211,252,.45)}
+.card.done::after{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.06) 38%,rgba(186,230,253,.22) 44%,rgba(255,255,255,.3) 50%,rgba(186,230,253,.18) 56%,transparent 70%);background-size:300% 100%;background-position:120% 0;mix-blend-mode:screen;animation:holoSweep 6s cubic-bezier(.45,0,.55,1) infinite}
+.card.done::before{background:conic-gradient(from var(--h) at 50% 50%,rgba(186,230,253,.18),rgba(255,255,255,.18),rgba(125,211,252,.18),rgba(224,242,254,.18),rgba(186,230,253,.18));mix-blend-mode:screen;opacity:.85;animation:holoSpin 9s linear infinite}
+.badge.neu{color:#9fdcff;border-color:rgba(159,220,255,.45);box-shadow:0 2px 8px rgba(0,0,0,.35),0 0 10px rgba(125,211,252,.3)}
+.badge .ck{stroke:#e0f2fe;filter:drop-shadow(0 0 3px rgba(186,230,253,.9))}
+.fog{background:linear-gradient(to top,rgba(224,242,254,.16),rgba(186,230,253,.05) 55%,transparent)}
+.fog::before,.fog::after{background:radial-gradient(ellipse 45% 60% at 30% 100%,rgba(224,242,254,.18),transparent 70%),radial-gradient(ellipse 40% 55% at 75% 100%,rgba(186,230,253,.12),transparent 70%)}
+.leaves span{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 </style>
 </head>
 <body>
 <div class="fog"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd86b"/><stop offset="1" stop-color="#ff9a3c"/></linearGradient></defs></svg>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f2fe"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs></svg>
 
 <div class="wrap">
   <a class="hero" id="hero" href="#">
@@ -142,11 +158,12 @@ html.is-hidden .fog::before,html.is-hidden .fog::after{animation-play-state:paus
 <script>
 const tg=(window.Telegram&&window.Telegram.WebApp)||{ready(){},expand(){},setHeaderColor(){},setBackgroundColor(){},HapticFeedback:{impactOccurred(){},selectionChanged(){}}};
 tg.ready();tg.expand();
-try{tg.setHeaderColor('#120d0b');tg.setBackgroundColor('#120d0b')}catch(e){}
+try{tg.setHeaderColor('#0c1727');tg.setBackgroundColor('#0c1727')}catch(e){}
 const hap=(t)=>{try{t?tg.HapticFeedback.impactOccurred(t):tg.HapticFeedback.selectionChanged()}catch(e){}};
 
 // [id, посилання, картинка, назва]  (порядок = новые сверху)
 const T=[
+['passiv','18.30-11-2026-passiv.html','icons/18.30-11-2026-passiv.jpg','Passiv','verb'],
 ['vergleich_jedesto','17.11-2026-vergleich-je-desto.html','icons/17.11-2026-vergleich-je-desto.jpg','Vergleichssätze & je … desto','konn'],
 ['finale-modale-satze','16.10-11-2026-finale-modale-satze.html','icons/16.10-11-2026-finale-modale-satze.jpg','Finale Modalsätze','sat'],
 ['doppelkonnektoren','15.03-11-2026-doppelkonnektoren.html','icons/15.03-11-2026-doppelkonnektoren.jpg','Doppelkonnektoren','konn'],
@@ -170,7 +187,7 @@ const T=[
 const list=document.getElementById('list');
 T.forEach((t,n)=>{
   const c=document.createElement('div');c.className='cell';c.style.setProperty('--i',n);
-  c.innerHTML='<a href="'+t[1]+'" class="card" data-id="'+t[0]+'"><img src="'+t[2]+'" alt="'+t[3]+'" loading="lazy"><span class="badge">—</span><span class="lf l1">🍂</span><span class="lf l2">🍁</span></a>';
+  c.innerHTML='<a href="'+t[1]+'" class="card" data-id="'+t[0]+'"><img src="'+t[2]+'" alt="'+t[3]+'" loading="lazy"><span class="badge">—</span><span class="lf l1">❄️</span><span class="lf l2">⛄</span></a>';
   list.appendChild(c);
 });
 
@@ -194,11 +211,12 @@ document.getElementById('hero').addEventListener('click',e=>{
 window.addEventListener('pageshow',()=>{going=false;pp.classList.remove('wink','jump')});
 
 // ---- прогресс (логика EXP без изменений) ----
+pp.innerHTML='<svg viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="22" r="9" fill="#f8fbff" stroke="#bcd7ee" stroke-width="1"/><circle cx="16" cy="11" r="6.5" fill="#ffffff" stroke="#bcd7ee" stroke-width="1"/><rect x="9" y="7" width="14" height="3" rx="1.2" fill="#0ea5e9"/><g class="hat"><rect x="11.5" y="0" width="9" height="8" rx="1.5" fill="#1e3a5f"/></g><path d="M9.5 19.5h13" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/><path d="M22 19.5l2.5 4" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/><circle cx="13.5" cy="10" r="1.1" fill="#0c1727"/><circle class="eR" cx="18.5" cy="10" r="1.1" fill="#0c1727"/><path d="M14.5 13Q16 14.2 17.5 13" stroke="#0c1727" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M16 12.5L19.5 13.5L16 14" fill="#fb923c"/></svg>';
 let intro=0,heroV=0;
 const RING='<svg class="ring" viewBox="0 0 42 42"><circle class="tr" cx="21" cy="21" r="18" pathLength="100"/><circle class="fg" cx="21" cy="21" r="18" pathLength="100"/></svg>';
 const CHECK='<svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-const TIERS=[{max:25,c1:'#ff4b6e',c2:'#ff8a5b',glow:'rgba(255,90,100,.35)'},{max:50,c1:'#a855f7',c2:'#ec4899',glow:'rgba(168,85,247,.35)'},
- {max:75,c1:'#3b82f6',c2:'#22d3ee',glow:'rgba(34,211,238,.35)'},{max:99,c1:'#10b981',c2:'#84e36b',glow:'rgba(16,185,129,.38)'}];
+const TIERS=[{max:25,c1:'#60a5fa',c2:'#bae6fd',glow:'rgba(96,165,250,.35)'},{max:50,c1:'#818cf8',c2:'#c7d2fe',glow:'rgba(129,140,248,.35)'},
+ {max:75,c1:'#3b82f6',c2:'#22d3ee',glow:'rgba(34,211,238,.35)'},{max:99,c1:'#2dd4bf',c2:'#a5f3fc',glow:'rgba(45,212,191,.38)'}];
 function computeExpFromState(id){
   let allowed=null;try{const raw=localStorage.getItem('tp_v2_exp_tabs_'+id);if(raw)allowed=JSON.parse(raw)}catch(e){}
   let x=0,p=0;const prefix='tp_v2_'+id+'_';
@@ -251,7 +269,7 @@ const YEL=['#fcd34d','#fbbf24','#f5c542','#ffd84d','#eab308'];
 const SVG=[c=>'<svg viewBox="0 0 24 24"><path d="M12 22.5C3.5 17.5 2 8.5 12 1.5c10 7 8.5 16 0 21z" fill="'+c+'"/><path d="M12 22V6M12 15l-4-4M12 12l4-3.5" stroke="rgba(120,70,0,.55)" stroke-width="1" fill="none" stroke-linecap="round"/></svg>',
  c=>'<svg viewBox="0 0 24 24"><path d="M12 22l-1-9C3 12 1.5 5 6 2.5c2 2 4 1.5 6 .5 2 1 4 1.5 6-.5 4.5 2.5 3 9.5-5 10.5z" fill="'+c+'"/><path d="M12 22V9M12 12L7 6M12 12l5-6" stroke="rgba(120,70,0,.5)" stroke-width="1" fill="none" stroke-linecap="round"/></svg>'];
 function leaf(i,yellow,size,fall,sway){const s=document.createElement('span');
-  if(yellow){s.innerHTML=SVG[i%2](YEL[i%YEL.length]);s.classList.add('y')}else s.textContent=i%2?'🍂':'🍁';
+  if(yellow){s.textContent=['❄','❅','❆'][i%3];s.classList.add('y');s.style.color='#e6f4ff'}else{s.textContent=i%2?'❄':'❅';s.style.color='#d6ecff'}
   s.style.cssText='left:'+R(0,94).toFixed(1)+'%;font-size:'+size+'px;animation-duration:'+fall+'s,'+sway+'s;animation-delay:'+(-R(0,fall)).toFixed(1)+'s,'+(-R(0,3)).toFixed(1)+'s';return s}
 const far=document.createElement('div');far.className='leaves';
 const near=document.createElement('div');near.className='leaves near';
