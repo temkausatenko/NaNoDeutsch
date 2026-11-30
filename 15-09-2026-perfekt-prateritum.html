@@ -428,6 +428,7 @@ button:focus-visible,input:focus-visible,.sent:focus-visible{outline:2px solid v
 .fc-hint{display:flex;align-items:center;gap:7px;margin-top:8px;color:var(--mu);font-size:.76rem;letter-spacing:.04em}
 .fc-hint i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sa);box-shadow:0 0 10px var(--pr-glow)}
 .fc-back-title{font-size:.66rem;letter-spacing:.19em;text-transform:uppercase;color:var(--mu);font-weight:800;text-align:center;margin-bottom:3px}
+.fc-back-infinitive{font-size:clamp(1.45rem,5vw,2rem);letter-spacing:-.045em;text-transform:none;color:var(--tx);font-weight:850;margin:0 0 7px;text-shadow:0 3px 18px color-mix(in srgb,var(--pr) 28%,transparent)}
 .fc-back-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin-top:9px;counter-reset:verbform}
 .fc-form{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;
   min-height:132px;padding:16px 9px 15px;border-radius:17px;overflow:hidden;min-width:0;text-align:center;
@@ -442,10 +443,16 @@ button:focus-visible,input:focus-visible,.sent:focus-visible{outline:2px solid v
 .fc-form span{display:block;color:var(--mu);font-size:.63rem;font-weight:800;letter-spacing:.075em;text-transform:uppercase;line-height:1.45}
 .fc-form b{display:block;color:var(--tx);font-size:clamp(.94rem,2.4vw,1.22rem);font-weight:850;letter-spacing:-.035em;overflow-wrap:anywhere;text-align:center}
 .fc-form b .ax-s,.fc-form b .ax-h{color:var(--tx)}
-.fc-form:nth-child(1){background:linear-gradient(155deg,color-mix(in srgb,var(--pr) 21%,var(--card)),var(--card) 80%)}
-.fc-form:nth-child(2){background:linear-gradient(155deg,color-mix(in srgb,var(--ok) 13%,var(--card)),var(--card) 80%)}
-.fc-form:nth-child(3){background:linear-gradient(155deg,color-mix(in srgb,var(--sa) 13%,var(--card)),var(--card) 80%)}
-.fc-form:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--sa) 65%,var(--bd));box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 11px 23px rgba(0,0,0,.18)}
+.fc-form:nth-child(1){background:linear-gradient(155deg,color-mix(in srgb,#4f9cff 23%,var(--card)),color-mix(in srgb,#4f9cff 5%,var(--card)) 78%);border-color:color-mix(in srgb,#65aaff 48%,var(--bd))}
+.fc-form:nth-child(1)::after{background:linear-gradient(90deg,transparent,#72b5ff,transparent)}
+.fc-form:nth-child(1)::before{color:#86bdff}
+.fc-form:nth-child(2){background:linear-gradient(155deg,color-mix(in srgb,#a78bfa 24%,var(--card)),color-mix(in srgb,#a78bfa 5%,var(--card)) 78%);border-color:color-mix(in srgb,#a78bfa 48%,var(--bd))}
+.fc-form:nth-child(2)::after{background:linear-gradient(90deg,transparent,#b7a0ff,transparent)}
+.fc-form:nth-child(2)::before{color:#c1adff}
+.fc-form:nth-child(3){background:linear-gradient(155deg,color-mix(in srgb,#38cdb2 22%,var(--card)),color-mix(in srgb,#38cdb2 5%,var(--card)) 78%);border-color:color-mix(in srgb,#38cdb2 48%,var(--bd))}
+.fc-form:nth-child(3)::after{background:linear-gradient(90deg,transparent,#5ce0c7,transparent)}
+.fc-form:nth-child(3)::before{color:#6be4cf}
+.fc-form:hover{transform:translateY(-3px);border-color:var(--sa);box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 13px 25px rgba(0,0,0,.2)}
 .fc-form b .ax-s,.fc-form b .ax-h{color:var(--ax-h)}
 .fc-tap{font-size:.78rem;color:var(--sa);font-weight:600}
 .fc-scene:focus-visible{outline:2px solid var(--pr);outline-offset:4px;border-radius:24px}
@@ -454,6 +461,25 @@ button:focus-visible,input:focus-visible,.sent:focus-visible{outline:2px solid v
 .card:has(.fc-scene) .sent{margin:0}
 @media(max-width:480px){.fc-inner,.fc-face{min-height:205px}.fc-face{padding:22px 14px}.fc-back-grid{gap:7px}.fc-form{padding:12px 6px}}
 @media(prefers-reduced-motion:reduce){.fc-inner{transition:none}}
+
+
+/* Subtle premium motion on the three tiles (follows the existing ✨ toggle) */
+.fc-scene.fx-active .fc-face.back .fc-form{
+  animation:fcTilePremium 1.05s cubic-bezier(.2,.75,.25,1) both;
+  transform-origin:50% 55%;
+  will-change:transform,opacity,filter;
+}
+.fc-scene.fx-active .fc-face.back .fc-form:nth-child(1){animation-delay:.04s}
+.fc-scene.fx-active .fc-face.back .fc-form:nth-child(2){animation-delay:.13s}
+.fc-scene.fx-active .fc-face.back .fc-form:nth-child(3){animation-delay:.22s}
+@keyframes fcTilePremium{
+  0%{opacity:0;transform:translateY(9px) rotate(-1.1deg) scale(.975);filter:blur(2px)}
+  48%{opacity:1;transform:translateY(-2px) rotate(.65deg) scale(1.012);filter:blur(0)}
+  68%{transform:translateY(1px) rotate(-.28deg) scale(1.003)}
+  84%{transform:translateY(0) rotate(.12deg) scale(1)}
+  100%{opacity:1;transform:translateY(0) rotate(0) scale(1);filter:blur(0)}
+}
+@media(prefers-reduced-motion:reduce){.fc-scene.fx-active .fc-face.back .fc-form{animation:none;will-change:auto}}
 
 </style>
 </head>
@@ -1855,7 +1881,7 @@ function renderCard(){
     const prat = m ? stripHTML(m[1]) : "";
     const part = m ? stripHTML(m[2]).replace(/^(?:hat|ist)\\s+/i, "") : "";
     const level = TB().lvl || "A1";
-    $("sent").innerHTML = `<span class="fc-scene${flipped ? " is-flipped" : ""}" id="flashcard" role="button" tabindex="0" aria-label="Karte umdrehen"><span class="fc-inner"><span class="fc-face front"><span class="fc-back-title">Wortschatz · ${level}</span><span class="fc-word">${it.front || stripHTML(it.s)}</span><span class="fc-tap">Tippe auf die Karte</span><span class="fc-hint"><i></i> Rückseite ansehen</span></span><span class="fc-face back"><span class="fc-back-title">Drei wichtige Verbformen</span><span class="fc-back-grid"><span class="fc-form"><span>Präsens · er/sie/es</span><b>${it.present3 || "—"}</b></span><span class="fc-form"><span>Präteritum · er/sie/es</span><b>${prat || "—"}</b></span><span class="fc-form"><span>Partizip II</span><b>${part || "—"}</b></span></span><span class="fc-tap">Tippe erneut zum Umdrehen</span></span></span></span>`;
+    $("sent").innerHTML = `<span class="fc-scene${flipped ? " is-flipped" : ""}" id="flashcard" role="button" tabindex="0" aria-label="Karte umdrehen"><span class="fc-inner"><span class="fc-face front"><span class="fc-back-title">Wortschatz · ${level}</span><span class="fc-word">${it.front || stripHTML(it.s)}</span><span class="fc-tap">Tippe auf die Karte</span><span class="fc-hint"><i></i> Rückseite ansehen</span></span><span class="fc-face back"><span class="fc-back-title fc-back-infinitive">${it.front || stripHTML(it.s)}</span><span class="fc-back-grid"><span class="fc-form"><span>Präsens · er/sie/es</span><b>${it.present3 || "—"}</b></span><span class="fc-form"><span>Präteritum · er/sie/es</span><b>${prat || "—"}</b></span><span class="fc-form"><span>Partizip II</span><b>${part || "—"}</b></span></span></span></span></span>`;
     $("sent").title = "Нажми на карточку, чтобы перевернуть";
   } else {
     $("sent").innerHTML = it.s;
@@ -1884,7 +1910,14 @@ function flipCard(){
   if(!it || !it.card) return;
   fcFlipped = !fcFlipped;
   picked = -1;
-  $("flashcard")?.classList.toggle("is-flipped", fcFlipped);
+  const scene = $("flashcard");
+  scene?.classList.toggle("is-flipped", fcFlipped);
+  if(fcFlipped && scene && !document.getElementById("fx-toggle")?.classList.contains("off")){
+    scene.classList.remove("fx-active");
+    void scene.offsetWidth;
+    scene.classList.add("fx-active");
+    setTimeout(() => scene.classList.remove("fx-active"), 1500);
+  }
   if(fcFlipped){
     curOpts = ["Знаю", "Не знаю"];
     $("opts").innerHTML = '<button class="opt fc-yes" data-o="0"><span class="n">1</span>✓ Знаю</button><button class="opt fc-no" data-o="1"><span class="n">2</span>✗ Не знаю</button>';
