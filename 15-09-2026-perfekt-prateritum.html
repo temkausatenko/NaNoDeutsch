@@ -85,6 +85,11 @@ h1 small{display:block;font-size:.72rem;font-weight:500;color:var(--mu);-webkit-
 @keyframes glow{0%{box-shadow:0 0 0 0 rgba(16,185,129,.4)}100%{box-shadow:0 0 0 18px rgba(16,185,129,0)}}
 @keyframes pop{0%{transform:scale(.97);opacity:0}100%{transform:scale(1);opacity:1}}
 .card.win{border-color:var(--ok);animation:glow .9s ease-out}
+@keyframes cardOut{to{opacity:0;transform:translateX(-26px) scale(.985)}}
+@keyframes cardIn{from{opacity:0;transform:translateX(30px) scale(.985)}to{opacity:1;transform:none}}
+.card.t-out{animation:cardOut .17s ease-in forwards}
+.card.t-in{animation:cardIn .32s cubic-bezier(.16,1,.3,1) forwards}
+.card.win.t-in{animation:glow .9s ease-out}
 
 .card h2{margin:0 0 16px;font-size:.66rem;font-weight:600;letter-spacing:.16em;color:var(--mu);padding-right:175px;text-transform:uppercase;line-height:32px;min-height:32px}
 .speak,.mode-toggle,.reset-btn{position:absolute;top:22px;height:32px;border-radius:50%;border:1px solid var(--bd);
@@ -119,6 +124,20 @@ h1 small{display:block;font-size:.72rem;font-weight:500;color:var(--mu);-webkit-
 .opt.done .n{display:none}
 .opt.done{padding-left:16px;padding-right:16px}
 .step.step2{margin-top:10px}
+/* кольори типів дієслів */
+:root{--k-w:#22c7e8;--k-s:#f472b6;--k-m:#a78bfa;--ax-s:#60a5fa;--ax-h:#fbbf24}
+:root[data-theme="light"],:root[data-theme="sakura"]{--k-w:#0e7490;--k-s:#be185d;--k-m:#6d28d9;--ax-s:#1d4ed8;--ax-h:#b45309}
+@media (prefers-color-scheme:light){:root:not([data-theme]){--k-w:#0e7490;--k-s:#be185d;--k-m:#6d28d9;--ax-s:#1d4ed8;--ax-h:#b45309}}
+.ax-s{color:var(--ax-s);font-weight:700}.ax-h{color:var(--ax-h);font-weight:700}
+.kc.k-w{color:var(--k-w)}.kc.k-s{color:var(--k-s)}.kc.k-m{color:var(--k-m)}
+.vinf{display:inline-block;border-bottom:3px solid var(--bd);padding-bottom:1px;line-height:1.25}
+.vinf.k-w,.verb-badge.k-w{border-color:var(--k-w)}.vinf.k-s,.verb-badge.k-s{border-color:var(--k-s)}.vinf.k-m,.verb-badge.k-m{border-color:var(--k-m)}
+.verb-badge.k-w{color:var(--k-w);background:color-mix(in srgb,var(--k-w) 14%,var(--card))}
+.verb-badge.k-s{color:var(--k-s);background:color-mix(in srgb,var(--k-s) 14%,var(--card))}
+.verb-badge.k-m{color:var(--k-m);background:color-mix(in srgb,var(--k-m) 14%,var(--card))}
+.opt.ax-s{color:var(--ax-s);border-color:color-mix(in srgb,var(--ax-s) 60%,transparent);background:color-mix(in srgb,var(--ax-s) 10%,var(--card))}
+.opt.ax-h{color:var(--ax-h);border-color:color-mix(in srgb,var(--ax-h) 60%,transparent);background:color-mix(in srgb,var(--ax-h) 10%,var(--card))}
+.rt-badge{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:99px;background:var(--gob);color:var(--go);border:1px solid color-mix(in srgb,var(--go) 50%,transparent);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:none;vertical-align:middle}
 .opt.pp{font-weight:700;color:var(--sa);border-color:color-mix(in srgb,var(--sa) 70%,transparent);background:color-mix(in srgb,var(--sa) 13%,var(--card));letter-spacing:.03em}
 .opt.ok,.opt.ok:hover{border-color:var(--ok);background:var(--okb);color:var(--ok)}
 .opt.er,.opt.er:hover{border-color:var(--no);background:var(--nob);color:var(--no);animation:shake .4s}
@@ -711,19 +730,19 @@ verstehen|розуміти|h|verstanden|verstand|s|u
 const PRE_NAME = { n: "OHNE PRÄFIX", t: "TRENNBAR", u: "UNTRENNBAR" };
 const PRE_TXT  = { n: "ohne Präfix", t: "trennbar", u: "untrennbar" };
 const uniq = a => [...new Set(a)];
-const VERB_HTML = (inf, tag) => `<span style="font-size:1.45rem;font-weight:700;color:var(--tx)">${inf}</span> <span class="verb-badge">${tag}</span>`;
+const VERB_HTML = (inf, tag, kind) => `<span class="vinf k-${kind}" style="font-size:1.45rem;font-weight:700;color:var(--tx)">${inf}</span> <span class="verb-badge k-${kind}">${tag}</span>`;
 const KIND_TXT = { s: "stark", w: "schwach", m: "gemischt" };
 function verbItem(mode, v){
   const [inf, ua, aux, pii, prat, kind, pre] = v;
   const ax = aux === "s" ? "ist" : "hat", ox = aux === "s" ? "hat" : "ist";
-  const kTxt = KIND_TXT[kind] + ", " + PRE_TXT[pre];
+  const kTxt = `<span class="kc k-${kind}">${KIND_TXT[kind]}</span>, ${PRE_TXT[pre]}`, axc = aux === "s" ? "ax-s" : "ax-h";
   if(mode === "part"){
     const corr = `${ax} ${pii}`;
     const opts = uniq([corr, `${ax} ${inf}`, `${ax} ${pii.replace("ge", "")}`, `${ox} ${pii}`, `${ox} ${inf}`, `${ax} ge${pii}`]).slice(0, 4);
     const pp = uniq([pii, inf, pii.replace(/^ge/, ""), `ge${pii}`]).slice(0, 4);
-    return { s: VERB_HTML(inf, "Partizip II"), options: opts, a: corr, ans: `${inf} — ${corr}`,
+    return { s: VERB_HTML(inf, "Partizip II", kind), options: opts, a: corr, ans: `${inf} — ${corr}`, ansH: `${inf} — <span class="${axc}">${ax}</span> ${pii}`,
       aux: [ax, ox], auxOk: ax, pp, ppOk: pii,
-      ex: `${kTxt}: ${inf} → ${corr}`, lbl: ua, full: `${inf}. ${corr}`, alt: [] };
+      ex: `${kTxt}: ${inf} → <span class="${axc}">${ax}</span> ${pii}`, lbl: ua, full: `${inf}. ${corr}`, alt: [] };
   }
   const parts = prat.split(" ");
   const merged = pre === "t" && !inf.includes(" ") && parts.length === 2 ? parts[1] + parts[0] : null;
@@ -731,7 +750,7 @@ function verbItem(mode, v){
   const wrong = [pre === "t" ? merged : null, kind === "w" ? trap : pii, pii, trap, inf]
     .filter(x => x && x !== prat)[0] || inf;
   const opts = uniq([prat, wrong]);
-  return { s: VERB_HTML(inf, "er/sie/es"), options: opts, a: prat, ans: `${inf} — ${prat}`,
+  return { s: VERB_HTML(inf, "er/sie/es", kind), options: opts, a: prat, ans: `${inf} — ${prat}`,
     ex: `${kTxt}: ${inf} → ${prat}`, lbl: ua, full: `${inf}. ${prat}`, alt: [] };
 }
 
@@ -1722,7 +1741,7 @@ function renderLab(){
 function renderCard(){
   const it = items()[cur], t = T(), tb = TB();
   if(reviewMode) $("title").innerHTML = `🔁 РОБОТА НАД ПОМИЛКАМИ · залишилось <span class="rv-count">${reviewQueue().length}<i>/</i>${reviewPool().length}</span>`;
-  else $("title").textContent = tb.title;
+  else { $("title").textContent = tb.title; if(isRetryCard) $("title").insertAdjacentHTML("beforeend", '<span class="rt-badge">🔁 повтор</span>'); }
   $("sent").innerHTML = it.s;
   $("sent").title = "Натисни, щоб почути німецькою";
   $("scheme").innerHTML = it.sch || "";
@@ -1740,7 +1759,7 @@ function renderCard(){
 function drawOpts(list, cls, step, keep){
   curOpts = sh(list); picked = -1;
   const html = (step ? `<div class="step${keep ? " step2" : ""}">${step}</div>` : "") +
-    curOpts.map((x, j) => `<button class="opt ${cls}" data-o="${j}"><span class="n">${j + 1}</span>${x}</button>`).join("");
+    curOpts.map((x, j) => `<button class="opt ${cls}${cls === "aux" ? (x === "ist" ? " ax-s" : x === "hat" ? " ax-h" : "") : ""}" data-o="${j}"><span class="n">${j + 1}</span>${x}</button>`).join("");
   if(keep) $("opts").insertAdjacentHTML("beforeend", html); else $("opts").innerHTML = html;
 }
 function renderOpts(){
@@ -1770,7 +1789,7 @@ function showFb(ok, i){
   const f = $("fb"), it = items()[i];
   f.className = "fb " + (ok ? "ok" : "er");
   f.innerHTML = `<div class="k">${ok ? "✓ ПРАВИЛЬНО · +1 EXP" : "✗ НЕПРАВИЛЬНО · −1 EXP"}</div>
-    <div class="ans" title="Натисни, щоб прослухати">${stripHTML(it.ans || it.a)}</div>
+    <div class="ans" title="Натисни, щоб прослухати">${it.ansH || stripHTML(it.ans || it.a)}</div>
     <div class="ex">${it.ex}</div>${ok ? '<div class="bar"></div>' : ''}`;
   const ansEl = f.querySelector(".ans");
   if(ansEl) ansEl.onclick = (e) => { e.stopPropagation(); speak(it.full || stripHTML(it.ans || it.a)); };
@@ -1780,10 +1799,23 @@ function load(i){
   clearTimeout(tm);
   $("card").classList.remove("win");
   cur = i; answered = false; picked = -1; trShown = false; T().pos = i; save();
+  qn++;
+  if(retryPick === i){ isRetryCard = true; delete rt().due[i]; } else { isRetryCard = false; seqBase[tab] = i; }
+  retryPick = -1;
   $("inp").value = ""; $("fb").className = "fb"; $("fb").innerHTML = "";
   $("card").classList.toggle("mc", isMc());
   renderOpts(); renderCard(); renderReviewBtn();
   if(!isMc()){ try { $("inp").focus({ preventScroll: true }); } catch(e){} }
+}
+/* розумний повтор: помилка повертається через 2–3 питання (частіше, якщо помиляєшся знову) */
+const retryData = {}, seqBase = {};
+let qn = 0, retryPick = -1, isRetryCard = false;
+const rt = () => retryData[tab] || (retryData[tab] = { due: {}, miss: {} });
+function scheduleRetry(i){
+  if(reviewMode) return;
+  const r = rt();
+  r.miss[i] = (r.miss[i] || 0) + 1;
+  r.due[i] = qn + (r.miss[i] >= 2 ? 2 : 3);
 }
 const reviewDoneSets = {};
 const rd = () => reviewDoneSets[tab] || (reviewDoneSets[tab] = new Set());
@@ -1799,7 +1831,17 @@ function nextIdx(){
   const p = pool(), ms = maxStreak(), list = p.filter(i => streak(i) < ms);
   if(list.length === 0) return -1;
   if(list.length === 1) return list[0];
-  return list.find(i => i > cur) ?? list[0];
+  const r = rt(), nq = qn + 1, du = i => r.due[i];
+  const dueNow = list.filter(i => i !== cur && du(i) != null && du(i) <= nq).sort((a, b) => du(a) - du(b))[0];
+  if(dueNow !== undefined){ retryPick = dueNow; return dueNow; }
+  const rest = list.filter(i => i !== cur && !(du(i) != null && du(i) > nq));
+  if(rest.length === 0){
+    const w = list.filter(i => i !== cur).sort((a, b) => (du(a) ?? 0) - (du(b) ?? 0))[0];
+    if(w !== undefined){ retryPick = w; return w; }
+    return list[0];
+  }
+  const base = seqBase[tab] ?? cur;
+  return rest.find(i => i > base) ?? rest[0];
 }
 function allDone(){
   if(reviewMode) return reviewQueue().length === 0;
@@ -1807,9 +1849,23 @@ function allDone(){
 }
 
 const tabDone = () => pool().every(i => streak(i) >= maxStreak());
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let animBusy = false;
+function loadAnim(i){
+  const c = $("card");
+  if(animBusy) return;
+  if(reduceMotion.matches || !c){ load(i); return; }
+  animBusy = true; clearTimeout(tm);
+  const myTab = tab;
+  c.classList.remove("win", "t-in"); c.classList.add("t-out");
+  setTimeout(() => {
+    animBusy = false; c.classList.remove("t-out");
+    if(tab === myTab){ load(i); c.classList.add("t-in"); }
+  }, 170);
+}
 function advance(){
   const ni = nextIdx();
-  if(ni >= 0) load(ni);
+  if(ni >= 0) loadAnim(ni);
   else if(reviewMode) showReviewComplete();
   else if(tabDone()) showComplete();
 }
@@ -1825,6 +1881,7 @@ function finalRestart(){
   const e = T().err;
   const bx = (T().x || 0) + 1, bp = (T().p || 0) + 1;   // x і p лише зростають: EXP не змінюється
   S[tab] = blankState(); S[tab].err = e; S[tab].x = bx; S[tab].p = bp; reviewDoneSets[tab] = new Set();
+  delete retryData[tab]; delete seqBase[tab];
   save(); hideComplete(); reviewMode = false;
   load(pool()[0]);
 }
@@ -1870,7 +1927,7 @@ function finish(ok){
   answered = true;
   playSound(ok ? 'correct' : 'wrong');
   if(ok){ t.r++; bump(t, xLocked ? 0 : 1); t.k[cur] = Math.min(maxStreak(), streak(cur) + 1); if(reviewMode) rd().add(cur); }
-  else  { t.w++; bump(t, (xLocked || xBefore <= 0) ? 0 : -1); t.k[cur] = 0; t.err[cur] = true; if(reviewMode) rd().delete(cur); }
+  else  { t.w++; bump(t, (xLocked || xBefore <= 0) ? 0 : -1); t.k[cur] = 0; t.err[cur] = true; if(reviewMode) rd().delete(cur); else scheduleRetry(cur); }
   save(); showFb(ok, cur); markOpts(); renderCard(); renderReviewBtn();
   { const xNow = totalXp(), d = xNow - xTotBefore; if(d) popXp(d, rankOf(xNow) > rankOf(xTotBefore)); }
   if(ok){
@@ -1881,15 +1938,15 @@ function finish(ok){
       if(reviewQueue().length === 0){
         tm = setTimeout(() => { if(answered) showReviewComplete(); }, 1200);
       } else {
-        tm = setTimeout(() => { if(answered){ const ni = nextIdx(); if(ni >= 0) load(ni); else showReviewComplete(); } }, 1100);
+        tm = setTimeout(() => { if(answered){ const ni = nextIdx(); if(ni >= 0) loadAnim(ni); else showReviewComplete(); } }, 1100);
       }
     } else if(allDone()){
       tm = setTimeout(() => { if(answered) showComplete(); }, 1200);
     } else {
-      tm = setTimeout(() => { if(answered){ const ni = nextIdx(); if(ni >= 0) load(ni); } }, 1100);
+      tm = setTimeout(() => { if(answered){ const ni = nextIdx(); if(ni >= 0) loadAnim(ni); } }, 1100);
     }
   } else {
-    if(isMc()){ clearTimeout(tm); tm = setTimeout(() => { if(answered){ const ni = nextIdx(); if(ni >= 0) load(ni); } }, 3600); }
+    if(isMc()){ clearTimeout(tm); tm = setTimeout(() => { if(answered){ const ni = nextIdx(); if(ni >= 0) loadAnim(ni); } }, 3600); }
   }
 }
 
@@ -1909,7 +1966,7 @@ function pick(j){
     const chosen = curOpts[j];
     auxPhase = false;
     document.querySelectorAll("#opts .opt").forEach((b, k) => { b.disabled = true; b.classList.add("done"); if(k === j) b.classList.add("ok"); });
-    drawOpts(it.pp, "pp", `Крок 2 із 2 · <b>${chosen}</b> + Partizip II`, true);
+    drawOpts(it.pp, "pp", `Крок 2 із 2 · <b class="${chosen === "ist" ? "ax-s" : "ax-h"}">${chosen}</b> + Partizip II`, true);
     return;
   }
   finish(curOpts[j] === (it.aux ? it.ppOk : it.a));
@@ -1919,12 +1976,13 @@ function showSol(){
   answered = true;
   const t = T();
   { const xb = catXp(tab); bump(t, (xb >= catMax(tab) || xb <= 0) ? 0 : -1); }
-  t.l++; t.k[cur] = 0; t.err[cur] = true;
+  t.l++; t.k[cur] = 0; t.err[cur] = true; scheduleRetry(cur);
   save(); showFb(false, cur); markOpts(); renderCard(); renderReviewBtn();
 }
 
 function resetTab(){
   { const st = T(), nx = Math.max(st.x || 0, st.p || 0) + 1; S[tab] = blankState(); S[tab].x = nx; S[tab].p = nx; }   // EXP категорії обнуляється, але x лише зростає
+  delete retryData[tab]; delete seqBase[tab];
   save(); hideComplete();
   reviewMode = false; load(pool()[0]);
 }
