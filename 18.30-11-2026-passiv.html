@@ -1173,6 +1173,64 @@ const P=[
 []
 ]
 ];
+/* ===== Passiv-Alternativen: 3 підкатегорії (sein + zu / sich lassen / -bar) ===== */
+const ALTM=["sz","sl","ba"];
+const ALTD={
+sz:[
+["Die Aufgabe ist leicht zu lösen.","Завдання легко розв’язати (можна).","ist","zu",""],
+["Diese Regeln sind nicht schwer zu verstehen.","Ці правила нескладно зрозуміти (можна).","sind","zu",""],
+["Das Formular ist bis Freitag einzureichen.","Форму треба подати до п’ятниці (треба).","ist","einzureichen",""],
+["Die Ergebnisse sind morgen zu besprechen.","Результати треба обговорити завтра (треба).","sind","zu",""],
+["Der Fehler ist sofort zu beheben.","Помилку треба одразу виправити (треба).","ist","zu",""],
+["Die Hausaufgaben sind bis Montag abzugeben.","Домашні завдання треба здати до понеділка (треба).","sind","abzugeben",""]
+],
+sl:[
+["Das lässt sich leicht erklären.","Це легко пояснити (можна).","lässt","sich",""],
+["Der Termin lässt sich leicht verschieben.","Зустріч легко перенести (можна).","lässt","sich",""],
+["Der Vertrag lässt sich kündigen.","Договір можна розірвати.","lässt","sich",""],
+["Die Software lässt sich einfach installieren.","Програму можна легко встановити.","lässt","sich",""],
+["Das Problem lässt sich nicht so leicht lösen.","Проблему не так легко розв’язати.","lässt","sich",""],
+["Das Auto lässt sich schnell reparieren.","Машину можна швидко полагодити.","lässt","sich",""]
+],
+ba:[
+["Der Text ist leicht lesbar.","Текст легко читати.","ist","lesbar",""],
+["Die Ergebnisse sind gut vergleichbar.","Результати добре порівнювати.","sind","vergleichbar",""],
+["Das Problem ist kaum lösbar.","Проблему майже неможливо розв’язати.","ist","lösbar",""],
+["Das Gerät ist einfach bedienbar.","Прилад легко використовувати.","ist","bedienbar",""],
+["Die Arbeit ist gut planbar.","Роботу добре спланувати.","ist","planbar",""],
+["Der Fehler ist nicht reparierbar.","Помилку не можна полагодити.","ist","reparierbar",""]
+]
+};
+const ALTc={};
+const altList=(i,m)=>(isChoice(i)||P[i][0]!=="alt")?[]:(ALTc[m]||(ALTc[m]=ALTD[m].map(x=>{const y=x.slice();y[6]=2;y[7]=0;return y})));
+const ALTRU={
+sz:`<div class='rh'>🧩 <b>sein + zu + Infinitiv</b></div><div class='rf'>ist / sind + … + zu + Infinitiv</div><div class='rx'>Die Aufgabe ist leicht zu lösen.<span class='rt'>Завдання легко розв’язати (можна).</span></div><div class='rn'>📌 Значення: «можна» або «треба» — залежить від змісту.<br>⚠️ Дієслово в Infinitiv, не в Partizip II. Відокремлювані: <i>einreichen → einzureichen</i>.</div>`,
+sl:`<div class='rh'>🔁 <b>sich lassen + Infinitiv</b></div><div class='rf'>lässt / lassen + sich + … + Infinitiv</div><div class='rx'>Das lässt sich leicht erklären.<span class='rt'>Це легко пояснити (можна).</span></div><div class='rn'>📌 Значення лише «можна». <b>sich</b> не змінюється, <b>lassen</b> змінюється за підметом.<br>⚠️ Виконавця тут не називають.</div>`,
+ba:`<div class='rh'>🧱 <b>Adjektiv + -bar</b></div><div class='rf'>дієслово + -bar + ist / sind</div><div class='rx'>Der Text ist leicht lesbar.<span class='rt'>Текст легко читати.</span></div><div class='rn'>📌 lesen → lesbar, bedienen → bedienbar. Заперечення: <i>un-</i> (unlösbar).<br>⚠️ Тільки для дій, які можна виконати з предметом.</div>`
+};
+P[4][2]=`<div class='lm'><b>Passiv-альтернативи</b> — способи сказати «<b>можна / треба зробити</b>» без <b>werden</b>. Звучать природніше, але працюють <b>не завжди</b>.</div>
+<div class='lm' style='margin-top:14px'>Три конструкції</div>
+<div class='rf'><span class='k'>1)</span> sein + zu + Infinitiv</div>
+<div class='lr'>Значення: «можна» або «треба». <i>Die Aufgabe ist leicht zu lösen.</i></div>
+<div class='rf'><span class='k'>2)</span> sich lassen + Infinitiv</div>
+<div class='lr'>Значення лише «можна». <i>Das lässt sich erklären.</i></div>
+<div class='rf'><span class='k'>3)</span> Adjektiv + -bar</div>
+<div class='lr'>Прикметник «який можна …». <i>Der Text ist lesbar.</i></div>
+<div class='lm' style='margin-top:14px'>Один смисл — три способи</div>
+<div class='lr lex'>Passiv: Die Aufgabe kann leicht gelöst werden.</div>
+<div class='lr lex'>Альтернативи: Die Aufgabe ist leicht zu lösen. · Die Aufgabe lässt sich leicht lösen. · Die Aufgabe ist leicht lösbar.</div>
+<div class='lm' style='margin-top:14px'>⚠️ Не кожне речення з werden можна замінити</div>
+<div class='lr'>Альтернатива зберігає смисл лише тоді, коли <b>werden</b> означає <b>можливість або необхідність</b>. Якщо <b>werden</b> описує сам процес, подію в минулому або важливо, хто виконавець, — лишаємо Passiv.</div>
+<div class='lr'>✓ <i>Das Problem kann gelöst werden.</i> → <i>Das Problem lässt sich lösen.</i> (йдеться про можливість, заміна працює)</div>
+<div class='lr'>✗ <i>Das Haus wird gerade gebaut.</i> → не замінюється: це процес зараз, а не «можна / треба».</div>
+<div class='lr'>✗ <i>Der Brief wurde gestern geschrieben.</i> → не замінюється: це подія в минулому, а конструкції описують можливість або необхідність.</div>
+<div class='lr'>✗ <i>Die Entscheidung wird vom Chef getroffen.</i> → не замінюється: з «sich lassen» і «sein + zu» не називають виконавця (<i>vom Chef</i>), і смисл змінюється на «можна прийняти».</div>
+<div class='tip'><b>Тест перед заміною:</b> додай до речення «можна» або «треба». Якщо це правда для всього речення і виконавець не важливий — заміна можлива. Якщо це конкретна дія зараз, подія в минулому або важливо, хто зробив, — лишаємо Passiv.</div>
+<div class='lm' style='margin-top:14px'>Пастки</div>
+<div class='lr'>• У всіх трьох конструкціях дієслово в <b>Infinitiv</b>, не в Partizip II: ✓ <i>zu lösen</i>, ✗ <i>zu gelöst</i>.</div>
+<div class='lr'>• <b>-bar</b> тільки від дій, які можна виконати з предметом: <i>lesen → lesbar</i>.</div>
+<div class='lr'>• Відокремлювані дієслова: <i>einreichen → einzureichen</i>.</div>`;
+P[4][3]=[...ALTD.sz,...ALTD.sl,...ALTD.ba];
 P[P.length-1][3]=P.slice(0,6).flatMap(p=>p[3].map(i=>[...i,p[1]]));
 P.slice(0,6).forEach(p=>p[3].forEach(i=>i[5]=p[1]));
 
@@ -1304,8 +1362,8 @@ const glChunks=x=>GLc[x[0]]||(GLc[x[0]]=(()=>{
 const NC=6,PN=6,TYN=5;
 const isChoice=i=>i>=NC;
 const MODES=["mc","ty","tr","mv"];
-const SUF={mc:"",ty:"_ty",gl:"_gl",tr:"_tr",mv:"_mv"};
-const MLAB={mc:"🔨 Конструктор",ty:"⌨️ Переклади",tr:"🔄 Трансформація",mv:"🧱 Modalverb"};
+const SUF={mc:"",ty:"_ty",gl:"_gl",tr:"_tr",mv:"_mv",sz:"_sz",sl:"_sl",ba:"_ba"};
+const MLAB={mc:"🔨 Конструктор",ty:"⌨️ Переклади",tr:"🔄 Трансформація",mv:"🧱 Modalverb",sz:"🧩 sein + zu",sl:"🔁 sich lassen",ba:"🧱 -bar"};
 const MT={mc:"конструктор",ty:"переклад німецькою",tr:"трансформація Aktiv → Passiv",mv:"модальні дієслова + Passiv"};
 const nWords=x=>x[0].split(" ").length;
 const simplest=(arr,n)=>arr.map((x,j)=>[x,j]).sort((a,b)=>nWords(a[0])-nWords(b[0])||a[1]-b[1]).slice(0,n).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
@@ -1339,11 +1397,12 @@ const MVc={};
 const mvList=i=>isChoice(i)?[]:(MVc[i]||(MVc[i]=(MVD[i]||[]).map(x=>{const y=x.slice();y[6]=2;y[7]=0;return y})));
 
 const trList=i=>isChoice(i)?[]:(TRL[i]||[]);
-const list=(i,m)=>m=="mc"?mcOf(i):m=="gl"?glList(i):m=="tr"?trList(i):m=="mv"?mvList(i):tyList(i);
-const reqTotal=i=>isChoice(i)?P[i][3].length:P[i][3].length+tyList(i).length+glList(i).length+trList(i).length+mvList(i).length;
-const reqDone=i=>isChoice(i)?cnt(i,"ty"):cnt(i,"mc")+cnt(i,"ty")+cnt(i,"gl")+cnt(i,"tr")+cnt(i,"mv");
+const list=(i,m)=>ALTM.includes(m)?altList(i,m):m=="mc"?mcOf(i):m=="gl"?glList(i):m=="tr"?trList(i):m=="mv"?mvList(i):tyList(i);
+const modesOf=i=>P[i][0]==="alt"?ALTM:MODES;
+const reqTotal=i=>isChoice(i)?P[i][3].length:P[i][0]==="alt"?ALTM.reduce((n,m)=>n+altList(i,m).length,0):P[i][3].length+tyList(i).length+glList(i).length+trList(i).length+mvList(i).length;
+const reqDone=i=>isChoice(i)?cnt(i,"ty"):P[i][0]==="alt"?ALTM.reduce((n,m)=>n+cnt(i,m),0):cnt(i,"mc")+cnt(i,"ty")+cnt(i,"gl")+cnt(i,"tr")+cnt(i,"mv");
 const prevOf=i=>i>=NC?PN-1:i-1;
-const XP_MAX=P.slice(0,NC).reduce((n,p,i)=>n+p[3].length+tyList(i).length+glList(i).length+trList(i).length+mvList(i).length,0);
+const XP_MAX=P.slice(0,NC).reduce((n,p,i)=>n+reqTotal(i),0);
 const SYN={ei:"as",as:"ei"};
 const RANKS=[[0,"🌱","Новачок"],[.10,"🌿","Учень"],[.24,"🧭","Дослідник"],[.44,"⚡","Знавець"],[.68,"🔥","Профі"],[.92,"💎","Майстер"],[1,"🏆","Легенда"]].map(r=>[Math.round(r[0]*XP_MAX),r[1],r[2]]);
 const rankOf=x=>{let r=0;RANKS.forEach((q,i)=>{if(x>=q[0])r=i});return r};
@@ -1360,8 +1419,8 @@ const SK=(i=tab)=>P[i][0]+SUF[mode];
 const T=()=>S[SK()]||(S[SK()]={k:{}, e:{}, r:0, w:0, x:0, p:0});
 const items=()=>list(tab,mode);
 
-const ID="passiv_werden",PFX="tp_v2_"+ID+"_",ALLSK=P.flatMap(p=>[p[0],p[0]+"_ty",p[0]+"_gl",p[0]+"_tr",p[0]+"_mv"]);
-const XPK=P.slice(0,NC).flatMap(p=>[p[0],p[0]+"_ty",p[0]+"_gl",p[0]+"_tr",p[0]+"_mv"]);
+const ID="passiv_werden",PFX="tp_v2_"+ID+"_",ALLSK=P.flatMap(p=>[p[0],p[0]+"_ty",p[0]+"_gl",p[0]+"_tr",p[0]+"_mv",p[0]+"_sz",p[0]+"_sl",p[0]+"_ba"]);
+const XPK=P.slice(0,NC).flatMap(p=>[p[0],p[0]+"_ty",p[0]+"_gl",p[0]+"_tr",p[0]+"_mv",p[0]+"_sz",p[0]+"_sl",p[0]+"_ba"]);
 const calcXp=()=>{let a=0,b=0;XPK.forEach(k=>{const o=S[k];if(o){a+=o.x||0;b+=o.p||0}});return Math.min(XP_MAX,Math.max(0,a-b))};
 function migrateExp(){
   try{
@@ -1431,7 +1490,7 @@ function updateXp(){const r=rankOf(XP),R=RANKS[r],N=RANKS[r+1],box=$("xp");box.d
  $("xnext").textContent=N?"ще "+(N[0]-XP)+" до «"+N[2]+"»":"EXP зафіксовано 🔒";
  const tk=$("xticks");if(!tk.firstChild)tk.innerHTML=RANKS.slice(1,-1).map(q=>"<u style='left:"+q[0]/XP_MAX*100+"%'></u>").join("")}
 function bump(d){if(d<=0)return;const p=$("xpop");p.textContent="+"+d;p.className="xpop up";void p.offsetWidth;p.classList.add("go")}
-function enterCat(i){tab=i;ss("ps2_tab",i);const _mb=MB[P[i][0]];mode=isChoice(i)?"ty":(MODES.includes(_mb)&&list(i,_mb).length?_mb:"mc");last=-1;rvMode=false;}
+function enterCat(i){tab=i;ss("ps2_tab",i);const _mb=MB[P[i][0]];mode=isChoice(i)?"ty":(modesOf(i).includes(_mb)&&list(i,_mb).length?_mb:"mc");last=-1;rvMode=false;}
 function setMode(m){mode=m;MB[P[tab][0]]=m;ss("ps2_mb",MB);rvMode=false;if(typeof refreshRule==="function")try{refreshRule()}catch(e){}}
 
 let _toastTm;
@@ -1489,7 +1548,7 @@ function renderTabs(){
     b.querySelector(".bar i").style.width=pc+"%";
   });
   if(window._lt!==tab){window._lt=tab;const on=_st.children[tab];if(on)_st.scrollTo({left:on.offsetLeft-(_st.clientWidth-on.offsetWidth)/2,behavior:"smooth"})}
-  $("tabs").innerHTML=(isChoice(tab)?[["ty","🎯 Вибери пару"]]:MODES.filter(m=>list(tab,m).length).map(m=>[m,MLAB[m]])).map(g=>{
+  $("tabs").innerHTML=(isChoice(tab)?[["ty","🎯 Вибери пару"]]:modesOf(tab).filter(m=>list(tab,m).length).map(m=>[m,MLAB[m]])).map(g=>{
     const n=list(tab,g[0]).length,d=cnt(tab,g[0]);
     return "<button class='tab"+(mode==g[0]?" on":"")+(d==n?" cl":"")+"' data-g='"+g[0]+"'>"+g[1]+"<small>"+d+"/"+n+"</small></button>";
   }).join("");
@@ -1504,7 +1563,7 @@ const RS=["<div class='rh'>💡 <b>Passiv Präsens</b> — werden + Partizip II<
 const RSM=["<div class='rh'>🧱 <b>Modalverb + Passiv</b> — «Präsens»</div><div class='rf'>müssen / können / sollen / dürfen + … + werden</div><div class='rn'>📌 Модальне стоїть на 2-му місці, а <b>werden</b> (Infinitiv) в самому кінці.<br>Die Unterlagen <b>müssen</b> eingereicht <b>werden</b>. — Документи треба подати.</div>", "<div class='rh'>🧱 <b>Modalverb + Passiv</b> — «Präteritum»</div><div class='rf'>mussten / konnte / sollte / durfte + … + werden</div><div class='rn'>📌 Модальне в Präteritum, а <b>werden</b> в кінці.<br>Die Unterlagen <b>mussten</b> eingereicht <b>werden</b>. — Документи треба було подати.</div>", "<div class='rh'>🧱 <b>Modalverb + Passiv</b> — «Perfekt»</div><div class='rf'>hat / haben + … + werden + Modalverb</div><div class='rn'>📌 Допоміжне тут <b>haben</b> (не sein), а модальне стоїть в самому кінці, після <b>werden</b>.<br>Die Unterlagen <b>haben</b> eingereicht <b>werden müssen</b>. — Документи треба було подати.<br>⚠️ У розмові майже не вживається: краще <b>musste gemacht werden</b>.</div>", "", "", "", ""];
 
 function enterTheory(){if(!seen[P[tab][0]]){showRule(false);rule(true);}else{showRule(true);}}
-const ruleBody=()=>mode==="mv"&&RSM[tab]?RSM[tab]:RS[tab];
+const ruleBody=()=>ALTM.includes(mode)&&P[tab][0]==="alt"?ALTRU[mode]:(mode==="mv"&&RSM[tab]?RSM[tab]:RS[tab]);
 function refreshRule(){const r=$("rule"),b=r&&r.firstElementChild;if(b&&!b.classList.contains("rfoot"))b.innerHTML=ruleBody()}
 function showRule(open){document.body.classList.remove("lsn");const r=$("rule");
  r.innerHTML="<div>"+ruleBody()+"</div><div class='rfoot'><button class='rmore' type='button'>Урок етапу "+(tab+1)+" ›</button><button class='rhide' type='button'>Приховати правила</button></div>";
@@ -1550,7 +1609,7 @@ function start(){
   const t=T(),it=items(),left=it.map((_,i)=>i).filter(i=>!t.k[i]);
   $("card").classList.remove("fin","ans");
   const ch=isChoice(tab),cu=ch;
-  $("card").classList.toggle("bd", (mode === "mc" || mode === "gl" || mode === "mv") && !ch);
+  $("card").classList.toggle("bd", (mode === "mc" || mode === "gl" || mode === "mv" || ALTM.includes(mode)) && !ch);
   $("card").classList.toggle("mc", cu);
   $("card").classList.toggle("tx", mode === "ty" || mode === "tr");
   $("card").classList.toggle("gl", mode === "gl" && !ch);
@@ -1577,7 +1636,7 @@ function start(){
   $("fb").className="fb"; $("fb").innerHTML="";
   $("zone").classList.remove("ok","bad");
   resetHint();
-  const isBld = (mode === "mc" || mode === "gl" || mode === "mv") && !ch;
+  const isBld = (mode === "mc" || mode === "gl" || mode === "mv" || ALTM.includes(mode)) && !ch;
   $("opts").style.display="none";$("opts").innerHTML="";
   $("bld").style.display = isBld ? "" : "none";
   $("inp").style.display = isBld ? "none" : "";
@@ -1741,7 +1800,7 @@ function done(ok,cmOnly,extra){
     }
   }
 
-  if(mode==="mc"||mode==="gl"||mode==="mv"){
+  if(mode==="mc"||mode==="gl"||mode==="mv"||ALTM.includes(mode)){
     $("zone").classList.remove("ok","bad");
     $("zone").classList.add(ok?"ok":"bad");
     renderBuilder();
@@ -1793,7 +1852,7 @@ function done(ok,cmOnly,extra){
   }
 }
 
-function nextMode(){const k=MODES.indexOf(mode);for(let q=1;q<=MODES.length;q++){const m=MODES[(k+q)%MODES.length];if(cnt(tab,m)<list(tab,m).length)return m}return MODES[(k+1)%MODES.length]}
+function nextMode(){const MM=modesOf(tab),k=MM.indexOf(mode);for(let q=1;q<=MM.length;q++){const m=MM[(k+q)%MM.length];if(cnt(tab,m)<list(tab,m).length)return m}return MM[(k+1)%MM.length]}
 function fin(){
   const t=T(),n=items().length;
   $("tabs").style.display="flex";
@@ -1846,7 +1905,7 @@ function speak(t){try{if(!window.speechSynthesis||!t)return;speechSynthesis.canc
 $("showBtn").onclick = hintOrShow;
 $("chk").onclick = ()=>{
   if(answered){ if(Date.now()-answeredAt<400) return; start(); return; }
-  if(mode==="mc"||mode==="gl"||mode==="mv"){ checkBuilder(); }
+  if(mode==="mc"||mode==="gl"||mode==="mv"||ALTM.includes(mode)){ checkBuilder(); }
   else {
     const v = $("inp").value;
     if(!v.trim()) return;
@@ -1865,7 +1924,7 @@ document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (document.body.classList.contains("lsn")) return;
   if ($("card").classList.contains("mc") && $("opts").style.display!=="none" && !answered && /^[1-4]$/.test(e.key)) { const b=$("opts").querySelectorAll(".opt")[+e.key-1]; if(b) b.click(); return; }
-  if ((mode === "mc" || mode === "gl" || mode === "mv") && !answered) {
+  if ((mode === "mc" || mode === "gl" || mode === "mv" || ALTM.includes(mode)) && !answered) {
     if (e.key === 'Backspace' && bPlaced.length > 0) {
       tapHaptic();
       bPlaced.pop();
