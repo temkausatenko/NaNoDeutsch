@@ -512,6 +512,15 @@ button:focus-visible,input:focus-visible,.sent:focus-visible{outline:2px solid v
 }
 @media(prefers-reduced-motion:reduce){.fc-scene.fx-active .fc-face.back .fc-form{animation:none;will-change:auto}}
 
+/* Кнопка озвучки речення, таймер на час */
+.timer-btn{width:32px;height:32px;border-radius:50%;border:1px solid var(--bd);background:transparent;color:var(--mu);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;font-size:1rem;transition:all .18s}
+.timer-btn:hover{color:var(--tx);border-color:var(--pr)}
+.timer-btn.on{color:#fff;background:var(--pr);border-color:var(--pr);box-shadow:0 2px 8px var(--pr-glow)}
+.tmr{height:4px;margin:0 0 14px;border-radius:99px;background:var(--pl);overflow:hidden}
+.tmr[hidden]{display:none}
+.tmr i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--sa),var(--pe));border-radius:99px;transform-origin:left center}
+.fc-say{margin-top:6px;font:inherit;font-size:.9rem;line-height:1.2;padding:5px 14px;border-radius:99px;cursor:pointer;color:var(--tx);border:1px solid color-mix(in srgb,var(--sa) 45%,var(--bd));background:color-mix(in srgb,var(--pr) 10%,var(--card));transition:transform .15s}
+.fc-say:active{transform:scale(.95)}
 </style>
 </head>
 <body>
@@ -538,9 +547,12 @@ button:focus-visible,input:focus-visible,.sent:focus-visible{outline:2px solid v
 
   <div class="card" id="card">
     <h2 id="title"></h2>
+    <div class="tmr" id="tmr" hidden><i></i></div>
     <div class="card-tools">
       <!-- ✏️ Впиши / 👆 Обери -->
       <button class="mode-toggle" id="modeBtn" title="Змінити режим"></button>
+      <!-- ⏱ Режим на час -->
+      <button class="timer-btn" id="timerBtn" type="button" title="Режим на час">⏱</button>
       <!-- 🔊 Озвучити -->
       <button class="speak" id="speakBtn" title="Озвучити німецькою">🔊</button>
       <!-- ↻ Скинути -->
@@ -3767,6 +3779,50 @@ function getSpeechText(){
   return it.full;
 }
 function speakCurrent(){ speak(getSpeechText()); }
+/* === Автоозвучення карток, режим на час (10 с) === */
+let autoSpeak = store.get("pp-autospeak") !== "off";
+let timedMode = store.get("pp-timed") === "on";
+let tmrT = null;
+const TMR_SEC = 10;
+function paintSpeakBtn(){
+  const b = $("speakBtn"); if(!b) return;
+  b.textContent = autoSpeak ? "🔊" : "🔇";
+  b.title = autoSpeak ? "Автоозвучення увімкнено · натисни, щоб вимкнути" : "Автоозвучення вимкнено · натисни, щоб увімкнути";
+}
+function paintTimerBtn(){
+  const b = $("timerBtn"); if(!b) return;
+  b.classList.toggle("on", timedMode);
+  b.title = timedMode ? "Режим на час увімкнено (10 с) · натисни, щоб вимкнути" : "Режим на час (10 с на відповідь)";
+}
+function speakChunk(){ const it = items()[cur]; if(it && it.exDe) speak(it.exDe); }
+function stopTimer(){
+  clearTimeout(tmrT); tmrT = null;
+  const bar = $("tmr"); if(bar) bar.hidden = true;
+}
+function startTimer(){
+  stopTimer();
+  if(!timedMode || answered) return;
+  const bar = $("tmr"); if(!bar) return;
+  const fill = bar.firstElementChild;
+  bar.hidden = false;
+  fill.style.transition = "none"; fill.style.transform = "scaleX(1)"; void fill.offsetWidth;
+  fill.style.transition = `transform ${TMR_SEC}s linear`; fill.style.transform = "scaleX(0)";
+  const idx = cur;
+  tmrT = setTimeout(() => {
+    if(answered || cur !== idx) return;
+    vib(20);
+    if(items()[cur]?.card && !fcFlipped){ flipCard(); return; }
+    if(items()[cur]?.card) picked = 1;
+    finish(false);
+  }, TMR_SEC * 1000);
+}
+function onSpeakBtn(){
+  if(items()[cur]?.card){
+    autoSpeak = !autoSpeak; store.set("pp-autospeak", autoSpeak ? "on" : "off"); paintSpeakBtn();
+    if(autoSpeak && !fcFlipped) speakChunk();
+  } else speakCurrent();
+}
+
 
 const subsOf = g => TABS.filter(t => t.grp === g);
 const tabDoneCnt = t => Object.keys(S[t.id].k).filter(k => S[t.id].k[k] >= maxStreak()).length;
@@ -3849,7 +3905,7 @@ function renderCard(){
     const perfekt = m ? stripHTML(m[2]) : "";
     const perfektHtml = m ? m[2] : "";
     const level = TB().lvl || "A1";
-    $("sent").innerHTML = `<span class="fc-scene${flipped ? " is-flipped" : ""}" id="flashcard" role="button" tabindex="0" aria-label="Karte umdrehen"><span class="fc-inner"><span class="fc-face front"><span class="fc-back-title${trShown && it.lbl ? ' is-tr' : ''}">${trShown && it.lbl ? it.lbl : ''}</span><span class="fc-word">${it.front || stripHTML(it.s)}</span>${it.exDe ? `<span class=\"fc-ex\">${trShown && it.exUa ? it.exUa : it.exDe}</span>` : ""}</span><span class="fc-face back"><span class="fc-back-title fc-back-infinitive">${it.front || stripHTML(it.s)}</span>${it.prep ? `<span class="fc-prep"><span class="prep-label">Präposition + Kasus</span><span class="prep-val">${it.prep.replace(/(Akk\.|Dat\.|Nom\.)/g, '<span class="prep-case">$1</span>')}</span></span>` : ""}<span class="fc-back-grid"><span class="fc-form"><span>Präsens · er/sie/es</span><b>${it.present3 || "—"}</b></span><span class="fc-form"><span>Präteritum · er/sie/es</span><b>${prat || "—"}</b></span><span class="fc-form"><span>Partizip II</span><b>${perfektHtml || "—"}</b></span></span></span></span></span>`;
+    $("sent").innerHTML = `<span class="fc-scene${flipped ? " is-flipped" : ""}" id="flashcard" role="button" tabindex="0" aria-label="Karte umdrehen"><span class="fc-inner"><span class="fc-face front"><span class="fc-back-title${trShown && it.lbl ? ' is-tr' : ''}">${trShown && it.lbl ? it.lbl : ''}</span><span class="fc-word">${it.front || stripHTML(it.s)}</span>${it.exDe ? `<span class=\"fc-ex\">${trShown && it.exUa ? it.exUa : it.exDe}</span><button class="fc-say" type="button" title="Прослухати речення" aria-label="Прослухати речення">🔊 Слухати</button>` : ""}</span><span class="fc-face back"><span class="fc-back-title fc-back-infinitive">${it.front || stripHTML(it.s)}</span>${it.prep ? `<span class="fc-prep"><span class="prep-label">Präposition + Kasus</span><span class="prep-val">${it.prep.replace(/(Akk\.|Dat\.|Nom\.)/g, '<span class="prep-case">$1</span>')}</span></span>` : ""}<span class="fc-back-grid"><span class="fc-form"><span>Präsens · er/sie/es</span><b>${it.present3 || "—"}</b></span><span class="fc-form"><span>Präteritum · er/sie/es</span><b>${prat || "—"}</b></span><span class="fc-form"><span>Partizip II</span><b>${perfektHtml || "—"}</b></span></span></span></span></span>`;
     $("sent").title = "Натисни на картку, щоб перевернути";
   } else {
     $("sent").innerHTML = it.s;
@@ -3885,6 +3941,7 @@ function flipCard(){
   if(!it || !it.card) return;
   fcFlipped = !fcFlipped;
   vib(fcFlipped ? 15 : 8);
+  startTimer();
   picked = -1;
   const scene = $("flashcard");
   scene?.classList.toggle("is-flipped", fcFlipped);
@@ -3955,6 +4012,8 @@ function load(i){
   $("inp").value = ""; $("fb").className = "fb"; $("fb").innerHTML = "";
   $("card").classList.toggle("mc", isMc());
   renderOpts(); renderCard(); renderReviewBtn();
+  startTimer();
+  if(autoSpeak && items()[cur]?.card) speak(items()[cur].exDe || items()[cur].front);
   if(!isMc()){ try { $("inp").focus({ preventScroll: true }); } catch(e){} }
 }
 /* розумний повтор: помилка повертається через 2–3 питання (частіше, якщо помиляєшся знову) */
@@ -4075,6 +4134,7 @@ function popXp(d, up){
 function finish(ok){
   const t = T(), xBefore = catXp(tab), xLocked = xBefore >= catMax(tab), xTotBefore = totalXp();
   answered = true;
+  stopTimer();
   playSound(ok ? 'correct' : 'wrong');
   if(ok){ t.r++; bump(t, xLocked ? 0 : 1); t.k[cur] = Math.min(maxStreak(), streak(cur) + 1); if(reviewMode) rd().add(cur); }
   else  { t.w++; bump(t, (xLocked || xBefore <= 0) ? 0 : -1); t.k[cur] = 0; t.err[cur] = true; if(reviewMode) rd().delete(cur); else scheduleRetry(cur); }
@@ -4211,7 +4271,7 @@ $("sent").addEventListener("click", e => {
   if(e.target.closest("#flashcard")){ e.stopPropagation(); if(items()[cur]?.card) flipCard(); }
 });
 $("sent").addEventListener("keydown", e => {
-  if((e.key === "Enter" || e.key === " ") && e.target.closest("#flashcard")){
+  if((e.key === "Enter" || e.key === " ") && e.target.closest("#flashcard") && !e.target.closest(".fc-say")){
     e.preventDefault(); if(items()[cur]?.card) flipCard();
   }
 });
@@ -4228,7 +4288,10 @@ $("next").onclick = () => advance();
 $("chk").onclick = check;
 $("showSolBtn").onclick = showSol;
 $("fb").addEventListener("click", () => { if(answered && isMc()){ clearTimeout(tm); advance(); } });
-$("speakBtn").onclick = speakCurrent;
+$("speakBtn").onclick = onSpeakBtn;
+$("timerBtn").onclick = () => { timedMode = !timedMode; store.set("pp-timed", timedMode ? "on" : "off"); paintTimerBtn(); if(timedMode && !answered) startTimer(); else stopTimer(); };
+$("sent").addEventListener("click", e => { const b = e.target.closest(".fc-say"); if(b){ e.stopPropagation(); e.preventDefault(); speakChunk(); } }, true);
+paintSpeakBtn(); paintTimerBtn();
 $("sent").addEventListener("click", e => { if(!e.target.closest("#flashcard") && window.getSelection().toString().trim().length === 0) speakCurrent(); });
 $("complete").addEventListener("click", e => { if(e.target.id === "complete") hideComplete(); });
 $("errs").addEventListener("click", e => { if(e.target.id === "errs") closeErrors(); });
