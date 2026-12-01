@@ -3847,8 +3847,9 @@ function renderCard(){
     const m = back.match(/<div class="fc-r"><span>Präteritum[^<]*<\/span><b>(.*?)<\/b><\/div><div class="fc-r"><span>Partizip II<\/span><b>(.*?)<\/b><\/div>/);
     const prat = m ? stripHTML(m[1]) : "";
     const perfekt = m ? stripHTML(m[2]) : "";
+    const perfektHtml = m ? m[2] : "";
     const level = TB().lvl || "A1";
-    $("sent").innerHTML = `<span class="fc-scene${flipped ? " is-flipped" : ""}" id="flashcard" role="button" tabindex="0" aria-label="Karte umdrehen"><span class="fc-inner"><span class="fc-face front"><span class="fc-back-title${trShown && it.lbl ? ' is-tr' : ''}">${trShown && it.lbl ? it.lbl : ''}</span><span class="fc-word">${it.front || stripHTML(it.s)}</span>${it.exDe ? `<span class=\"fc-ex\">${trShown && it.exUa ? it.exUa : it.exDe}</span>` : ""}</span><span class="fc-face back"><span class="fc-back-title fc-back-infinitive">${it.front || stripHTML(it.s)}</span>${it.prep ? `<span class="fc-prep"><span class="prep-label">Präposition + Kasus</span><span class="prep-val">${it.prep.replace(/(Akk\.|Dat\.|Nom\.)/g, '<span class="prep-case">$1</span>')}</span></span>` : ""}<span class="fc-back-grid"><span class="fc-form"><span>Präsens · er/sie/es</span><b>${it.present3 || "—"}</b></span><span class="fc-form"><span>Präteritum · er/sie/es</span><b>${prat || "—"}</b></span><span class="fc-form"><span>Partizip II</span><b>${perfekt.replace(/^(?:hat|ist)\s+/i, "") || "—"}</b></span></span></span></span></span>`;
+    $("sent").innerHTML = `<span class="fc-scene${flipped ? " is-flipped" : ""}" id="flashcard" role="button" tabindex="0" aria-label="Karte umdrehen"><span class="fc-inner"><span class="fc-face front"><span class="fc-back-title${trShown && it.lbl ? ' is-tr' : ''}">${trShown && it.lbl ? it.lbl : ''}</span><span class="fc-word">${it.front || stripHTML(it.s)}</span>${it.exDe ? `<span class=\"fc-ex\">${trShown && it.exUa ? it.exUa : it.exDe}</span>` : ""}</span><span class="fc-face back"><span class="fc-back-title fc-back-infinitive">${it.front || stripHTML(it.s)}</span>${it.prep ? `<span class="fc-prep"><span class="prep-label">Präposition + Kasus</span><span class="prep-val">${it.prep.replace(/(Akk\.|Dat\.|Nom\.)/g, '<span class="prep-case">$1</span>')}</span></span>` : ""}<span class="fc-back-grid"><span class="fc-form"><span>Präsens · er/sie/es</span><b>${it.present3 || "—"}</b></span><span class="fc-form"><span>Präteritum · er/sie/es</span><b>${prat || "—"}</b></span><span class="fc-form"><span>Partizip II</span><b>${perfektHtml || "—"}</b></span></span></span></span></span>`;
     $("sent").title = "Натисни на картку, щоб перевернути";
   } else {
     $("sent").innerHTML = it.s;
@@ -3872,10 +3873,18 @@ function drawOpts(list, cls, step, keep){
     curOpts.map((x, j) => `<button class="opt ${cls}${cls === "aux" ? (x === "ist" ? " ax-s" : x === "hat" ? " ax-h" : "") : ""}" data-o="${j}"><span class="n">${j + 1}</span>${x}</button>`).join("");
   if(keep) $("opts").insertAdjacentHTML("beforeend", html); else $("opts").innerHTML = html;
 }
+function vib(p){
+  try{
+    const hf = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback;
+    if(hf){ hf.impactOccurred(p >= 12 ? "medium" : "light"); return; }
+    if(navigator.vibrate) navigator.vibrate(p);
+  }catch(e){}
+}
 function flipCard(){
   const it = items()[cur];
   if(!it || !it.card) return;
   fcFlipped = !fcFlipped;
+  vib(fcFlipped ? 15 : 8);
   picked = -1;
   const scene = $("flashcard");
   scene?.classList.toggle("is-flipped", fcFlipped);
@@ -4213,7 +4222,7 @@ $("modeBtn").onclick = () => {
   renderModes();
   if(answered) advance(); else load(cur);
 };
-$("lab").onclick = e => { const b = e.target.closest("[data-tr]"); if(b){ trShown = b.dataset.tr === "1"; renderLab(); animateEx(); } };
+$("lab").onclick = e => { const b = e.target.closest("[data-tr]"); if(b){ vib(12); trShown = b.dataset.tr === "1"; renderLab(); animateEx(); } };
 $("opts").onclick = e => { const b = e.target.closest("[data-o]"); if(b && !b.disabled) pick(+b.dataset.o); };
 $("next").onclick = () => advance();
 $("chk").onclick = check;
