@@ -3762,12 +3762,37 @@ const maxStreak = () => 1;
 const errCount = () => Object.keys(T().err).filter(k => T().err[k]).length;
 const save = () => { try { localStorage.setItem(KEY(tab), JSON.stringify(S[tab])); if(typeof publishProgress === 'function') publishProgress(); } catch(e){} };
 
+/* Вибір найкращого німецького голосу, доступного на пристрої */
+let deVoiceCache = null;
+function pickDeVoice(){
+  if(deVoiceCache) return deVoiceCache;
+  const all = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+  const de = all.filter(v => /^de[-_]/i.test(v.lang));
+  if(!de.length) return null;
+  const score = v => {
+    const n = v.name || "";
+    let sc = 0;
+    if(/premium|enhanced|natural|neural|wavenet|online/i.test(n)) sc += 5;
+    if(/google/i.test(n)) sc += 4;
+    if(/microsoft/i.test(n) && /online|natural/i.test(n)) sc += 4;
+    if(!v.localService) sc += 2;
+    if(/^de-DE/i.test(v.lang)) sc += 1;
+    if(/anna|helena|katja|conny|petra|vicki/i.test(n)) sc += 1;
+    return sc;
+  };
+  deVoiceCache = de.slice().sort((a, b) => score(b) - score(a))[0];
+  return deVoiceCache;
+}
+if(window.speechSynthesis){
+  speechSynthesis.addEventListener("voiceschanged", () => { deVoiceCache = null; });
+}
 function speak(text){
   if(!window.speechSynthesis || !text) return;
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(String(text));
     u.lang = "de-DE"; u.rate = 0.9; u.pitch = 1; u.volume = 1.0;
+    const dv = pickDeVoice(); if(dv){ u.voice = dv; u.lang = dv.lang; }
     if('audioSession' in navigator){ try{ navigator.audioSession.type = 'ambient'; }catch(e){} }
     speechSynthesis.speak(u);
   } catch(e){}
