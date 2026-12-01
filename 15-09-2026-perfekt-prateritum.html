@@ -469,19 +469,31 @@ button:focus-visible,input:focus-visible,.sent:focus-visible{outline:2px solid v
 .fc-form:hover{transform:translateY(-3px);border-color:var(--sa);box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 13px 25px rgba(0,0,0,.2)}
 .fc-form b .ax-s,.fc-form b .ax-h{color:var(--ax-h)}
 .fc-tap{font-size:.78rem;color:var(--sa);font-weight:600}
-.fc-ex{margin-top:10px;font-size:.98rem;line-height:1.45;color:var(--mu);font-style:italic;text-align:center;max-width:92%}
+/* переклад у шапці картки: слово не зсувається, сучасний вигляд */
+.fc-face.front{justify-content:flex-start;padding-top:28px}
+.fc-face.front .fc-back-title{display:block;height:2.2rem;line-height:2.2rem;margin:0;font-size:1.08rem;font-weight:700;letter-spacing:.01em;text-transform:none;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;color:var(--tx)}
+.fc-face.front .fc-back-title.fc-tr-in{animation:trIn .55s cubic-bezier(.16,1,.3,1) both}
+@keyframes trIn{0%{opacity:0;transform:translateY(-8px) scale(.94);filter:blur(4px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+.fc-face.front .fc-back-title.is-tr{background:linear-gradient(135deg,var(--sa),var(--pe));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.fc-face.front .fc-word{margin:4px 0 2px}
+.fc-ex{margin-top:10px;font-size:.98rem;line-height:1.45;color:var(--mu);font-style:italic;text-align:center;max-width:92%;min-height:2.9em;display:flex;align-items:center;justify-content:center}
 .fc-ex{transition:opacity .18s ease,transform .18s ease}
 .fc-ex-out{opacity:0;transform:translateY(-6px)}
 .fc-ex-in{animation:exIn .34s cubic-bezier(.16,1,.3,1)}
 @keyframes exIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
 .fc-scene:focus-visible{outline:2px solid var(--pr);outline-offset:4px;border-radius:24px}
 #lab .tr-btn{padding:8px 16px;font-size:.84rem;border-style:solid;border-color:color-mix(in srgb,var(--sa) 40%,var(--bd));background:color-mix(in srgb,var(--pr) 8%,var(--card))}
-#lab .tr-text{margin-top:8px;font-size:.95rem;color:var(--tx);text-align:center}
+#lab .tr-text{margin-top:8px;font-size:1rem;font-weight:600;letter-spacing:.01em;color:var(--tx);text-align:center;min-height:2.2em;display:flex;align-items:center;justify-content:center}
 .card:has(.fc-scene) .sent{margin:0}
 @media(max-width:480px){.fc-inner,.fc-face{min-height:205px}.fc-face{padding:22px 14px}.fc-back-grid{gap:7px}.fc-form{padding:12px 6px}}
 @media(prefers-reduced-motion:reduce){.fc-inner{transition:none}}
 
 
+/* Плавне появлення перекладу під кнопкою «🌐 Переклад» */
+#lab .tr-text{animation:trReveal .6s cubic-bezier(.16,1,.3,1) both;transform-origin:50% 0}
+#lab .tr-btn{animation:trBtnIn .35s ease both}
+@keyframes trReveal{0%{opacity:0;transform:translateY(-10px) scale(.92);filter:blur(5px);box-shadow:0 0 0 0 var(--pr-glow)}55%{opacity:1;filter:blur(0);box-shadow:0 0 0 10px transparent}100%{opacity:1;transform:none;filter:none;box-shadow:none}}
+@keyframes trBtnIn{from{opacity:.4;transform:scale(.97)}to{opacity:1;transform:none}}
 /* Subtle premium motion on the three tiles (follows the existing ✨ toggle) */
 .fc-scene.fx-active .fc-face.back .fc-form{
   animation:fcTilePremium 1.05s cubic-bezier(.2,.75,.25,1) both;
@@ -657,36 +669,36 @@ function playSound(type){
 /* Дієслова для Partizip II та Präteritum: інфінітив | переклад | допоміжне (h/s) | Partizip II | Präteritum (er/sie/es) | клас (s сильне / w слабке) | приставка (n без / t відокремлювана / u невідокремлювана) */
 /* Приклади з живої мови до карточок (на лицьовій стороні) */
 const VERB_EX = {
- "achten": "Im Winter achte ich besonders auf meine Gesundheit.",
- "analysieren": "Der Arzt analysiert die Blutprobe.",
- "arbeiten": "Ich arbeite seit drei Monaten in einer Bäckerei.",
- "bilden": "Die Kinder bilden einen großen Kreis.",
- "brauchen": "Ich brauche dringend eine Pause.",
- "buchen": "Wir haben für Samstag einen Tisch gebucht.",
- "buchstabieren": "Können Sie Ihren Namen bitte buchstabieren?",
- "bügeln": "Sie bügelt die Hemden am Sonntagabend.",
- "chatten": "Wir chatten jeden Abend auf WhatsApp.",
- "dauern": "Wie lange dauert der Kurs noch?",
- "diskutieren": "Wir diskutieren gerade über das neue Projekt.",
- "faulenzen": "Am Wochenende faulenze ich einfach auf dem Sofa.",
- "feiern": "Morgen feiern wir meinen Geburtstag.",
- "formulieren": "Kannst du mir helfen, die E-Mail zu formulieren?",
- "fotografieren": "Er fotografiert gern Landschaften.",
- "fragen": "Darf ich dich etwas fragen?",
- "sich freuen": "Ich freue mich sehr auf den Urlaub.",
- "frühstücken": "Am Sonntag frühstücken wir immer zusammen.",
- "führen": "Sie führt das Team seit zwei Jahren.",
+ "achten": "Im Straßenverkehr sollte man auf Fußgänger achten.",
+ "analysieren": "Das Labor analysiert die Wasserproben.",
+ "arbeiten": "Ich arbeite gern im Team.",
+ "bilden": "Wir bilden eine Gruppe von vier Leuten.",
+ "brauchen": "Ich brauche unbedingt ein paar Minuten Ruhe.",
+ "buchen": "Wir buchen den Flug online.",
+ "buchstabieren": "Können Sie Ihren Nachnamen bitte buchstabieren?",
+ "bügeln": "Ich bügle schnell das Hemd für morgen.",
+ "chatten": "Wir chatten oft abends über das Projekt.",
+ "dauern": "Wie lange dauert die Fahrt nach Hamburg?",
+ "diskutieren": "Wir diskutieren gerade über das neue Budget.",
+ "faulenzen": "Am Sonntag will ich einfach nur faulenzen.",
+ "feiern": "Wir feiern morgen Rebeccas Geburtstag.",
+ "formulieren": "Kannst du mir helfen, diesen Satz zu formulieren?",
+ "fotografieren": "Darf ich dich kurz fotografieren?",
+ "fragen": "Darf ich Sie etwas fragen?",
+ "sich freuen": "Ich freue mich schon sehr auf den Urlaub.",
+ "frühstücken": "Wir frühstücken am Wochenende immer zusammen.",
+ "führen": "Sie führt seit zwei Jahren ein kleines Café.",
  "funktionieren": "Der Drucker funktioniert schon wieder nicht.",
- "glauben": "Ich glaube, dass er recht hat.",
- "gratulieren": "Wir gratulieren dir ganz herzlich zum Geburtstag!",
- "grüßen": "Grüß bitte deine Mutter von mir!",
- "holen": "Ich hole die Kinder um drei von der Schule ab.",
+ "glauben": "Ich glaube, du hast recht.",
+ "gratulieren": "Ich gratuliere dir herzlich zur bestandenen Prüfung!",
+ "grüßen": "Grüß bitte deine Familie von mir!",
+ "holen": "Ich hole die Kinder um drei von der Schule.",
  "hören": "Hörst du die Musik von nebenan?",
  "informieren": "Bitte informieren Sie mich, wenn sich etwas ändert.",
- "joggen": "Ich jogge jeden Morgen eine Runde im Park.",
+ "joggen": "Er joggt dreimal pro Woche am Fluss entlang.",
  "kaufen": "Ich kaufe Brot und Milch im Supermarkt.",
  "kochen": "Heute koche ich Gulasch für alle.",
- "kombinieren": "Die Farben kann man gut kombinieren.",
+ "kombinieren": "Diese Farben kann man gut miteinander kombinieren.",
  "kommunizieren": "Im Team kommunizieren wir hauptsächlich per Chat.",
  "konjugieren": "Kannst du das Verb im Präteritum konjugieren?",
  "konstruieren": "Die Ingenieure konstruieren eine neue Brücke.",
@@ -698,23 +710,23 @@ const VERB_EX = {
  "lösen": "Er löst die Aufgabe in fünf Minuten.",
  "machen": "Was machst du am Wochenende?",
  "malen": "Die Kinder malen gern mit Wasserfarben.",
- "markieren": "Markiere bitte die wichtigen Sätze im Text.",
+ "markieren": "Markieren Sie bitte die wichtigen Sätze im Text.",
  "notieren": "Ich notiere mir die Termine im Kalender.",
  "nutzen": "Ich nutze die App jeden Tag.",
  "öffnen": "Kannst du bitte das Fenster öffnen?",
  "ordnen": "Sie ordnet die Unterlagen nach Datum.",
- "präsentieren": "Morgen präsentiere ich unser Projekt.",
+ "präsentieren": "Morgen präsentiere ich unser Projekt im Meeting.",
  "produzieren": "Die Firma produziert Möbel aus Holz.",
  "putzen": "Am Samstag putze ich die Wohnung.",
- "reden": "Wir müssen mal über das Geld reden.",
+ "reden": "Wir müssen mal in Ruhe über das Geld reden.",
  "regnen": "Es regnet schon seit dem Morgen.",
- "reservieren": "Ich habe für zwei Personen einen Tisch reserviert.",
+ "reservieren": "Ich habe einen Tisch für zwei Personen reserviert.",
  "sagen": "Was hat er gesagt?",
  "saugen": "Ich sauge heute den Teppich im Wohnzimmer.",
- "scannen": "Kannst du das Dokument schnell scannen?",
+ "scannen": "Kannst du das Dokument schnell für mich scannen?",
  "schmecken": "Das Essen schmeckt sehr lecker!",
  "schneien": "Es schneit schon den ganzen Tag.",
- "spazieren": "Nach dem Essen gehen wir spazieren.",
+ "spazieren": "Wir spazieren durch den Stadtpark.",
  "spielen": "Die Kinder spielen draußen im Hof.",
  "spülen": "Ich spüle das Geschirr nach dem Essen.",
 "starten": "Der Motor startet nicht, kannst du mal schauen?",
@@ -723,7 +735,7 @@ const VERB_EX = {
 "stören": "Entschuldigung, störe ich dich gerade?",
 "streiken": "Morgen streiken die Busfahrer in der Stadt.",
 "studieren": "Meine Schwester studiert Medizin in Berlin.",
-"suchen": "Ich suche seit einer Stunde meinen Schlüssel.",
+"suchen": "Ich suche schon seit einer Stunde meinen Schlüssel.",
 "surfen": "Ich surfe abends gern im Internet.",
 "tanzen": "Am Samstag tanzen wir bis tief in die Nacht.",
 "tauschen": "Kannst du mit mir die Plätze tauschen?",
@@ -741,7 +753,7 @@ const VERB_EX = {
 "ausdrucken": "Kannst du mir den Vertrag bitte ausdrucken?",
 "durchführen": "Wir führen morgen einen Test im Labor durch.",
 "einkaufen": "Ich kaufe heute im Supermarkt ein.",
-"einpacken": "Hast du an die Handtücher eingepackt?",
+"einpacken": "Hast du die Handtücher eingepackt?",
 "nachfragen": "Ich frage noch mal nach, was genau gemeint war.",
 "umformen": "Man kann den Satz ins Passiv umformen.",
 "umtauschen": "Kann ich die Hose noch umtauschen?",
@@ -750,7 +762,7 @@ const VERB_EX = {
 "zuordnen": "Ordnen Sie bitte jedem Bild das passende Wort zu.",
 "beantworten": "Ich beantworte deine Frage gern später.",
 "bedienen": "Wie bedient man diese Kaffeemaschine?",
-"belegen": "Ich belege im Herbst einen Kurs über Kunst.",
+"belegen": "Im Herbst belege ich einen Kurs über Kunst.",
 "bemalen": "Die Kinder bemalen die Wand im Flur.",
 "berichten": "Er berichtet heute über den Unfall.",
 "bestellen": "Wir bestellen eine Pizza für alle.",
@@ -801,10 +813,10 @@ const VERB_EX = {
 "abschließen": "Hast du die Tür abgeschlossen?",
 "anbieten": "Das Café bietet auch Frühstück an.",
 "anfangen": "Wann fängt der Film an?",
-"ankommen": "Wir kommen gegen acht Uhr am Bahnhof an.",
+"ankommen": "Wir kommen gegen acht am Bahnhof an.",
 "anrufen": "Ich rufe dich heute Abend an.",
 "aufstehen": "Im Winter stehe ich immer sehr früh auf.",
-"ausgehen": "Wir gehen am Samstag zusammen aus.",
+"ausgehen": "Am Samstag gehen wir zusammen aus.",
 "ausleihen": "Kann ich mir das Buch bei dir ausleihen?",
 "aussehen": "Du siehst heute richtig müde aus.",
 "aussprechen": "Wie spricht man dieses Wort richtig aus?",
@@ -821,17 +833,17 @@ const VERB_EX = {
 "wehtun": "Mein Knie tut beim Treppensteigen weh.",
 "beginnen": "Der Unterricht beginnt um halb neun.",
 "bekommen": "Ich bekomme morgen mein Zeugnis.",
-"besitzen": "Er besitzt ein kleines Haus am Land.",
+"besitzen": "Er besitzt ein kleines Haus auf dem Land.",
 "bestehen": "Ich hoffe, dass ich die Prüfung bestehe.",
 "unternehmen": "Was unternehmt ihr am Wochenende?",
-"unterstreichen": "Unterstreiche bitte die wichtigsten Wörter.",
+"unterstreichen": "Unterstreich bitte die wichtigsten Wörter.",
 "verbinden": "Können Sie mich bitte mit der Abteilung verbinden?",
 "verschieben": "Wir verschieben das Treffen auf nächste Woche.",
 "verstehen": "Ich verstehe dich nicht ganz.",
 "bringen": "Bringst du bitte das Brot mit?",
 "senden": "Ich sende dir die Unterlagen per E-Mail.",
-"mitbringen": "Bringst du bitte deinen Pass mit?",
-"mithaben": "Hast du zufällig Kleingeld dabei?",
+"mitbringen": "Bring bitte deinen Pass mit.",
+"mithaben": "Hast du deinen Ausweis mit?",
 "nachdenken": "Ich denke noch über dein Angebot nach.",
 "backen": "Am Sonntag backe ich einen Apfelkuchen.",
 "braten": "Ich brate das Fleisch in der Pfanne.",
@@ -845,7 +857,7 @@ const VERB_EX = {
 "sinken": "Die Temperaturen sinken am Abend deutlich.",
 "steigen": "Die Preise steigen schon wieder.",
 "sterben": "Der alte Baum im Garten ist leider gestorben.",
-"streichen": "Wir streichen das Kinderzimmer in Gelb.",
+"streichen": "Wir streichen das Kinderzimmer gelb.",
 "sich streiten": "Die beiden streiten sich ständig über Kleinigkeiten.",
 "treffen": "Wir treffen uns morgen um drei im Café.",
 "wachsen": "Die Kinder wachsen unglaublich schnell.",
@@ -862,7 +874,7 @@ const VERB_EX = {
 "aufgeben": "Ich gebe nicht auf, auch wenn es schwer ist.",
 "aufleben lassen": "Sie lassen die alte Tradition wieder aufleben.",
 "aufnehmen": "Die Schule nimmt dieses Jahr zwanzig neue Schüler auf.",
-"ausgeben": "Ich gebe am Wochenende viel Geld für Essen aus.",
+"ausgeben": "Am Wochenende gebe ich viel Geld für Essen aus.",
 "bereitstehen": "Das Taxi steht schon vor dem Haus bereit.",
 "durchgeben": "Bitte geben Sie die Ergebnisse telefonisch durch.",
 "sich einschreiben": "Ich schreibe mich nächste Woche an der Uni ein.",
@@ -914,7 +926,7 @@ const VERB_EX = {
 "sich interessieren": "Ich interessiere mich sehr für Geschichte.",
 "kalkulieren": "Kannst du die Kosten für den Umzug kalkulieren?",
 "kleben": "Kleb das Plakat bitte mit Klebeband an die Tür.",
-"klettern": "Die Kinder klettern gern auf den Spielplatz-Baum.",
+"klettern": "Die Kinder klettern gern auf den Baum im Park.",
 "sich konzentrieren": "Ich kann mich heute schlecht konzentrieren.",
 "koordinieren": "Sie koordiniert die Arbeit von fünf Teams.",
 "kopieren": "Kannst du mir die Unterlagen kopieren?",
@@ -928,7 +940,7 @@ const VERB_EX = {
 "organisieren": "Wer organisiert die Party am Samstag?",
 "passen": "Die Jacke passt mir perfekt.",
 "passieren": "Was ist gestern eigentlich passiert?",
-"pflanzen": "Wir pflanzen im Frühling neue Tomaten im Garten.",
+"pflanzen": "Wir pflanzen im Frühling Tomaten im Garten.",
 "pflücken": "Die Kinder pflücken Erdbeeren auf dem Feld.",
 "planen": "Wir planen den Urlaub schon seit Monaten.",
 "posten": "Er postet jeden Tag ein Foto auf Instagram.",
@@ -946,7 +958,7 @@ const VERB_EX = {
 "schauen": "Schau mal, wer da kommt!",
 "schenken": "Was schenkst du deiner Mutter zum Geburtstag?",
 "schicken": "Ich schicke dir gleich die Adresse per WhatsApp.",
-"segeln": "Im Urlaub haben wir zwei Tage lang gesegelt.",
+"segeln": "Im Urlaub sind wir zwei Tage lang gesegelt.",
 "sich setzen": "Setz dich doch bitte, das Essen ist gleich fertig.",
 "sich sonnen": "Am Strand sonnen wir uns den ganzen Nachmittag.",
 "sortieren": "Sortier die Wäsche bitte nach Farben.",
@@ -955,7 +967,7 @@ const VERB_EX = {
 "stärken": "Der Spaziergang stärkt das Immunsystem.",
 "stellen": "Stell die Vase bitte auf den Tisch.",
 "steuern": "Sie steuert das Boot ganz ruhig durch den Hafen.",
-"tauchen": "Im Urlaub haben wir im Meer getaucht.",
+"tauchen": "Im Urlaub sind wir im Meer getaucht.",
 "trainieren": "Ich trainiere dreimal pro Woche im Fitnessstudio.",
 "transportieren": "Die Lkw transportieren die Waren nach Hamburg.",
 "wählen": "Wir wählen heute einen neuen Vorsitzenden.",
@@ -973,7 +985,7 @@ const VERB_EX = {
 "ausrichten": "Kannst du ihm bitte etwas von mir ausrichten?",
 "austauschen": "Wir tauschen unsere Erfahrungen im Team aus.",
 "ausüben": "Er übt seinen Beruf schon seit zwanzig Jahren aus.",
-"auswählen": "Wähl bitte ein Gericht aus der Karte aus.",
+"auswählen": "Wähl bitte ein Gericht von der Karte aus.",
 "einstellen": "Die Firma stellt zwei neue Mitarbeiter ein.",
 "fertigstellen": "Wir stellen das Haus bis Ende des Jahres fertig.",
 "herstellen": "Die Fabrik stellt Autoteile her.",
@@ -1027,9 +1039,9 @@ const VERB_EX = {
 "denken": "Ich denke oft an unsere gemeinsame Zeit.",
 "kennen": "Kennst du den neuen Kollegen schon?",
 "nennen": "Nennen Sie bitte Ihren Namen und Ihr Geburtsdatum.",
-"wenden": "Bitte wenden Sie sich an die Rezeption.",
+"wenden": "Bitte wenden Sie das Blatt.",
 "anwenden": "Wende die Regel auf die neuen Beispiele an.",
-"zurückhaben": "Hast du mein Buch schon zurückbekommen?",
+"zurückhaben": "Ich möchte mein Buch zurückhaben.",
 "erkennen": "Ich erkenne dich kaum wieder mit der neuen Frisur!",
 "ernennen": "Der Vorstand ernennt eine neue Leiterin.",
 "verbringen": "Wir verbringen den Sommer am Meer.",
@@ -1043,12 +1055,11 @@ const VERB_EX = {
 "abschneiden": "Wie hat deine Klasse bei der Prüfung abgeschnitten?",
 "ansprechen": "Ich spreche den Chef nach der Besprechung an.",
 "aufwachsen": "Ich bin auf dem Land aufgewachsen.",
-"ausfallen": "Der Unterricht fällt morgen wegen der Krankheit aus.",
+"ausfallen": "Der Unterricht fällt morgen wegen Krankheit aus.",
 "ausladen": "Wir laden die Kisten aus dem Auto aus.",
 "beitragen": "Jeder kann zum Umweltschutz beitragen.",
 "bekannt geben": "Der Verein gibt das Ergebnis heute bekannt.",
 "einbeziehen": "Bitte bezieh die Kollegen in die Planung ein.",
-"einschreiben": "Ich schreibe mich für den Sprachkurs ein.",
 "eintragen": "Trag bitte deinen Namen in die Liste ein.",
 "hervorheben": "Der Chef hebt meine Arbeit in der Besprechung hervor.",
 "loslassen": "Lass den Hund bitte nicht los, bevor ich das sage.",
@@ -1114,7 +1125,7 @@ const VERB_EX = {
 "nicken": "Er nickt zustimmend mit dem Kopf.",
 "orientieren": "Ich orientiere mich am Stadtplan.",
 "packen": "Ich packe meinen Koffer für den Urlaub.",
-"pfeffern": "Pfeffer bitte die Suppe nicht zu stark.",
+"pfeffern": "Würz die Suppe bitte nicht zu stark.",
 "pflegen": "Sie pflegt ihre Eltern jeden Tag.",
 "platzen": "Der Ballon ist laut geplatzt.",
 "prägen": "Die Kindheit hat ihn stark geprägt.",
@@ -1157,7 +1168,7 @@ const VERB_EX = {
 "einatmen": "Tief einatmen und langsam ausatmen.",
 "einführen": "Die Firma führt eine neue Software ein.",
 "einläuten": "Die Glocken läuten den Sonntag ein.",
-"einprägen": "Ich prägte mir die Telefonnummer gut ein.",
+"einprägen": "Ich habe mir die Telefonnummer gut eingeprägt.",
 "einreichen": "Reichen Sie die Unterlagen bis Freitag ein.",
 "einrichten": "Ich richte mir ein kleines Büro zu Hause ein.",
 "einsetzen": "Die Firma setzt neue Technik ein.",
@@ -1299,7 +1310,7 @@ const VERB_EX = {
 "unterschreiben": "Hast du den Brief schon unterschrieben?",
 "unterweisen": "Der Meister unterweist die Lehrlinge in der Werkstatt.",
 "verbergen": "Er versucht, seine Nervosität zu verbergen.",
-"verfahren": "Wir verfahren uns leider im Stadtzentrum.",
+"verfahren": "Wir haben uns im Stadtzentrum leider verfahren.",
 "vergelten": "Ich werde dir deine Hilfe eines Tages vergelten.",
 "verleihen": "Die Bibliothek verleiht die Bücher für vier Wochen.",
 "appellieren": "Der Verein appelliert an alle Mitglieder.",
@@ -1370,7 +1381,7 @@ const VERB_EX = {
 "trauen": "Ich traue mich nicht, ins Wasser zu springen.",
 "trösten": "Die Mutter tröstet das weinende Kind.",
 "üben": "Ich übe jeden Tag zehn Minuten Aussprache.",
-"urteilen": "Richte nicht über andere, bevor du sie kennst.",
+"urteilen": "Urteile nicht über andere, bevor du sie kennst.",
 "wünschen": "Ich wünsche dir einen schönen Tag!",
 "würfeln": "Wir würfeln, wer zuerst anfangen darf.",
 "zertifizieren": "Die Schule ist als Sprachschule zertifiziert.",
@@ -1405,7 +1416,6 @@ const VERB_EX = {
 "herausfordern": "Die neue Aufgabe fordert mich sehr heraus.",
 "herausholen": "Wir holen das Beste aus dem Projekt heraus.",
 "herausstellen": "Es stellt sich heraus, dass er recht hatte.",
-"herumpassieren": "Der Bus ist um die Ecke passiert.",
 "mitarbeiten": "Ich arbeite im Projekt aktiv mit.",
 "mitbestimmen": "Die Schüler dürfen bei der Planung mitbestimmen.",
 "mitteilen": "Ich teile dir das Ergebnis morgen mit.",
@@ -1508,68 +1518,79 @@ const VERB_EX = {
 "vorbereiten": "Ich bereite das Essen für heute Abend vor.",
 "bewerben": "Ich bewerbe mich auf eine Stelle im Krankenhaus.",
 "unterhalten": "Wir unterhalten uns gern über Musik.",
+  "antworten": "Kannst du mir bitte auf meine Nachricht antworten?",
+  "sich kümmern": "Wer kümmert sich um die Kinder, wenn du arbeitest?",
+  "sich wundern": "Ich habe mich über seine Antwort gewundert.",
+  "sich einsetzen": "Sie setzt sich seit Jahren für die Rechte der Kinder ein.",
+  "sich beziehen": "Mein Brief bezieht sich auf Ihre Anfrage vom Mai.",
+  "protestieren": "Die Mitarbeiter protestieren gegen die neuen Regeln.",
+  "sich verlassen": "Auf dich kann man sich immer verlassen.",
+  "sich verstehen": "Ich verstehe mich mit meinen Nachbarn sehr gut.",
+  "sich fürchten": "Das Kind fürchtet sich vor dem großen Hund.",
+  "sich schämen": "Er schämt sich für seine unhöflichen Worte.",
+  "rechnen": "Wir rechnen mit besserem Wetter am Wochenende.",
 };
 
 /* Переклади прикладів українською (для кнопки «Перекласти») */
 const VERB_EX_UA = {
-"achten": "Взимку я особливо дбаю про своє здоров'я.",
-"analysieren": "Лікар аналізує зразок крові.",
-"arbeiten": "Я вже три місяці працюю в пекарні.",
-"bilden": "Діти утворюють велике коло.",
-"brauchen": "Мені терміново потрібна перерва.",
-"buchen": "Ми замовили столик на суботу.",
-"buchstabieren": "Не могли б ви, будь ласка, продиктувати ваше ім'я по літерах?",
-"bügeln": "Вона прасує сорочки щонеділі ввечері.",
-"chatten": "Ми щовечора переписуємося в WhatsApp.",
-"dauern": "Скільки ще триватиме курс?",
-"diskutieren": "Зараз ми обговорюємо новий проєкт.",
-"faulenzen": "У вихідні я просто ледарюю на дивані.",
-"feiern": "Завтра ми святкуємо мій день народження.",
-"formulieren": "Можеш допомогти мені сформулювати лист?",
-"fotografieren": "Він любить фотографувати пейзажі.",
-"fragen": "Можна я тебе про щось запитаю?",
-"sich freuen": "Я дуже радію відпустці.",
-"frühstücken": "У неділю ми завжди снідаємо разом.",
-"führen": "Вона вже два роки керує командою.",
+"achten": "В дорожньому русі слід звертати увагу на пішоходів.",
+"analysieren": "Лабораторія аналізує проби води.",
+"arbeiten": "Я люблю працювати в команді.",
+"bilden": "Ми утворюємо групу з чотирьох людей.",
+"brauchen": "Мені конче потрібно кілька хвилин тиші.",
+"buchen": "Ми бронюємо квиток онлайн.",
+"buchstabieren": "Не могли б ви продиктувати ваше прізвище по літерах?",
+"bügeln": "Я швидко випрасую сорочку на завтра.",
+"chatten": "Ми часто переписуємося ввечері щодо проєкту.",
+"dauern": "Скільки триває поїздка до Гамбурга?",
+"diskutieren": "Ми зараз обговорюємо новий бюджет.",
+"faulenzen": "У неділю я просто хочу байдикувати.",
+"feiern": "Завтра ми святкуємо день народження Ребекки.",
+"formulieren": "Можеш допомогти мені сформулювати це речення?",
+"fotografieren": "Можна я тебе коротко сфотографую?",
+"fragen": "Можна я вас про щось запитаю?",
+"sich freuen": "Я вже дуже чекаю на відпустку.",
+"frühstücken": "На вихідних ми завжди снідаємо разом.",
+"führen": "Вона вже два роки веде невелике кафе.",
 "funktionieren": "Принтер знову не працює.",
-"glauben": "Думаю, він правий.",
-"gratulieren": "Ми щиро вітаємо тебе з днем народження!",
-"grüßen": "Передай, будь ласка, привіт мамі!",
+"glauben": "Я думаю, ти правий.",
+"gratulieren": "Щиро вітаю тебе зі складеним іспитом!",
+"grüßen": "Передай привіт своїй родині!",
 "holen": "Я забираю дітей зі школи о третій.",
 "hören": "Ти чуєш музику від сусідів?",
 "informieren": "Будь ласка, повідомте мене, якщо щось зміниться.",
-"joggen": "Щоранку я пробігаю коло в парку.",
+"joggen": "Він бігає тричі на тиждень уздовж річки.",
 "kaufen": "Я купую хліб і молоко в супермаркеті.",
-"kochen": "Сьогодні готую гуляш для всіх.",
-"kombinieren": "Кольори можна добре поєднувати.",
-"kommunizieren": "У команді ми спілкуємося переважно через чат.",
+"kochen": "Сьогодні я готую гуляш для всіх.",
+"kombinieren": "Ці кольори добре поєднуються між собою.",
+"kommunizieren": "У команді ми спілкуємося переважно в чаті.",
 "konjugieren": "Можеш відмінити це дієслово в Präteritum?",
 "konstruieren": "Інженери конструюють новий міст.",
-"kontrollieren": "Вчитель перевіряє домашні завдання.",
+"kontrollieren": "Учитель перевіряє домашні завдання.",
 "kosten": "Скільки коштує квиток?",
 "landen": "Літак приземляється вчасно, о 18:00.",
 "leben": "Я живу у Франкфурті з 2024 року.",
 "lernen": "Я щодня вчу німецьку по годині.",
 "lösen": "Він розв'язує завдання за п'ять хвилин.",
 "machen": "Що ти робиш на вихідних?",
-"malen": "Діти люблять малювати акварелі.",
-"markieren": "Будь ласка, позначте важливі речення в тексті.",
+"malen": "Діти люблять малювати акварельними фарбами.",
+"markieren": "Позначте, будь ласка, важливі речення в тексті.",
 "notieren": "Я записую свої зустрічі в календар.",
-"nutzen": "Я користуюся цим застосунком щодня.",
+"nutzen": "Я користуюся застосунком щодня.",
 "öffnen": "Можеш, будь ласка, відчинити вікно?",
 "ordnen": "Вона впорядковує документи за датою.",
-"präsentieren": "Завтра я презентую наш проєкт.",
-"produzieren": "Фабрика виробляє меблі з дерева.",
+"präsentieren": "Завтра я презентую наш проєкт на нараді.",
+"produzieren": "Фірма виробляє меблі з деревини.",
 "putzen": "У суботу я прибираю квартиру.",
-"reden": "Нам треба колись поговорити про гроші.",
+"reden": "Нам треба колись спокійно поговорити про гроші.",
 "regnen": "Дощ іде вже з ранку.",
 "reservieren": "Я замовив столик на двох.",
 "sagen": "Що він сказав?",
 "saugen": "Сьогодні я пилососю килим у вітальні.",
-"scannen": "Можеш швидко відсканувати документ?",
+"scannen": "Можеш швидко відсканувати для мене документ?",
 "schmecken": "Їжа дуже смачна!",
 "schneien": "Сніжить уже цілий день.",
-"spazieren": "Після обіду ми йдемо гуляти.",
+"spazieren": "Ми гуляємо по міському парку.",
 "spielen": "Діти граються надворі, на подвір'ї.",
 "spülen": "Я мию посуд після їжі.",
 "starten": "Мотор не заводиться, можеш глянути?",
@@ -1582,7 +1603,7 @@ const VERB_EX_UA = {
 "surfen": "Ввечері я люблю посидіти в інтернеті.",
 "tanzen": "У суботу ми танцюємо до самої ночі.",
 "tauschen": "Можеш помінятися зі мною місцями?",
-"telefonieren": "Я зараз розмовляю по телефону з мамою.",
+"telefonieren": "Я зараз розмовляю телефоном з мамою.",
 "wandern": "Влітку ми з задоволенням ходимо в гори.",
 "wohnen": "Ми живемо в маленькій квартирі вже рік.",
 "zahlen": "Можна я розрахуюся карткою?",
@@ -1594,10 +1615,10 @@ const VERB_EX_UA = {
 "anprobieren": "Можна я швидко приміряю куртку?",
 "aufräumen": "Діти мусять прибрати свою кімнату.",
 "ausdrucken": "Можеш, будь ласка, роздрукувати мені договір?",
-"durchführen": "Завтра ми проводимо в лабораторії тест.",
+"durchführen": "Завтра в лабораторії ми проводимо тест.",
 "einkaufen": "Сьогодні я ходжу в супермаркет.",
 "einpacken": "Ти запакував рушники?",
-"nachfragen": "Перепитаю ще раз, що саме мали на увазі.",
+"nachfragen": "Я ще раз перепитаю, що саме мали на увазі.",
 "umformen": "Речення можна перетворити на пасив.",
 "umtauschen": "Чи можна ще обміняти ці штани?",
 "vorstellen": "Можна я познайомлю тебе зі своїм колегою?",
@@ -1613,8 +1634,8 @@ const VERB_EX_UA = {
 "bezahlen": "Я вже оплатив рахунок.",
 "entwickeln": "Команда розробляє новий застосунок.",
 "ergänzen": "Будь ласка, доповніть бланк своєю адресою.",
-"erwarten": "Завтра я чекаю важливого дзвінка.",
-"übernachten": "Сьогодні ми ночуємо в маленькому готелі.",
+"erwarten": "Завтра я чекаю на важливий дзвінок.",
+"übernachten": "Сьогодні ми ночуємо в невеликому готелі.",
 "übersetzen": "Можеш перекласти мені цей лист німецькою?",
 "unterrichten": "Вона вже десять років викладає математику.",
 "untersuchen": "Лікар оглядає моє горло.",
@@ -1622,7 +1643,7 @@ const VERB_EX_UA = {
 "verfügen": "У квартирі є балкон.",
 "versichern": "Запевняю тебе, що все гаразд.",
 "wiederholen": "Можеш, будь ласка, повторити це ще раз?",
-"bieten": "У готелі гарний сніданок.",
+"bieten": "Готель пропонує гарний сніданок.",
 "bleiben": "Як довго ти будеш у Німеччині?",
 "essen": "Що їмо сьогодні на обід?",
 "fahren": "Щодня я їжджу на роботу на велосипеді.",
@@ -1659,7 +1680,7 @@ const VERB_EX_UA = {
 "ankommen": "Ми прибудемо на вокзал близько восьмої.",
 "anrufen": "Я тобі сьогодні ввечері подзвоню.",
 "aufstehen": "Взимку я завжди встаю дуже рано.",
-"ausgehen": "У суботу ми разом виходимо.",
+"ausgehen": "У суботу ми разом йдемо гуляти.",
 "ausleihen": "Можна я позичу в тебе цю книжку?",
 "aussehen": "Ти сьогодні виглядаєш дуже втомленим.",
 "aussprechen": "Як правильно вимовити це слово?",
@@ -1670,23 +1691,23 @@ const VERB_EX_UA = {
 "herunterladen": "Зараз завантажую собі новий застосунок.",
 "mitnehmen": "Візьми, будь ласка, парасольку!",
 "stattfinden": "Концерт відбувається в парку.",
-"teilnehmen": "Я беру участь у мовному курсі.",
+"teilnehmen": "Я записаний на мовний курс.",
 "umziehen": "Наступного року ми переїжджаємо до Мюнхена.",
-"vorbeikommen": "Заглянеш завтра до мене?",
+"vorbeikommen": "Заглянеш завтра до мене на хвилинку?",
 "wehtun": "Коліно болить, коли я піднімаюся сходами.",
 "beginnen": "Урок починається о пів на дев'яту.",
 "bekommen": "Завтра я отримую свій табель.",
 "besitzen": "Він має невеликий будинок за містом.",
 "bestehen": "Сподіваюся, що я складу іспит.",
 "unternehmen": "Що ви плануєте робити на вихідних?",
-"unterstreichen": "Будь ласка, підкресліть найважливіші слова.",
+"unterstreichen": "Підкресли, будь ласка, найважливіші слова.",
 "verbinden": "Можете з'єднати мене з відділом?",
 "verschieben": "Переносимо зустріч на наступний тиждень.",
 "verstehen": "Я тебе не зовсім розумію.",
 "bringen": "Принеси, будь ласка, хліб.",
 "senden": "Надсилаю тобі документи електронною поштою.",
 "mitbringen": "Візьми, будь ласка, свій паспорт.",
-"mithaben": "Ти випадково не маєш із собою дрібних грошей?",
+"mithaben": "Ти маєш із собою своє посвідчення?",
 "nachdenken": "Я ще думаю над твоєю пропозицією.",
 "backen": "У неділю я печу яблучний пиріг.",
 "braten": "Смажу м'ясо на сковорідці.",
@@ -1769,11 +1790,11 @@ const VERB_EX_UA = {
 "sich interessieren": "Я дуже цікавлюся історією.",
 "kalkulieren": "Можеш порахувати витрати на переїзд?",
 "kleben": "Наклей, будь ласка, плакат скотчем на двері.",
-"klettern": "Діти люблять лазити по дереву на майданчику.",
+"klettern": "Діти люблять лазити по дереву в парку.",
 "sich konzentrieren": "Сьогодні мені погано вдається зосередитися.",
 "koordinieren": "Вона координує роботу п'яти команд.",
 "kopieren": "Можеш скопіювати мені документи?",
-"legen": "Поклади, будь ласка, книжку на стіл.",
+"legen": "Поклади, будь ласка, книжку на письмовий стіл.",
 "loben": "Учитель хвалить учнів за старання.",
 "löschen": "Я випадково видалив увесь файл.",
 "mähen": "У суботу я косю газон.",
@@ -1783,7 +1804,7 @@ const VERB_EX_UA = {
 "organisieren": "Хто організовує вечірку в суботу?",
 "passen": "Куртка мені пасує ідеально.",
 "passieren": "Що вчора взагалі сталося?",
-"pflanzen": "Навесні ми садимо нові помідори на городі.",
+"pflanzen": "Навесні ми садимо помідори на городі.",
 "pflücken": "Діти збирають полуницю на полі.",
 "planen": "Ми вже кілька місяців плануємо відпустку.",
 "posten": "Він щодня викладає фото в Instagram.",
@@ -1805,7 +1826,7 @@ const VERB_EX_UA = {
 "sich setzen": "Сідай, будь ласка, їжа вже майже готова.",
 "sich sonnen": "На пляжі ми лежимо на сонці цілий день.",
 "sortieren": "Розсортуй, будь ласка, білизну за кольором.",
-"sparen": "Ми вже рік заощаджуємо на машину.",
+"sparen": "Ми вже рік відкладаємо на машину.",
 "stammen": "Мій дідусь родом із Польщі.",
 "stärken": "Прогулянка зміцнює імунітет.",
 "stellen": "Постав, будь ласка, вазу на стіл.",
@@ -1838,7 +1859,7 @@ const VERB_EX_UA = {
 "weiterführen": "Наступного року ми продовжимо проєкт.",
 "zuhören": "Послухай мене, будь ласка, хвилинку!",
 "zurückblicken": "Коли я озираюся назад, це був чудовий час.",
-"beachten": "Будь ласка, зверніть увагу на вказівки на табличці.",
+"beachten": "Будь ласка, зверни увагу на вказівки на табличці.",
 "behandeln": "Лікар лікує мою застуду чаєм.",
 "benutzen": "Можна я ненадовго скористаюся твоїм телефоном?",
 "beobachten": "Ми спостерігаємо за птахами в саду.",
@@ -1882,9 +1903,9 @@ const VERB_EX_UA = {
 "denken": "Я часто думаю про наш спільний час.",
 "kennen": "Ти вже знаєш нового колегу?",
 "nennen": "Назвіть, будь ласка, ваше ім'я та дату народження.",
-"wenden": "Будь ласка, звертайтеся до рецепції.",
+"wenden": "Будь ласка, переверніть аркуш.",
 "anwenden": "Застосуй правило до нових прикладів.",
-"zurückhaben": "Ти вже повернув мою книжку?",
+"zurückhaben": "Я хочу мати свою книжку назад.",
 "erkennen": "Я тебе ледве впізнаю з новою зачіскою!",
 "ernennen": "Правління призначає нову керівницю.",
 "verbringen": "Літо ми проводимо на морі.",
@@ -1903,7 +1924,6 @@ const VERB_EX_UA = {
 "beitragen": "Кожен може зробити внесок у захист довкілля.",
 "bekannt geben": "Клуб оголошує результат сьогодні.",
 "einbeziehen": "Будь ласка, залучи колег до планування.",
-"einschreiben": "Я записуюся на мовний курс.",
 "eintragen": "Внеси, будь ласка, своє ім'я в список.",
 "hervorheben": "Шеф відзначає мою роботу на нараді.",
 "loslassen": "Не відпускай собаку, поки я не скажу.",
@@ -2014,7 +2034,7 @@ const VERB_EX_UA = {
 "einläuten": "Дзвони зустрічають неділю.",
 "einprägen": "Я добре запам'ятав номер телефону.",
 "einreichen": "Подайте, будь ласка, документи до п'ятниці.",
-"einrichten": "Я облаштовую собі невеликий кабінет вдома.",
+"einrichten": "Я облаштовую собі невеликий кабінет удома.",
 "einsetzen": "Фірма використовує нову техніку.",
 "nachholen": "Я відпрацюю пропущене заняття в суботу.",
 "umbauen": "Вокзал зараз перебудовують.",
@@ -2042,7 +2062,7 @@ const VERB_EX_UA = {
 "ereignen": "Аварія сталася вранці.",
 "erforschen": "Науковці досліджують глибини океану.",
 "erfüllen": "Він відповідає всім вимогам роботи.",
-"erholen": "На вихідних я відпочиваю біля озера.",
+"erholen": "Я відпочиваю на вихідних біля озера.",
 "erinnern": "Пам'ятаєш нашу першу відпустку?",
 "erledigen": "Я ще швидко зроблю покупки.",
 "ernähren": "Ми вже рік харчуємося здоровіше.",
@@ -2171,7 +2191,7 @@ const VERB_EX_UA = {
 "fordern": "Профспілка вимагає вищих зарплат.",
 "garantieren": "Ми гарантуємо якість нашої продукції.",
 "hindern": "Дощ заважає нам смажити на грилі.",
-"hoffen": "Сподіваюся, завтра погода буде кращою.",
+"hoffen": "Сподіваюся, що завтра погода буде кращою.",
 "identifizieren": "Поліція ідентифікує злочинця за записом камери.",
 "imitieren": "Діти охоче копіюють звірів із зоопарку.",
 "initiieren": "Місто запускає нову програму підтримки.",
@@ -2260,7 +2280,6 @@ const VERB_EX_UA = {
 "herausfordern": "Нове завдання для мене справжній виклик.",
 "herausholen": "Ми витягуємо максимум із проєкту.",
 "herausstellen": "Виявляється, що він мав рацію.",
-"herumpassieren": "Автобус проїхав повз за рогом.",
 "mitarbeiten": "Я активно беру участь у проєкті.",
 "mitbestimmen": "Учні можуть брати участь у плануванні.",
 "mitteilen": "Завтра повідомлю тобі результат.",
@@ -2363,10 +2382,21 @@ const VERB_EX_UA = {
 "vorbereiten": "Я готую вечерю на сьогодні.",
 "bewerben": "Я подаю заявку на посаду в лікарні.",
 "unterhalten": "Ми з задоволенням говоримо про музику.",
+  "antworten": "Можеш, будь ласка, відповісти на моє повідомлення?",
+  "sich kümmern": "Хто піклується про дітей, коли ти працюєш?",
+  "sich wundern": "Я здивувався його відповіді.",
+  "sich einsetzen": "Вона вже багато років відстоює права дітей.",
+  "sich beziehen": "Мій лист стосується вашого запиту від травня.",
+  "protestieren": "Співробітники протестують проти нових правил.",
+  "sich verlassen": "На тебе завжди можна покластися.",
+  "sich verstehen": "Я дуже добре ладнаю з сусідами.",
+  "sich fürchten": "Дитина боїться великої собаки.",
+  "sich schämen": "Йому соромно за свої грубі слова.",
+  "rechnen": "Ми розраховуємо на кращу погоду на вихідних.",
 };
 
 const VERB_DATA = `
-achten|поважати|h|geachtet|achtete|w|n
+achten|поважати; звертати увагу; дотримуватися|h|geachtet|achtete|w|n
 analysieren|аналізувати|h|analysiert|analysierte|w|n
 arbeiten|працювати|h|gearbeitet|arbeitete|w|n
 bilden|формувати|h|gebildet|bildete|w|n
@@ -2381,7 +2411,7 @@ faulenzen|ледарювати|h|gefaulenzt|faulenzte|w|n
 feiern|святкувати|h|gefeiert|feierte|w|n
 formulieren|формулювати|h|formuliert|formulierte|w|n
 fotografieren|фотографувати|h|fotografiert|fotografierte|w|n
-fragen|питати|h|gefragt|fragte|w|n
+fragen|питати; розпитувати (nach + Dat.)|h|gefragt|fragte|w|n
 sich freuen|радіти|h|sich gefreut|freute sich|w|n
 frühstücken|снідати|h|gefrühstückt|frühstückte|w|n
 führen|вести|h|geführt|führte|w|n
@@ -2389,7 +2419,7 @@ funktionieren|працювати (про механізм)|h|funktioniert|funkti
 glauben|вірити|h|geglaubt|glaubte|w|n
 gratulieren|вітати (з днем народження)|h|gratuliert|gratulierte|w|n
 grüßen|вітати (вітатися)|h|gegrüßt|grüßte|w|n
-holen|приносити, забирати|h|geholt|holte|w|n
+holen|приносити; забирати; купити|h|geholt|holte|w|n
 hören|чути, слухати|h|gehört|hörte|w|n
 informieren|інформувати|h|informiert|informierte|w|n
 joggen|бігати (трусцою)|h|gejoggt|joggte|w|n
@@ -2400,7 +2430,7 @@ kommunizieren|спілкуватися|h|kommuniziert|kommunizierte|w|n
 konjugieren|відмінювати (дієслово)|h|konjugiert|konjugierte|w|n
 konstruieren|конструювати|h|konstruiert|konstruierte|w|n
 kontrollieren|контролювати|h|kontrolliert|kontrollierte|w|n
-kosten|коштувати|h|gekostet|kostete|w|n
+kosten|коштувати; куштувати|h|gekostet|kostete|w|n
 landen|приземлятися|s|gelandet|landete|w|n
 leben|жити|h|gelebt|lebte|w|n
 lernen|вчити, навчатися|h|gelernt|lernte|w|n
@@ -2428,7 +2458,7 @@ spielen|грати|h|gespielt|spielte|w|n
 spülen|мити (посуд)|h|gespült|spülte|w|n
 starten|стартувати|h|gestartet|startete|w|n
 staubsaugen|пилососити|h|staubgesaugt|staubsaugte|w|n
-stimmen|бути правдою|h|gestimmt|stimmte|w|n
+stimmen|бути правдою; сходитися|h|gestimmt|stimmte|w|n
 stören|заважати|h|gestört|störte|w|n
 streiken|страйкувати|h|gestreikt|streikte|w|n
 studieren|навчатися (в університеті)|h|studiert|studierte|w|n
@@ -2454,11 +2484,11 @@ einpacken|пакувати|h|eingepackt|packte ein|w|t
 nachfragen|перепитувати, уточнювати|h|nachgefragt|fragte nach|w|t
 umformen|перетворювати|h|umgeformt|formte um|w|t
 umtauschen|обмінювати|h|umgetauscht|tauschte um|w|t
-vorstellen|представляти|h|vorgestellt|stellte vor|w|t
+vorstellen|представляти; уявляти (sich vorstellen)|h|vorgestellt|stellte vor|w|t
 weiterleiten|пересилати|h|weitergeleitet|leitete weiter|w|t
 zuordnen|призначати, відносити до|h|zugeordnet|ordnete zu|w|t
 beantworten|відповідати|h|beantwortet|beantwortete|w|u
-bedienen|обслуговувати|h|bedient|bediente|w|u
+bedienen|обслуговувати; (sich bedienen) частуватися|h|bedient|bediente|w|u
 belegen|займати, записуватися|h|belegt|belegte|w|u
 bemalen|розписувати|h|bemalt|bemalte|w|u
 berichten|розповідати|h|berichtet|berichtete|w|u
@@ -2476,31 +2506,31 @@ vereinbaren|домовлятися|h|vereinbart|vereinbarte|w|u
 verfügen|мати (у розпорядженні)|h|verfügt|verfügte|w|u
 versichern|страхувати, запевняти|h|versichert|versicherte|w|u
 wiederholen|повторювати|h|wiederholt|wiederholte|w|u
-bieten|пропонувати|h|geboten|bot|s|n
-bleiben|залишатися|s|geblieben|blieb|s|n
+bieten|пропонувати; мати (щось для когось)|h|geboten|bot|s|n
+bleiben|залишатися; бути (тривати)|s|geblieben|blieb|s|n
 essen|їсти|h|gegessen|aß|s|n
-fahren|їхати|s|gefahren|fuhr|s|n
-finden|знаходити|h|gefunden|fand|s|n
+fahren|їхати; везти, возити|s|gefahren|fuhr|s|n
+finden|знаходити; вважати (думати)|h|gefunden|fand|s|n
 fliegen|летіти|s|geflogen|flog|s|n
 geben|давати|h|gegeben|gab|s|n
-gehen|йти|s|gegangen|ging|s|n
-halten|тримати, зупинятися|h|gehalten|hielt|s|n
+gehen|йти; ходити; (про справи) ішлося (es geht um); працювати (механізм)|s|gegangen|ging|s|n
+halten|тримати; зупинятися; вважати (halten von)|h|gehalten|hielt|s|n
 heißen|називатися|h|geheißen|hieß|s|n
 helfen|допомагати|h|geholfen|half|s|n
 klingen|звучати|h|geklungen|klang|s|n
-kommen|приходити|s|gekommen|kam|s|n
-laufen|бігти, ходити|s|gelaufen|lief|s|n
+kommen|приходити; походити з (aus + Dat.)|s|gekommen|kam|s|n
+laufen|бігти, ходити пішки; працювати (механізм)|s|gelaufen|lief|s|n
 lesen|читати|h|gelesen|las|s|n
-liegen|лежати|h|gelegen|lag|s|n
-nehmen|брати|h|genommen|nahm|s|n
+liegen|лежати; бути розташованим|h|gelegen|lag|s|n
+nehmen|брати; приймати (ліки)|h|genommen|nahm|s|n
 scheinen|світити, здаватися|h|geschienen|schien|s|n
 schlafen|спати|h|geschlafen|schlief|s|n
-schreiben|писати|h|geschrieben|schrieb|s|n
+schreiben|писати; записувати|h|geschrieben|schrieb|s|n
 schwimmen|плавати|h|geschwommen|schwamm|s|n
-sehen|бачити|h|gesehen|sah|s|n
-sitzen|сидіти|h|gesessen|saß|s|n
+sehen|бачити; дивитися|h|gesehen|sah|s|n
+sitzen|сидіти; сидіти (про одяг, добре лягати)|h|gesessen|saß|s|n
 sprechen|говорити|h|gesprochen|sprach|s|n
-stehen|стояти|h|gestanden|stand|s|n
+stehen|стояти; личити, пасувати (до одягу)|h|gestanden|stand|s|n
 tragen|носити|h|getragen|trug|s|n
 treiben|займатися, гнати|h|getrieben|trieb|s|n
 trinken|пити|h|getrunken|trank|s|n
@@ -2510,15 +2540,15 @@ abheben|знімати (гроші)|h|abgehoben|hob ab|s|t
 abschließen|замикати|h|abgeschlossen|schloss ab|s|t
 anbieten|пропонувати|h|angeboten|bot an|s|t
 anfangen|починати|h|angefangen|fing an|s|t
-ankommen|прибувати|s|angekommen|kam an|s|t
+ankommen|прибувати; залежати (auf + Akk.)|s|angekommen|kam an|s|t
 anrufen|телефонувати|h|angerufen|rief an|s|t
 aufstehen|вставати|s|aufgestanden|stand auf|s|t
-ausgehen|виходити (з дому, гуляти)|s|ausgegangen|ging aus|s|t
+ausgehen|виходити (гуляти); закінчуватися (про запаси)|s|ausgegangen|ging aus|s|t
 ausleihen|позичати, брати напрокат|h|ausgeliehen|lieh aus|s|t
 aussehen|виглядати|h|ausgesehen|sah aus|s|t
 aussprechen|вимовляти|h|ausgesprochen|sprach aus|s|t
 aussteigen|виходити (з транспорту)|s|ausgestiegen|stieg aus|s|t
-einladen|запрошувати|h|eingeladen|lud ein|s|t
+einladen|запрошувати; навантажувати|h|eingeladen|lud ein|s|t
 einziehen|в'їжджати|s|eingezogen|zog ein|s|t
 fernsehen|дивитися телевізор|h|ferngesehen|sah fern|s|t
 herunterladen|завантажувати|h|heruntergeladen|lud herunter|s|t
@@ -2527,14 +2557,14 @@ stattfinden|відбуватися|h|stattgefunden|fand statt|s|t
 teilnehmen|брати участь|h|teilgenommen|nahm teil|s|t
 umziehen|переїжджати|s|umgezogen|zog um|s|t
 vorbeikommen|заходити (у гості)|s|vorbeigekommen|kam vorbei|s|t
-wehtun|боліти|h|wehgetan|tat weh|s|t
+wehtun|боліти; завдавати болю|h|wehgetan|tat weh|s|t
 beginnen|починати|h|begonnen|begann|s|u
 bekommen|отримувати|h|bekommen|bekam|s|u
 besitzen|володіти|h|besessen|besaß|s|u
-bestehen|складати (іспит)|h|bestanden|bestand|s|u
+bestehen|складати (іспит); наполягати (auf + Dat.); складатися (aus + Dat.)|h|bestanden|bestand|s|u
 unternehmen|робити, підприємство|h|unternommen|unternahm|s|u
 unterstreichen|підкреслювати|h|unterstrichen|unterstrich|s|u
-verbinden|з'єднувати|h|verbunden|verband|s|u
+verbinden|з'єднувати; перев'язувати (рану)|h|verbunden|verband|s|u
 verschieben|переносити|h|verschoben|verschob|s|u
 verstehen|розуміти|h|verstanden|verstand|s|u
 `.trim().split("\n").map(l => l.trim().split("|").map(x => x.trim()));
@@ -2733,6 +2763,23 @@ const FIXED_PREPS = {
   "zählen": "auf + Akk.",
   "übersetzen": "aus + Dat. / in + Akk.",
   "überzeugen": "jdn. von + Dat.",
+  "antworten": "auf + Akk.",
+  "sich kümmern": "um + Akk.",
+  "sich wundern": "über + Akk.",
+  "sich einsetzen": "für + Akk.",
+  "sich beziehen": "auf + Akk.",
+  "protestieren": "gegen + Akk.",
+  "sich verlassen": "auf + Akk.",
+  "sich verstehen": "mit + Dat.",
+  "sich fürchten": "vor + Dat.",
+  "sich schämen": "für + Akk.",
+  "rechnen": "mit + Dat.",
+  "glauben": "an + Akk.",
+  "sich verlieben": "in + Akk.",
+  "richten": "sich: nach + Dat.",
+  "wenden": "sich: an + Akk.",
+  "dienen": "als + Nom. / zu + Dat.",
+  "gelten": "als + Nom. / für + Akk.",
 };
 
 function verbItem(mode, v){
@@ -2778,47 +2825,47 @@ senden|надсилати|h|gesandt|sandte|m|n
 mitbringen|приносити з собою|h|mitgebracht|brachte mit|m|t
 mithaben|мати з собою|h|mitgehabt|hatte mit|m|t
 nachdenken|думати, розмірковувати|h|nachgedacht|dachte nach|m|t
-backen|пекти|h|gebacken|backte|s|n
-bieten|пропонувати|h|geboten|bot|s|n
-bleiben|залишатися|s|geblieben|blieb|s|n
+backen|пекти|h|gebacken|backte|m|n
+bieten|пропонувати; мати (щось для когось)|h|geboten|bot|s|n
+bleiben|залишатися; бути (тривати)|s|geblieben|blieb|s|n
 braten|смажити|h|gebraten|briet|s|n
 essen|їсти|h|gegessen|aß|s|n
-fahren|їхати|s|gefahren|fuhr|s|n
-finden|знаходити|h|gefunden|fand|s|n
+fahren|їхати; везти, возити|s|gefahren|fuhr|s|n
+finden|знаходити; вважати (думати)|h|gefunden|fand|s|n
 fliegen|летіти|s|geflogen|flog|s|n
 geben|давати|h|gegeben|gab|s|n
-gehen|йти|s|gegangen|ging|s|n
-gelten|діяти, вважатися|h|gegolten|galt|s|n
-halten|тримати|h|gehalten|hielt|s|n
+gehen|йти; ходити; (про справи) ішлося (es geht um); працювати (механізм)|s|gegangen|ging|s|n
+gelten|діяти; вважатися; стосуватися (für + Akk.)|h|gegolten|galt|s|n
+halten|тримати; зупинятися; вважати (halten von)|h|gehalten|hielt|s|n
 hängen|висіти, вішати|h|gehangen|hing|s|n
 heißen|називатися|h|geheißen|hieß|s|n
 helfen|допомагати|h|geholfen|half|s|n
 klingen|звучати|h|geklungen|klang|s|n
-kommen|приходити|s|gekommen|kam|s|n
-lassen|залишати, дозволяти|h|gelassen|ließ|s|n
-laufen|бігти|s|gelaufen|lief|s|n
+kommen|приходити; походити з (aus + Dat.)|s|gekommen|kam|s|n
+lassen|залишати; дозволяти; кидати|h|gelassen|ließ|s|n
+laufen|бігти, ходити пішки; працювати (механізм)|s|gelaufen|lief|s|n
 leihen|позичати|h|geliehen|lieh|s|n
 lesen|читати|h|gelesen|las|s|n
-liegen|лежати|h|gelegen|lag|s|n
-nehmen|брати|h|genommen|nahm|s|n
+liegen|лежати; бути розташованим|h|gelegen|lag|s|n
+nehmen|брати; приймати (ліки)|h|genommen|nahm|s|n
 scheiden|розлучати, розділяти|h|geschieden|schied|s|n
 scheinen|світити|h|geschienen|schien|s|n
 schlafen|спати|h|geschlafen|schlief|s|n
-schließen|зачиняти|h|geschlossen|schloss|s|n
+schließen|зачиняти; робити висновок (aus + Dat.)|h|geschlossen|schloss|s|n
 schneiden|різати|h|geschnitten|schnitt|s|n
-schreiben|писати|h|geschrieben|schrieb|s|n
+schreiben|писати; записувати|h|geschrieben|schrieb|s|n
 schwimmen|плавати|h|geschwommen|schwamm|s|n
-sehen|бачити|h|gesehen|sah|s|n
+sehen|бачити; дивитися|h|gesehen|sah|s|n
 sinken|тонути, опускатися|s|gesunken|sank|s|n
-sitzen|сидіти|h|gesessen|saß|s|n
+sitzen|сидіти; сидіти (про одяг, добре лягати)|h|gesessen|saß|s|n
 sprechen|говорити|h|gesprochen|sprach|s|n
-stehen|стояти|h|gestanden|stand|s|n
+stehen|стояти; личити, пасувати (до одягу)|h|gestanden|stand|s|n
 steigen|підійматися|s|gestiegen|stieg|s|n
 sterben|помирати|s|gestorben|starb|s|n
-streichen|мазати, викреслювати|h|gestrichen|strich|s|n
+streichen|фарбувати; викреслювати|h|gestrichen|strich|s|n
 sich streiten|сперечатися|h|sich gestritten|stritt sich|s|n
 tragen|носити|h|getragen|trug|s|n
-treffen|зустрічати|h|getroffen|traf|s|n
+treffen|зустрічати; зустрічатися; влучати|h|getroffen|traf|s|n
 treiben|займатися, гнати|h|getrieben|trieb|s|n
 trinken|пити|h|getrunken|trank|s|n
 tun|робити|h|getan|tat|s|n
@@ -2833,26 +2880,26 @@ abschließen|замикати|h|abgeschlossen|schloss ab|s|t
 anbieten|пропонувати|h|angeboten|bot an|s|t
 anbraten|підсмажувати|h|angebraten|briet an|s|t
 anfangen|починати|h|angefangen|fing an|s|t
-anhalten|зупиняти|h|angehalten|hielt an|s|t
-ankommen|прибувати|s|angekommen|kam an|s|t
+anhalten|зупиняти; зупинятися|h|angehalten|hielt an|s|t
+ankommen|прибувати; залежати (auf + Akk.)|s|angekommen|kam an|s|t
 anrufen|телефонувати|h|angerufen|rief an|s|t
 anschließen|підключати|h|angeschlossen|schloss an|s|t
 anschneiden|порушувати (тему)|h|angeschnitten|schnitt an|s|t
 ansteigen|зростати|s|angestiegen|stieg an|s|t
-anziehen|одягати|h|angezogen|zog an|s|t
+anziehen|одягати; притягувати|h|angezogen|zog an|s|t
 aufgeben|здаватися, здавати|h|aufgegeben|gab auf|s|t
 aufleben lassen|відроджувати|h|aufleben lassen|ließ aufleben|s|t
-aufnehmen|приймати|h|aufgenommen|nahm auf|s|t
+aufnehmen|приймати; записувати; прийняти (на роботу)|h|aufgenommen|nahm auf|s|t
 aufstehen|вставати|s|aufgestanden|stand auf|s|t
 ausgeben|витрачати|h|ausgegeben|gab aus|s|t
-ausgehen|виходити|s|ausgegangen|ging aus|s|t
+ausgehen|виходити (гуляти); закінчуватися (про запаси)|s|ausgegangen|ging aus|s|t
 ausleihen|позичати|h|ausgeliehen|lieh aus|s|t
 aussehen|виглядати|h|ausgesehen|sah aus|s|t
 aussprechen|вимовляти|h|ausgesprochen|sprach aus|s|t
 aussteigen|виходити (з транспорту)|s|ausgestiegen|stieg aus|s|t
 bereitstehen|бути напоготові|h|bereitgestanden|stand bereit|s|t
 durchgeben|передавати|h|durchgegeben|gab durch|s|t
-einladen|запрошувати|h|eingeladen|lud ein|s|t
+einladen|запрошувати; навантажувати|h|eingeladen|lud ein|s|t
 sich einschreiben|записуватися|h|sich eingeschrieben|schrieb sich ein|s|t
 einsteigen|сідати|s|eingestiegen|stieg ein|s|t
 einziehen|в'їжджати|s|eingezogen|zog ein|s|t
@@ -2865,11 +2912,11 @@ stattfinden|відбуватися|h|stattgefunden|fand statt|s|t
 teilnehmen|брати участь|h|teilgenommen|nahm teil|s|t
 umziehen|переїжджати|s|umgezogen|zog um|s|t
 vorschlagen|пропонувати|h|vorgeschlagen|schlug vor|s|t
-wehtun|боліти|h|wehgetan|tat weh|s|t
+wehtun|боліти; завдавати болю|h|wehgetan|tat weh|s|t
 zunehmen|набирати (вагу)|h|zugenommen|nahm zu|s|t
 zurückbekommen|отримувати назад|h|zurückbekommen|bekam zurück|s|t
 zurückrufen|передзвонювати|h|zurückgerufen|rief zurück|s|t
-zusehen|дивитися|h|zugesehen|sah zu|s|t
+zusehen|дивитися (на); стежити|h|zugesehen|sah zu|s|t
 sich befinden|знаходитися|h|sich befunden|befand sich|s|u
 beginnen|починати|h|begonnen|begann|s|u
 bekommen|отримувати|h|bekommen|bekam|s|u
@@ -2877,32 +2924,32 @@ beraten|консультувати|h|beraten|beriet|s|u
 beschreiben|описувати|h|beschrieben|beschrieb|s|u
 besitzen|володіти|h|besessen|besaß|s|u
 betragen|становити|h|betragen|betrug|s|u
-sich bewerben|подавати заявку|h|sich beworben|bewarb sich|s|u
+sich bewerben|подавати заявку; претендувати|h|sich beworben|bewarb sich|s|u
 empfangen|приймати|h|empfangen|empfing|s|u
 sich entscheiden|вирішувати|h|sich entschieden|entschied sich|s|u
 entstehen|виникати|s|entstanden|entstand|s|u
 erfahren|дізнаватися|h|erfahren|erfuhr|s|u
 erfinden|винаходити|h|erfunden|erfand|s|u
 erhalten|отримувати|h|erhalten|erhielt|s|u
-gefallen|подобатися|h|gefallen|gefiel|s|u
-gewinnen|вигравати|h|gewonnen|gewann|s|u
-übernehmen|перейняти|h|übernommen|übernahm|s|u
+gefallen|подобатися|h|gefallen|gefiel|s|n
+gewinnen|вигравати|h|gewonnen|gewann|s|n
+übernehmen|брати на себе; перейняти|h|übernommen|übernahm|s|u
 übertragen|передавати|h|übertragen|übertrug|s|u
 überweisen|переказувати|h|überwiesen|überwies|s|u
 sich unterhalten|розмовляти|h|sich unterhalten|unterhielt sich|s|u
 unternehmen|робити|h|unternommen|unternahm|s|u
 unterstreichen|підкреслювати|h|unterstrichen|unterstrich|s|u
-verbinden|з'єднувати|h|verbunden|verband|s|u
+verbinden|з'єднувати; перев'язувати (рану)|h|verbunden|verband|s|u
 vergessen|забувати|h|vergessen|vergaß|s|u
 vergleichen|порівнювати|h|verglichen|verglich|s|u
-verlieren|губити|h|verloren|verlor|s|u
+verlieren|губити; програвати|h|verloren|verlor|s|u
 verschieben|переносити|h|verschoben|verschob|s|u
 verschreiben|прописувати|h|verschrieben|verschrieb|s|u
-versprechen|обіцяти|h|versprochen|versprach|s|u
+versprechen|обіцяти; сподіватися|h|versprochen|versprach|s|u
 verstehen|розуміти|h|verstanden|verstand|s|u
-vertreten|представляти|h|vertreten|vertrat|s|u
+vertreten|представляти; заміщати|h|vertreten|vertrat|s|u
 absolvieren|закінчувати (навчання)|h|absolviert|absolvierte|w|n
-achten|поважати|h|geachtet|achtete|w|n
+achten|поважати; звертати увагу; дотримуватися|h|geachtet|achtete|w|n
 sich amüsieren|розважатися|h|sich amüsiert|amüsierte sich|w|n
 angeln|ловити рибу|h|geangelt|angelte|w|n
 arbeiten|працювати|h|gearbeitet|arbeitete|w|n
@@ -2926,7 +2973,7 @@ feiern|святкувати|h|gefeiert|feierte|w|n
 folgen|слідувати|s|gefolgt|folgte|w|n
 formulieren|формулювати|h|formuliert|formulierte|w|n
 fotografieren|фотографувати|h|fotografiert|fotografierte|w|n
-fragen|питати|h|gefragt|fragte|w|n
+fragen|питати; розпитувати (nach + Dat.)|h|gefragt|fragte|w|n
 sich freuen|радіти|h|sich gefreut|freute sich|w|n
 frühstücken|снідати|h|gefrühstückt|frühstückte|w|n
 sich fühlen|почуватися|h|sich gefühlt|fühlte sich|w|n
@@ -2936,7 +2983,7 @@ gratulieren|вітати|h|gratuliert|gratulierte|w|n
 gründen|заснувати|h|gegründet|gründete|w|n
 grüßen|вітати|h|gegrüßt|grüßte|w|n
 heiraten|одружуватися|h|geheiratet|heiratete|w|n
-holen|приносити, забирати|h|geholt|holte|w|n
+holen|приносити; забирати; купити|h|geholt|holte|w|n
 hören|чути|h|gehört|hörte|w|n
 informieren|інформувати|h|informiert|informierte|w|n
 sich interessieren|цікавитися|h|sich interessiert|interessierte sich|w|n
@@ -2954,7 +3001,7 @@ kontrollieren|контролювати|h|kontrolliert|kontrollierte|w|n
 sich konzentrieren|зосереджуватися|h|sich konzentriert|konzentrierte sich|w|n
 koordinieren|координувати|h|koordiniert|koordinierte|w|n
 kopieren|копіювати|h|kopiert|kopierte|w|n
-kosten|коштувати|h|gekostet|kostete|w|n
+kosten|коштувати; куштувати|h|gekostet|kostete|w|n
 landen|приземлятися|s|gelandet|landete|w|n
 leben|жити|h|gelebt|lebte|w|n
 legen|класти|h|gelegt|legte|w|n
@@ -2974,7 +3021,7 @@ nutzen|використовувати|h|genutzt|nutzte|w|n
 öffnen|відкривати|h|geöffnet|öffnete|w|n
 ordnen|упорядковувати|h|geordnet|ordnete|w|n
 organisieren|організовувати|h|organisiert|organisierte|w|n
-passen|підходити|h|gepasst|passte|w|n
+passen|підходити; пасувати (за розміром)|h|gepasst|passte|w|n
 passieren|траплятися|s|passiert|passierte|w|n
 pflanzen|саджати|h|gepflanzt|pflanzte|w|n
 pflücken|збирати (квіти, плоди)|h|gepflückt|pflückte|w|n
@@ -3015,10 +3062,9 @@ spülen|мити (посуд)|h|gespült|spülte|w|n
 stammen|походити|s|gestammt|stammte|w|n
 stärken|зміцнювати|h|gestärkt|stärkte|w|n
 starten|стартувати|h|gestartet|startete|w|n
-Staub saugen|пилососити|h|Staub gesaugt|saugte Staub|w|n
-stellen|ставити|h|gestellt|stellte|w|n
+stellen|ставити, класти; ставити (питання)|h|gestellt|stellte|w|n
 steuern|керувати|h|gesteuert|steuerte|w|n
-stimmen|бути правдою|h|gestimmt|stimmte|w|n
+stimmen|бути правдою; сходитися|h|gestimmt|stimmte|w|n
 stören|заважати|h|gestört|störte|w|n
 streiken|страйкувати|h|gestreikt|streikte|w|n
 studieren|навчатися|h|studiert|studierte|w|n
@@ -3038,7 +3084,7 @@ wechseln|міняти|h|gewechselt|wechselte|w|n
 wohnen|жити (мешкати)|h|gewohnt|wohnte|w|n
 würzen|приправляти|h|gewürzt|würzte|w|n
 zahlen|платити|h|gezahlt|zahlte|w|n
-zählen|рахувати|h|gezählt|zählte|w|n
+zählen|рахувати; розраховувати (auf + Akk.)|h|gezählt|zählte|w|n
 zeigen|показувати|h|gezeigt|zeigte|w|n
 abbauen|демонтувати|h|abgebaut|baute ab|w|t
 abholen|забирати|h|abgeholt|holte ab|w|t
@@ -3068,7 +3114,7 @@ nachfragen|перепитувати|h|nachgefragt|fragte nach|w|t
 umformen|перетворювати|h|umgeformt|formte um|w|t
 umtauschen|обмінювати|h|umgetauscht|tauschte um|w|t
 sich vorbereiten|готуватися|h|sich vorbereitet|bereitete sich vor|w|t
-vorstellen|представляти|h|vorgestellt|stellte vor|w|t
+vorstellen|представляти; уявляти (sich vorstellen)|h|vorgestellt|stellte vor|w|t
 sich weiterbilden|підвищувати кваліфікацію|h|sich weitergebildet|bildete sich weiter|w|t
 weiterführen|продовжувати|h|weitergeführt|führte weiter|w|t
 weiterleiten|пересилати|h|weitergeleitet|leitete weiter|w|t
@@ -3077,7 +3123,7 @@ zuordnen|призначати|h|zugeordnet|ordnete zu|w|t
 zurückblicken|озиратися назад|h|zurückgeblickt|blickte zurück|w|t
 beachten|звертати увагу|h|beachtet|beachtete|w|u
 beantworten|відповідати|h|beantwortet|beantwortete|w|u
-bedienen|обслуговувати|h|bedient|bediente|w|u
+bedienen|обслуговувати; (sich bedienen) частуватися|h|bedient|bediente|w|u
 behandeln|лікувати, розглядати|h|behandelt|behandelte|w|u
 belegen|займати (курс)|h|belegt|belegte|w|u
 bemalen|розписувати|h|bemalt|bemalte|w|u
@@ -3102,11 +3148,11 @@ erarbeiten|опрацьовувати|h|erarbeitet|erarbeitete|w|u
 erfragen|з'ясовувати|h|erfragt|erfragte|w|u
 sich erholen|відпочивати|h|sich erholt|erholte sich|w|u
 sich erinnern|пам'ятати|h|sich erinnert|erinnerte sich|w|u
-erklären|пояснювати|h|erklärt|erklärte|w|u
+erklären|пояснювати; оголошувати|h|erklärt|erklärte|w|u
 erkunden|досліджувати|h|erkundet|erkundete|w|u
 erleben|переживати|h|erlebt|erlebte|w|u
 eröffnen|відкривати|h|eröffnet|eröffnete|w|u
-erreichen|досягати|h|erreicht|erreichte|w|u
+erreichen|досягати; зв'язатися (телефоном)|h|erreicht|erreichte|w|u
 errichten|споруджувати|h|errichtet|errichtete|w|u
 erstellen|створювати|h|erstellt|erstellte|w|u
 erwähnen|згадувати|h|erwähnt|erwähnte|w|u
@@ -3126,23 +3172,26 @@ verbessern|покращувати|h|verbessert|verbesserte|w|u
 verdienen|заробляти|h|verdient|verdiente|w|u
 verfügen|мати (у розпорядженні)|h|verfügt|verfügte|w|u
 vergrößern|збільшувати|h|vergrößert|vergrößerte|w|u
-verlangen|вимагати|h|verlangt|verlangte|w|u
+verlangen|вимагати; просити (nach + Dat.)|h|verlangt|verlangte|w|u
 sich verlieben|закохуватися|h|sich verliebt|verliebte sich|w|u
 vermieten|здавати в оренду|h|vermietet|vermietete|w|u
 verschicken|відправляти|h|verschickt|verschickte|w|u
 versichern|страхувати|h|versichert|versicherte|w|u
 vertiefen|поглиблювати|h|vertieft|vertiefte|w|u
 wiederholen|повторювати|h|wiederholt|wiederholte|w|u
+antworten|відповідати|h|geantwortet|antwortete|w|n
+sich kümmern|піклуватися|h|sich gekümmert|kümmerte sich|w|n
+sich wundern|дивуватися|h|sich gewundert|wunderte sich|w|n
 `.trim().split("\n").map(l => l.trim().split("|").map(x => x.trim()));
 /* Дублікати з A1 не додаються: слово лишається лише на нижчому рівні */
 const VERB_A2 = (() => { const seen = new Set(VERB_DATA.map(v => v[0])); return VERB_A2_RAW.filter(v => { if(seen.has(v[0])) return false; seen.add(v[0]); return true; }); })();
 
 /* Рівень B1: нові дієслова (ті, що вже є в A1/A2, не дублюються) */
 const VERB_B1_RAW = `
-denken|думати|h|gedacht|dachte|m|n
+denken|думати; вважати|h|gedacht|dachte|m|n
 kennen|знати (бути знайомим)|h|gekannt|kannte|m|n
 nennen|називати|h|genannt|nannte|m|n
-wenden|застосовувати, звертатися|h|gewendet|wendete|m|n
+wenden|застосовувати; звертатися (sich wenden an + Akk.)|h|gewendet|wendete|m|n
 anwenden|застосовувати|h|angewendet|wendete an|m|t
 zurückhaben|мати назад|h|zurückgehabt|hatte zurück|m|t
 erkennen|розпізнавати|h|erkannt|erkannte|m|u
@@ -3153,9 +3202,9 @@ bitten|просити|h|gebeten|bat|s|n
 greifen|хапати, брати|h|gegriffen|griff|s|n
 leiden|страждати|h|gelitten|litt|s|n
 werben|рекламувати|h|geworben|warb|s|n
-ziehen|тягнути|h|gezogen|zog|s|n
-abnehmen|знижувати (вагу)|h|abgenommen|nahm ab|s|t
-abschneiden|обрізати|h|abgeschnitten|schnitt ab|s|t
+ziehen|тягнути; переміщатися|h|gezogen|zog|s|n
+abnehmen|знімати (слухавку); худнути|h|abgenommen|nahm ab|s|t
+abschneiden|обрізати; відрізати; (gut abschneiden) складати (іспит)|h|abgeschnitten|schnitt ab|s|t
 ansprechen|звертатися, подобатися|h|angesprochen|sprach an|s|t
 aufwachsen|рости, виховуватися|s|aufgewachsen|wuchs auf|s|t
 ausfallen|відпадати, не відбутися|s|ausgefallen|fiel aus|s|t
@@ -3163,7 +3212,6 @@ ausladen|вивантажувати|h|ausgeladen|lud aus|s|t
 beitragen|сприяти|h|beigetragen|trug bei|s|t
 bekannt geben|оголошувати|h|bekannt gegeben|gab bekannt|s|t
 einbeziehen|залучати|h|einbezogen|bezog ein|s|t
-einschreiben|записувати|h|eingeschrieben|schrieb ein|s|t
 eintragen|вписувати|h|eingetragen|trug ein|s|t
 hervorheben|виділяти|h|hervorgehoben|hob hervor|s|t
 loslassen|відпускати|h|losgelassen|ließ los|s|t
@@ -3185,8 +3233,8 @@ entwerfen|розробляти, проєктувати|h|entworfen|entwarf|s|u
 ergeben|виявлятися|h|ergeben|ergab|s|u
 erklingen|лунати|h|erklungen|erklang|s|u
 erscheinen|з'являтися|s|erschienen|erschien|s|u
-genießen|насолоджуватися|h|genossen|genoss|s|u
-geraten|потрапляти|s|geraten|geriet|s|u
+genießen|насолоджуватися|h|genossen|genoss|s|n
+geraten|потрапляти|s|geraten|geriet|s|n
 hinterlassen|залишати (після себе)|h|hinterlassen|hinterließ|s|u
 überfallen|нападати|h|überfallen|überfiel|s|u
 überschreiben|переписувати (майно)|h|überschrieben|überschrieb|s|u
@@ -3238,23 +3286,23 @@ renovieren|ремонтувати|h|renoviert|renovierte|w|n
 restaurieren|реставрувати|h|restauriert|restaurierte|w|n
 salzen|солити|h|gesalzen|salzte|w|n
 sammeln|збирати|h|gesammelt|sammelte|w|n
-schaffen|встигати, створювати|h|geschafft|schaffte|w|n
+schaffen|встигати, справлятися|h|geschafft|schaffte|w|n
 schälen|чистити (овочі)|h|geschält|schälte|w|n
 schminken|гримувати|h|geschminkt|schminkte|w|n
 schonen|берегти|h|geschont|schonte|w|n
 schützen|захищати|h|geschützt|schützte|w|n
 sichern|забезпечувати|h|gesichert|sicherte|w|n
 sorgen|турбуватися, піклуватися|h|gesorgt|sorgte|w|n
-sperren|блокувати|h|gesperrt|sperrte|w|n
+sperren|блокувати; замикати (у в'язниці)|h|gesperrt|sperrte|w|n
 spezialisieren|спеціалізувати|h|spezialisiert|spezialisierte|w|n
 tanken|заправляти|h|getankt|tankte|w|n
 träumen|мріяти|h|geträumt|träumte|w|n
 trennen|розділяти|h|getrennt|trennte|w|n
 visualisieren|візуалізувати|h|visualisiert|visualisierte|w|n
 widmen|присвячувати|h|gewidmet|widmete|w|n
-wirken|діяти, здаватися|h|gewirkt|wirkte|w|n
+wirken|діяти; здаватися|h|gewirkt|wirkte|w|n
 zeichnen|малювати|h|gezeichnet|zeichnete|w|n
-ablegen|класти, відкладати|h|abgelegt|legte ab|w|t
+ablegen|класти; відкладати; складати (іспит)|h|abgelegt|legte ab|w|t
 ablenken|відволікати|h|abgelenkt|lenkte ab|w|t
 ablösen|замінювати|h|abgelöst|löste ab|w|t
 abschalten|вимикати|h|abgeschaltet|schaltete ab|w|t
@@ -3275,7 +3323,7 @@ einläuten|починати (про початок)|h|eingeläutet|läutete ein|
 einprägen|запам'ятовувати|h|eingeprägt|prägte ein|w|t
 einreichen|подавати (документи)|h|eingereicht|reichte ein|w|t
 einrichten|облаштовувати|h|eingerichtet|richtete ein|w|t
-einsetzen|застосовувати|h|eingesetzt|setzte ein|w|t
+einsetzen|застосовувати; вставляти; (sich einsetzen) заступатися|h|eingesetzt|setzte ein|w|t
 nachholen|наздоганяти|h|nachgeholt|holte nach|w|t
 umbauen|перебудовувати|h|umgebaut|baute um|w|t
 umrühren|розмішувати|h|umgerührt|rührte um|w|t
@@ -3288,20 +3336,20 @@ begrüßen|вітати|h|begrüßt|begrüßte|w|u
 benötigen|потребувати|h|benötigt|benötigte|w|u
 berühren|торкатися|h|berührt|berührte|w|u
 beschädigen|пошкоджувати|h|beschädigt|beschädigte|w|u
-beschäftigen|займати, наймати|h|beschäftigt|beschäftigte|w|u
+beschäftigen|займати; наймати; (sich beschäftigen) займатися|h|beschäftigt|beschäftigte|w|u
 beschweren|скаржитися|h|beschwert|beschwerte|w|u
 besiegen|перемагати|h|besiegt|besiegte|w|u
 bestreuen|посипати|h|bestreut|bestreute|w|u
 bevorzugen|віддавати перевагу|h|bevorzugt|bevorzugte|w|u
 bewältigen|долати|h|bewältigt|bewältigte|w|u
-bewegen|рухати|h|bewegt|bewegte|w|u
+bewegen|рухати; спонукати (zu + Dat.)|h|bewegt|bewegte|w|u
 bewerten|оцінювати|h|bewertet|bewertete|w|u
 entfernen|видаляти|h|entfernt|entfernte|w|u
 entschärfen|знешкоджувати|h|entschärft|entschärfte|w|u
 entspannen|розслабляти|h|entspannt|entspannte|w|u
 ereignen|відбуватися|h|ereignet|ereignete|w|u
 erforschen|досліджувати|h|erforscht|erforschte|w|u
-erfüllen|виконувати|h|erfüllt|erfüllte|w|u
+erfüllen|виконувати; (sich erfüllen) збуватися|h|erfüllt|erfüllte|w|u
 erholen|відновлювати сили|h|erholt|erholte|w|u
 erinnern|нагадувати|h|erinnert|erinnerte|w|u
 erledigen|виконувати (справу)|h|erledigt|erledigte|w|u
@@ -3336,6 +3384,14 @@ verspäten|запізнювати|h|verspätet|verspätete|w|u
 verursachen|спричиняти|h|verursacht|verursachte|w|u
 zerplatzen|лопатися|s|zerplatzt|zerplatzte|w|u
 zerstören|руйнувати|h|zerstört|zerstörte|w|u
+sich einsetzen|заступатися; відстоювати|h|sich eingesetzt|setzte sich ein|w|t
+sich beziehen|посилатися|h|sich bezogen|bezog sich|s|n
+protestieren|протестувати|h|protestiert|protestierte|w|n
+sich verlassen|покладатися|h|sich verlassen|verließ sich|s|n
+sich verstehen|ладнати|h|sich verstanden|verstand sich|s|n
+sich fürchten|боятися|h|sich gefürchtet|fürchtete sich|w|n
+sich schämen|соромитися|h|sich geschämt|schämte sich|w|n
+rechnen|розраховувати (mit + Dat.); рахувати|h|gerechnet|rechnete|w|n
 `.trim().split("\n").map(l => l.trim().split("|").map(x => x.trim()));
 const VERB_B1 = (() => { const seen = new Set([...VERB_DATA, ...VERB_A2].map(v => v[0])); return VERB_B1_RAW.filter(v => { if(seen.has(v[0])) return false; seen.add(v[0]); return true; }); })();
 
@@ -3345,7 +3401,7 @@ wissen|знати (факт)|h|gewusst|wusste|m|n
 anerkennen|визнавати|h|anerkannt|erkannte an|m|t
 beibringen|навчати, пояснювати|h|beigebracht|brachte bei|m|t
 einbringen|вносити, вкладати|h|eingebracht|brachte ein|m|t
-unterbringen|розміщувати|h|untergebracht|brachte unter|m|t
+unterbringen|розміщувати; розмістити (людей)|h|untergebracht|brachte unter|m|t
 vorhaben|планувати|h|vorgehabt|hatte vor|m|t
 zurücksenden|відсилати назад|h|zurückgesandt|sandte zurück|m|t
 überdenken|переосмислювати|h|überdacht|überdachte|m|u
@@ -3364,8 +3420,8 @@ annehmen|приймати|h|angenommen|nahm an|s|t
 auffallen|впадати в око|s|aufgefallen|fiel auf|s|t
 aufgreifen|підхоплювати (тему)|h|aufgegriffen|griff auf|s|t
 aufhalten|затримувати|h|aufgehalten|hielt auf|s|t
-aufschließen|відмикати|h|aufgeschlossen|schloss auf|s|t
-auftreten|виступати, траплятися|s|aufgetreten|trat auf|s|t
+aufschließen|відмикати; розкривати (людину)|h|aufgeschlossen|schloss auf|s|t
+auftreten|виступати; траплятися; триматися|s|aufgetreten|trat auf|s|t
 ausschließen|виключати|h|ausgeschlossen|schloss aus|s|t
 beitreten|вступати (до організації)|s|beigetreten|trat bei|s|t
 durchfallen|провалюватися|s|durchgefallen|fiel durch|s|t
@@ -3383,11 +3439,11 @@ nachweisen|доводити|h|nachgewiesen|wies nach|s|t
 schwerfallen|важко даватися|s|schwergefallen|fiel schwer|s|t
 vorankommen|просуватися|s|vorangekommen|kam voran|s|t
 vorgehen|діяти, йти вперед|s|vorgegangen|ging vor|s|t
-vorkommen|траплятися, здаватися|s|vorgekommen|kam vor|s|t
+vorkommen|траплятися; здаватися (mir kommt vor)|s|vorgekommen|kam vor|s|t
 vornehmen|брати на себе, здійснювати|h|vorgenommen|nahm vor|s|t
 vortragen|доповідати|h|vorgetragen|trug vor|s|t
 wahrnehmen|сприймати|h|wahrgenommen|nahm wahr|s|t
-zugeben|визнавати|h|zugegeben|gab zu|s|t
+zugeben|визнавати; додавати|h|zugegeben|gab zu|s|t
 zuraten|радити|h|zugeraten|riet zu|s|t
 zusammenschließen|об'єднувати|h|zusammengeschlossen|schloss zusammen|s|t
 befehlen|наказувати|h|befohlen|befahl|s|u
@@ -3416,12 +3472,12 @@ missverstehen|неправильно розуміти|h|missverstanden|missverst
 übergeben|передавати|h|übergeben|übergab|s|u
 übertreffen|перевершувати|h|übertroffen|übertraf|s|u
 umschreiben|переписувати, описувати|h|umschrieben|umschrieb|s|u
-unterhalten|розважати, підтримувати|h|unterhalten|unterhielt|s|u
+unterhalten|розмовляти (sich unterhalten); утримувати (фінансово); розважати|h|unterhalten|unterhielt|s|u
 unterscheiden|розрізняти|h|unterschieden|unterschied|s|u
 unterschreiben|підписувати|h|unterschrieben|unterschrieb|s|u
 unterweisen|навчати|h|unterwiesen|unterwies|s|u
 verbergen|приховувати|h|verborgen|verbarg|s|u
-verfahren|діяти (за процедурою)|h|verfahren|verfuhr|s|u
+verfahren|діяти (за процедурою); заблукати (sich verfahren)|h|verfahren|verfuhr|s|u
 vergelten|відплачувати|h|vergolten|vergalt|s|u
 verleihen|надавати, позичати|h|verliehen|verlieh|s|u
 appellieren|закликати|h|appelliert|appellierte|w|n
@@ -3458,7 +3514,7 @@ kürzen|скорочувати|h|gekürzt|kürzte|w|n
 liefern|постачати|h|geliefert|lieferte|w|n
 maximieren|максимізувати|h|maximiert|maximierte|w|n
 meinen|вважати, мати на увазі|h|gemeint|meinte|w|n
-melden|повідомляти|h|gemeldet|meldete|w|n
+melden|повідомляти; реєструвати; (sich melden) відгукнутися|h|gemeldet|meldete|w|n
 motivieren|мотивувати|h|motiviert|motivierte|w|n
 operieren|оперувати|h|operiert|operierte|w|n
 optimieren|оптимізувати|h|optimiert|optimierte|w|n
@@ -3469,10 +3525,10 @@ rechtfertigen|виправдовувати|h|gerechtfertigt|rechtfertigte|w|n
 regeln|регулювати|h|geregelt|regelte|w|n
 regulieren|регулювати|h|reguliert|regulierte|w|n
 respektieren|поважати|h|respektiert|respektierte|w|n
-richten|спрямовувати|h|gerichtet|richtete|w|n
+richten|спрямовувати; орієнтуватися (sich richten nach)|h|gerichtet|richtete|w|n
 ruhen|спочивати|h|geruht|ruhte|w|n
 schaden|шкодити|h|geschadet|schadete|w|n
-schalten|вмикати|h|geschaltet|schaltete|w|n
+schalten|вмикати; перемикати (передачу)|h|geschaltet|schaltete|w|n
 schätzen|цінувати, оцінювати|h|geschätzt|schätzte|w|n
 scheitern|зазнавати невдачі|s|gescheitert|scheiterte|w|n
 schildern|описувати|h|geschildert|schilderte|w|n
@@ -3505,7 +3561,7 @@ ablehnen|відхиляти|h|abgelehnt|lehnte ab|w|t
 abstimmen|голосувати, узгоджувати|h|abgestimmt|stimmte ab|w|t
 anfordern|запитувати|h|angefordert|forderte an|w|t
 anmerken|помічати|h|angemerkt|merkte an|w|t
-anstrengen|напружувати|h|angestrengt|strengte an|w|t
+anstrengen|напружувати; (sich anstrengen) старатися|h|angestrengt|strengte an|w|t
 ausbauen|розширювати|h|ausgebaut|baute aus|w|t
 ausbilden|навчати (фахово)|h|ausgebildet|bildete aus|w|t
 ausmachen|домовлятися, вимикати|h|ausgemacht|machte aus|w|t
@@ -3527,15 +3583,14 @@ freistellen|звільняти (від обов'язку)|h|freigestellt|stellte
 herausfordern|кидати виклик|h|herausgefordert|forderte heraus|w|t
 herausholen|витягувати|h|herausgeholt|holte heraus|w|t
 herausstellen|виявлятися|h|herausgestellt|stellte heraus|w|t
-herumpassieren|проходити повз|s|herumpassiert|passierte herum|w|t
 mitarbeiten|працювати разом|h|mitgearbeitet|arbeitete mit|w|t
 mitbestimmen|брати участь у рішеннях|h|mitbestimmt|bestimmte mit|w|t
 mitteilen|повідомляти|h|mitgeteilt|teilte mit|w|t
 mitwirken|брати участь|h|mitgewirkt|wirkte mit|w|t
 umrechnen|перераховувати|h|umgerechnet|rechnete um|w|t
-umstellen|перемикати, переробляти|h|umgestellt|stellte um|w|t
+umstellen|перемикати; перебудовувати; переставляти|h|umgestellt|stellte um|w|t
 voraussetzen|передбачати|h|vorausgesetzt|setzte voraus|w|t
-vorlegen|подавати (документ)|h|vorgelegt|legte vor|w|t
+vorlegen|подавати (документ); пред'являти|h|vorgelegt|legte vor|w|t
 weiterarbeiten|продовжувати роботу|h|weitergearbeitet|arbeitete weiter|w|t
 weiterverarbeiten|далі обробляти|h|weiterverarbeitet|verarbeitete weiter|w|t
 zuarbeiten|допомагати (роботою)|h|zugearbeitet|arbeitete zu|w|t
@@ -3560,7 +3615,7 @@ bemühen|намагатися|h|bemüht|bemühte|w|u
 benachrichtigen|повідомляти|h|benachrichtigt|benachrichtigte|w|u
 beanspruchen|вимагати, займати|h|beansprucht|beanspruchte|w|u
 beantragen|подавати заяву|h|beantragt|beantragte|w|u
-berechnen|розраховувати|h|berechnet|berechnete|w|u
+berechnen|обчислювати; стягувати (плату)|h|berechnet|berechnete|w|u
 berechtigen|давати право|h|berechtigt|berechtigte|w|u
 bereiten|готувати|h|bereitet|bereitete|w|u
 berücksichtigen|враховувати|h|berücksichtigt|berücksichtigte|w|u
@@ -3622,8 +3677,8 @@ freuen|радіти (sich freuen: тішитися)|h|gefreut|freute|w|n
 interessieren|цікавити|h|interessiert|interessierte|w|n
 konzentrieren|концентрувати|h|konzentriert|konzentrierte|w|n
 merken|помічати, запам'ятовувати|h|gemerkt|merkte|w|n
-setzen|саджати, ставити|h|gesetzt|setzte|w|n
-anmelden|реєструвати|h|angemeldet|meldete an|w|t
+setzen|саджати; ставити, класти; (sich setzen) сідати|h|gesetzt|setzte|w|n
+anmelden|реєструвати; записувати (на курс); заявляти|h|angemeldet|meldete an|w|t
 auffordern|запрошувати, просити|h|aufgefordert|forderte auf|w|t
 aufleuchten|спалахувати|h|aufgeleuchtet|leuchtete auf|w|t
 einschalten|вмикати|h|eingeschaltet|schaltete ein|w|t
@@ -3753,7 +3808,7 @@ function renderLab(){
   const canToggle = !!it.exUa || !!it.card;
   const btn = trShown && canToggle
     ? '<button class="tr-btn" type="button" data-tr="0">Німецькою</button>'
-    : '<button class="tr-btn" type="button" data-tr="1">🌐 Перекладати</button>';
+    : '<button class="tr-btn" type="button" data-tr="1">🌐 Переклад</button>';
   if(it.card){ lab.classList.add("is-card"); lab.innerHTML = btn; return; }
   lab.classList.remove("is-card");
   lab.innerHTML = btn + (trShown ? `<div class="tr-text">${it.lbl}</div>` : "");
@@ -3772,14 +3827,12 @@ function animateEx(){
   const it = items()[cur];
   if(!it) return;
   if(it.card){
-    const face = document.querySelector("#flashcard .fc-face.front");
-    if(face){
-      let tap = face.querySelector(".fc-tap");
-      if(trShown && it.lbl){
-        if(!tap){ tap = document.createElement("span"); tap.className = "fc-tap"; face.querySelector(".fc-word").after(tap); }
-        tap.textContent = it.lbl;
-        tap.classList.remove("fc-ex-in"); void tap.offsetWidth; tap.classList.add("fc-ex-in");
-      } else if(tap){ tap.remove(); }
+    const title = document.querySelector("#flashcard .fc-face.front .fc-back-title");
+    if(title){
+      const tr = trShown && it.lbl;
+      title.textContent = tr ? it.lbl : "";
+      title.classList.toggle("is-tr", !!tr);
+      title.classList.remove("fc-tr-in"); void title.offsetWidth; title.classList.add("fc-tr-in");
     }
     if(it.exUa) swapText(document.querySelector("#flashcard .fc-ex"), trShown ? it.exUa : it.exDe);
   }
@@ -3795,7 +3848,7 @@ function renderCard(){
     const prat = m ? stripHTML(m[1]) : "";
     const perfekt = m ? stripHTML(m[2]) : "";
     const level = TB().lvl || "A1";
-    $("sent").innerHTML = `<span class="fc-scene${flipped ? " is-flipped" : ""}" id="flashcard" role="button" tabindex="0" aria-label="Karte umdrehen"><span class="fc-inner"><span class="fc-face front"><span class="fc-back-title">Wortschatz · ${level}</span><span class="fc-word">${it.front || stripHTML(it.s)}</span>${trShown && it.lbl ? `<span class=\"fc-tap\">${it.lbl}</span>` : ""}${it.exDe ? `<span class=\"fc-ex\">${trShown && it.exUa ? it.exUa : it.exDe}</span>` : ""}</span><span class="fc-face back"><span class="fc-back-title fc-back-infinitive">${it.front || stripHTML(it.s)}</span>${it.prep ? `<span class="fc-prep"><span class="prep-label">Präposition + Kasus</span><span class="prep-val">${it.prep.replace(/(Akk\.|Dat\.|Nom\.)/g, '<span class="prep-case">$1</span>')}</span></span>` : ""}<span class="fc-back-grid"><span class="fc-form"><span>Präsens · er/sie/es</span><b>${it.present3 || "—"}</b></span><span class="fc-form"><span>Präteritum · er/sie/es</span><b>${prat || "—"}</b></span><span class="fc-form"><span>Partizip II</span><b>${perfekt.replace(/^(?:hat|ist)\s+/i, "") || "—"}</b></span></span></span></span></span>`;
+    $("sent").innerHTML = `<span class="fc-scene${flipped ? " is-flipped" : ""}" id="flashcard" role="button" tabindex="0" aria-label="Karte umdrehen"><span class="fc-inner"><span class="fc-face front"><span class="fc-back-title${trShown && it.lbl ? ' is-tr' : ''}">${trShown && it.lbl ? it.lbl : ''}</span><span class="fc-word">${it.front || stripHTML(it.s)}</span>${it.exDe ? `<span class=\"fc-ex\">${trShown && it.exUa ? it.exUa : it.exDe}</span>` : ""}</span><span class="fc-face back"><span class="fc-back-title fc-back-infinitive">${it.front || stripHTML(it.s)}</span>${it.prep ? `<span class="fc-prep"><span class="prep-label">Präposition + Kasus</span><span class="prep-val">${it.prep.replace(/(Akk\.|Dat\.|Nom\.)/g, '<span class="prep-case">$1</span>')}</span></span>` : ""}<span class="fc-back-grid"><span class="fc-form"><span>Präsens · er/sie/es</span><b>${it.present3 || "—"}</b></span><span class="fc-form"><span>Präteritum · er/sie/es</span><b>${prat || "—"}</b></span><span class="fc-form"><span>Partizip II</span><b>${perfekt.replace(/^(?:hat|ist)\s+/i, "") || "—"}</b></span></span></span></span></span>`;
     $("sent").title = "Натисни на картку, щоб перевернути";
   } else {
     $("sent").innerHTML = it.s;
