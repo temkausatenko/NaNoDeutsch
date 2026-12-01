@@ -3770,7 +3770,7 @@ function pickDeVoice(){
   const de = all.filter(v => /^de[-_]/i.test(v.lang));
   if(!de.length) return null;
   const score = v => {
-    const n = v.name || "";
+    const n = (v.name || "") + " " + (v.voiceURI || "");
     let sc = 0;
     if(/premium|enhanced|natural|neural|wavenet|online/i.test(n)) sc += 5;
     if(/google/i.test(n)) sc += 4;
